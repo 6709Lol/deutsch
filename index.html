@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deutsch lernen</title>
-<meta name="description" content="Немецкий для русскоязычных: время, числа, артикли, глаголы, предлоги, тесты A1–B2. Работает без интернета.">
+<meta name="description" content="Немецкий для русскоязычных: время, числа, артикли, глаголы, предлоги, экзамены A1–B1. Работает без интернета.">
 <meta name="theme-color" content="#0f3184">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon-64.png" sizes="64x64" type="image/png">
@@ -63,12 +63,16 @@ time{white-space:nowrap;font-variant-numeric:tabular-nums}
 .jump a{color:#fff;text-underline-offset:3px}
 .inst{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:14px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.1);font-size:15px}
 .inst button{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:#fff;color:#0b1430;font:inherit;font-weight:600;cursor:pointer}
+.exrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:14px}
+.exrow button{min-height:48px;padding:0 20px;border:0;border-radius:12px;background:#e2001a;color:#fff;font:700 18px/1 "Fira Sans Condensed","Fira Sans",sans-serif;cursor:pointer;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2)}
+.exrow span{font-size:15px;color:#c9d4f2}
 @media(max-width:720px){.conv{grid-template-columns:minmax(0,1fr)}.clock{max-width:270px}}
 </style>
 <h1>Который час по-немецки</h1>
 <p class="sub">Любое время с 00:00 до 23:59: как сказать в разговоре, как официально и как это произносится.</p>
-<p class="jump"><a href="#lektion">Урок дня и блиц</a><a href="#fortschritt">Мой прогресс</a><a href="#fehler">Тетрадь ошибок</a><a href="#heute">Слова дня</a><a href="#zahlen">Числа 0–59</a><a href="#gross">Цены, годы, телефон</a><a href="#regeln">Правила и тест времени</a><a href="#vonbis">С … до …</a><a href="#datum">Даты</a><a href="#hoeren">На слух</a><a href="#artikel">Артикли</a><a href="#sein">sein, seine</a><a href="#verben">Глаголы</a><a href="#praep">Предлоги</a><a href="#plural">Множественное число</a><a href="#satz">Порядок слов</a><a href="#wortschatz">Слова по темам</a><a href="#familie">Семья</a><a href="#phrasen">Фразы</a><a href="#lesen">Чтение</a><a href="#briefe">Письма</a><a href="#aussprache">Произношение</a><a href="#schreiben">Напиши сам</a><a href="#tests">Тесты A1–B2</a><a href="#alle">Все минуты</a></p>
+<p class="jump"><a href="#lektion">Урок дня и блиц</a><a href="#fortschritt">Мой прогресс</a><a href="#fehler">Тетрадь ошибок</a><a href="#heute">Слова дня</a><a href="#zahlen">Числа 0–59</a><a href="#gross">Цены, годы, телефон</a><a href="#regeln">Правила и тест времени</a><a href="#vonbis">С … до …</a><a href="#datum">Даты</a><a href="#hoeren">На слух</a><a href="#artikel">Артикли</a><a href="#sein">sein, seine</a><a href="#verben">Глаголы</a><a href="#praep">Предлоги</a><a href="#plural">Множественное число</a><a href="#satz">Порядок слов</a><a href="#wortschatz">Слова по темам</a><a href="#familie">Семья</a><a href="#phrasen">Фразы</a><a href="#lesen">Чтение</a><a href="#briefe">Письма</a><a href="#aussprache">Произношение</a><a href="#schreiben">Напиши сам</a><a href="#tests">Экзамены A1–B1</a><a href="#alle">Все минуты</a></p>
 <div class="inst" id="inst" hidden><button id="instbtn" hidden>Установить приложение</button><span id="insthint"></span></div>
+<div class="exrow"><button data-exam="">Экзамен A1–B1</button><span>как настоящий: чтение, аудирование, грамматика, лексика, таймер</span></div>
 <div class="conv">
 <svg class="clock" viewBox="0 0 200 200" role="img" aria-label="Часы с выбранным временем">
 <circle cx="100" cy="100" r="98" fill="#1b1d22"/>
@@ -106,11 +110,11 @@ time{white-space:nowrap;font-variant-numeric:tabular-nums}
 <section class="band lektion" id="lektion"><div class="wrap">
 <style>
 .lektion{background:var(--soft);border-bottom:1px solid var(--line)}
-.lkhead{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.lkhead{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
 .lkbtn{display:grid;gap:4px;justify-items:start;align-content:start;text-align:left;padding:18px;border:0;border-radius:16px;cursor:pointer;color:#fff;min-height:112px;box-shadow:inset 0 -5px 0 rgba(0,0,0,.18)}
 .lkbtn b{font:700 clamp(26px,3.6vw,34px)/1.1 "Fira Sans Condensed","Fira Sans",sans-serif}
 .lkbtn span{font-size:15px;opacity:.92}
-.lkbtn.l{background:#0f3184}.lkbtn.z{background:#d10019}
+.lkbtn.l{background:#0f3184}.lkbtn.z{background:#d10019}.lkbtn.x{background:#13945a}
 .lkcard{margin-top:12px}
 .lkbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:8px}
 .lkbar i{display:block;height:100%;width:0;background:var(--m);transition:width .3s}
@@ -122,13 +126,14 @@ time{white-space:nowrap;font-variant-numeric:tabular-nums}
 .lkres{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
 .lkres .tbig{width:88px;height:88px}
 .lktop{margin:12px 0 0;padding-left:20px;font-size:15px}
-@media(max-width:560px){.lkhead{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.lkhead{grid-template-columns:minmax(0,1fr)}.lkbtn{min-height:0}}
 </style>
 <h2>Урок дня и блиц</h2>
 <p class="lead">Не знаешь, с чего начать? Урок дня сам соберёт 20 вопросов: сначала ошибки из тетради, потом темы, где оценка хуже. Блиц — сколько правильных ответов успеешь дать за 60 секунд.</p>
 <div class="lkhead">
 <button class="lkbtn l" id="lkstart"><b>Начать урок дня</b><span id="lkinfo">20 вопросов из всех тем</span></button>
 <button class="lkbtn z" id="bzstart"><b>Блиц · 60 секунд</b><span id="bzinfo">рекорда пока нет</span></button>
+<button class="lkbtn x" data-exam=""><b>Экзамен A1–B1</b><span>как настоящий, с таймером и сертификатом</span></button>
 </div>
 <div class="fcard lkcard" id="lkcard" hidden aria-live="polite"></div>
 </div></section>
@@ -1006,7 +1011,11 @@ td b{font-weight:700}
 <style>
 .tests{background:var(--sign);color:#fff}
 .tests .lead{color:#c9d4f2}
-.lv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
+.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.exlvs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
+.exlvc{background:#fff!important;color:#0b1430!important}.exlvc span{color:#566079!important}.exlvc small{color:#0f3184}
+.qth{margin:28px 0 0;font:700 22px/1.1 "Fira Sans Condensed","Fira Sans",sans-serif}
+@media(max-width:720px){.exlvs{grid-template-columns:minmax(0,1fr)}.exlvc{min-height:0!important}}
 .lv button{display:grid;gap:2px;justify-items:start;align-content:start;text-align:left;padding:16px;min-height:118px;border:0;border-radius:14px;background:rgba(255,255,255,.1);color:#fff;cursor:pointer}
 .lv button:hover{background:rgba(255,255,255,.18)}
 .lv button[aria-pressed=true]{background:#fff;color:#0b1430}
@@ -1042,10 +1051,65 @@ td b{font-weight:700}
 .tcard .krow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
 @media(max-width:560px){.topt{grid-template-columns:minmax(0,1fr)}.tbig{width:72px;height:72px;font-size:40px}}
 </style>
-<h2>Тесты A1–B2</h2>
-<p class="lead">Уровни по европейской шкале: A1 — начальный, A2 — базовый, B1 — средний, B2 — выше среднего. В каждом тесте 10 случайных вопросов из 20, после каждого ответа — объяснение по-русски. Тест сдан, если верно хотя бы 6 из 10 (60 %, как порог на экзаменах Goethe-Institut).</p>
+<h2>Экзамены и тесты A1–B1</h2>
+<p class="lead">Экзамен открывается на весь экран и устроен как настоящий: Lesen, Hören, Grammatik, Wortschatz и таймер, а в конце — «сертификат» с баллами и разбор ошибок. Сдан при 60 %. Ниже — быстрый тест на 10 вопросов с объяснением после каждого ответа.</p>
+<div class="exlvs" id="exlvs"></div>
+<h3 class="qth">Быстрый тест · 10 вопросов</h3>
 <div class="lv" id="lv"></div>
 <div class="tcard" id="tcard" aria-live="polite"></div>
+<div class="exov" id="exov" hidden role="dialog" aria-label="Тренировочный экзамен">
+<style>
+.exov{position:fixed;inset:0;z-index:60;background:var(--bg);color:var(--ink);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.exhead{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:10px max(4vw,14px);background:#0f3184;color:#fff}
+.exhead>b{font:700 21px/1 "Fira Sans Condensed","Fira Sans",sans-serif}
+.exmeta{order:5;flex-basis:100%;font-size:15px;color:#c9d4f2}
+.exhead .extime{margin-left:auto}
+.exhead>b+.exmeta+.exquit{margin-left:auto}
+.extime{font:700 24px/1 "Fira Sans Condensed","Fira Sans",sans-serif;font-variant-numeric:tabular-nums}
+.extime.low{color:#ffb3bb}
+.exquit{min-height:40px;padding:0 14px;border-radius:10px;border:0;background:rgba(255,255,255,.16);color:#fff;font:inherit;font-size:15px;cursor:pointer}
+.exbarw{position:sticky;top:0;height:6px;background:var(--line)}
+.exbarw i{display:block;height:100%;width:0;background:#e2001a;transition:width .3s}
+.exbody{max-width:780px;margin:0 auto;padding:clamp(18px,4vw,36px) max(4vw,14px) 64px}
+.expart{margin:4px 0 0;font:700 clamp(30px,5vw,44px)/1.05 "Fira Sans Condensed","Fira Sans",sans-serif}
+.exlv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.exlv button,.exlvc{display:grid;gap:4px;justify-items:start;align-content:start;text-align:left;padding:16px;min-height:120px;border:0;border-radius:14px;background:#0f3184;color:#fff;cursor:pointer;box-shadow:inset 0 -5px 0 rgba(0,0,0,.2)}
+.exlv b,.exlvc b{font:700 clamp(28px,4vw,40px)/1 "Fira Sans Condensed","Fira Sans",sans-serif}
+.exlv span,.exlvc span{font-size:15px;color:#c9d4f2}
+.exlv small,.exlvc small{font-size:15px;margin-top:4px}
+.exlist{margin:14px 0 0;padding-left:22px}.exlist li{margin-bottom:6px}
+.exnav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+.btn:disabled{opacity:.45;cursor:default}
+.extext{margin:6px 0 0;padding:16px 18px;border-radius:14px;background:var(--soft);white-space:pre-line;font-size:17px;line-height:1.6}
+.extext b{display:block;font:700 20px/1.2 "Fira Sans Condensed","Fira Sans",sans-serif}
+.exq{margin:18px 0 0;font:700 clamp(22px,3.4vw,28px)/1.3 "Fira Sans Condensed","Fira Sans",sans-serif;overflow-wrap:anywhere}
+.exopts{display:grid;gap:8px;margin-top:14px}
+.exopts button{min-height:54px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:17px;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.exopts button:hover{border-color:var(--mut)}
+.exopts button.sel{border-color:var(--m);background:light-dark(#e8effd,#17244d)}
+.excert{margin-top:4px;padding:clamp(18px,4vw,32px);border-radius:18px;border:4px double #0f3184;background:var(--card);text-align:center}
+.exname{display:grid;gap:4px;max-width:320px;margin:14px auto 0;font-size:15px;color:var(--mut);text-align:left}
+.exname input{min-height:44px;border-radius:10px;border:1px solid var(--line);padding:0 12px;background:var(--bg);color:var(--ink);font:inherit;font-size:18px;text-align:center}
+.exscore{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px;margin-top:16px;text-align:left}
+.exscore b{display:block;font:700 clamp(26px,4vw,34px)/1.1 "Fira Sans Condensed","Fira Sans",sans-serif}
+.exscore>div>span{display:block;color:var(--mut)}
+.exscore .expass{color:#13945a;font-weight:600}.exscore .exfail{color:var(--f);font-weight:600}
+.exparts{display:grid;gap:10px;max-width:520px;margin:20px auto 0;text-align:left}
+.exparts>div{display:grid;grid-template-columns:150px minmax(0,1fr) 44px;gap:10px;align-items:center}
+.exparts i{font-style:normal;color:var(--mut);font-size:14px}
+.exparts .pbar{margin:0}.exparts .pbar::after{display:none}.exparts b{text-align:right;font-variant-numeric:tabular-nums}
+.exh3{margin:28px 0 8px;font:700 24px/1.1 "Fira Sans Condensed","Fira Sans",sans-serif}
+.exmiss{margin:0;padding-left:22px}
+.exmiss li{margin-bottom:12px}
+.exmiss i{color:var(--mut);font-style:normal}
+.exmiss span,.exmiss small{display:block;font-size:15px}
+.exmiss small{color:var(--mut)}
+@media(max-width:600px){.exlv{grid-template-columns:minmax(0,1fr)}.exlv button{min-height:0}.exparts>div{grid-template-columns:minmax(0,1fr) 44px}.exparts .pbar{grid-column:1/-1;grid-row:2}}
+</style>
+<div class="exhead" id="exhead"></div>
+<div class="exbarw"><i id="exbar"></i></div>
+<div class="exbody" id="exbody"></div>
+</div>
 </div></section>
 
 <section class="band all" id="alle"><div class="wrap">
@@ -1097,7 +1161,7 @@ summary span{color:var(--mut);font-size:15px}
 <script>
 {
 const $=id=>document.getElementById(id);
-const MODS=[['zeit','Время: который час?','#zeitquiz'],['n0','Числа 0–12','#zahlen'],['n1','Числа 13–19','#zahlen'],['n2','Числа 20–59','#zahlen'],['big','Цены, годы, большие числа','#gross'],['dat','Даты, дни, месяцы','#datum'],['hor','На слух','#hoeren'],['art','Артикли der, die, das','#artikel'],['poss','sein, seine, seinen…','#sein'],['verb','Глаголы','#verben'],['prep','Предлоги и падежи','#praep'],['plur','Множественное число','#plural'],['satz','Порядок слов','#satz'],['vocab','Слова по темам','#wortschatz'],['fam','Семья','#familie'],['phr','Фразы для жизни','#phrasen'],['lesen','Чтение','#lesen'],['brief','Письма','#briefe'],['aus','Произношение','#aussprache'],['write','Напиши сам','#schreiben'],['a1','Тест A1 — начальный','#tests'],['a2','Тест A2 — базовый','#tests'],['b1','Тест B1 — средний','#tests'],['b2','Тест B2 — выше среднего','#tests']];
+const MODS=[['zeit','Время: который час?','#zeitquiz'],['n0','Числа 0–12','#zahlen'],['n1','Числа 13–19','#zahlen'],['n2','Числа 20–59','#zahlen'],['big','Цены, годы, большие числа','#gross'],['dat','Даты, дни, месяцы','#datum'],['hor','На слух','#hoeren'],['art','Артикли der, die, das','#artikel'],['poss','sein, seine, seinen…','#sein'],['verb','Глаголы','#verben'],['prep','Предлоги и падежи','#praep'],['plur','Множественное число','#plural'],['satz','Порядок слов','#satz'],['vocab','Слова по темам','#wortschatz'],['fam','Семья','#familie'],['phr','Фразы для жизни','#phrasen'],['lesen','Чтение','#lesen'],['brief','Письма','#briefe'],['aus','Произношение','#aussprache'],['write','Напиши сам','#schreiben'],['a1','Тест A1 — начальный','#tests'],['a2','Тест A2 — базовый','#tests'],['b1','Тест B1 — средний','#tests']];
 const NOTE=[null,['sehr gut','отлично'],['gut','хорошо'],['befriedigend','удовлетворительно'],['ausreichend','достаточно'],['mangelhaft','плохо'],['ungenügend','неудовлетворительно']];
 const KEY='deutsch-progress-v1',MKEY='deutsch-mistakes-v1',YKEY='deutsch-days-v1';
 const load=(k,d)=>{try{const x=JSON.parse(localStorage.getItem(k)||'null');return x==null?d:x}catch(err){return d}};
@@ -1626,7 +1690,7 @@ gnext();prender();
 {
 const $=id=>document.getElementById(id);
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const LV={a1:['A1','начальный'],a2:['A2','базовый'],b1:['B1','средний'],b2:['B2','выше среднего']};
+const LV={a1:['A1','начальный'],a2:['A2','базовый'],b1:['B1','средний']};
 const NOTE=[null,['sehr gut','отлично'],['gut','хорошо'],['befriedigend','удовлетворительно'],['ausreichend','достаточно'],['mangelhaft','плохо'],['ungenügend','неудовлетворительно']];
 /* [тема, вопрос, перевод, [верный, неверные…], объяснение] */
 const BANK={
@@ -1695,29 +1759,8 @@ b1:[
 ['Plusquamperfekt','Nachdem ich gegessen ___, ging ich spazieren.','После того как я поел, я пошёл гулять.',['hatte','habe','hätte','war'],'После nachdem — Plusquamperfekt: hatte + Partizip II.'],
 ['je … desto','Je mehr ich lerne, ___ besser spreche ich.','Чем больше я учусь, тем лучше говорю.',['desto','als','so','wie'],'je … desto (или umso) — «чем …, тем …».'],
 ['Глагол + предлог','Ich erinnere mich gern ___ meine Kindheit.','Я с удовольствием вспоминаю своё детство.',['an','auf','über','für'],'sich erinnern an + Akkusativ.']
-],
-b2:[
-['Konjunktiv II прошедшего','Wenn ich das gewusst ___, wäre ich gekommen.','Если бы я это знал, я бы пришёл.',['hätte','wäre','habe','hatte'],'Нереальное в прошлом: hätte/wäre + Partizip II. wissen → hätte gewusst.'],
-['Passiv с модальным глаголом','Die Rechnung muss bis Freitag bezahlt ___.','Счёт нужно оплатить до пятницы.',['werden','worden','wurde','geworden'],'Модальный глагол + Partizip II + werden: muss bezahlt werden.'],
-['Passiv Perfekt','Der Brief ist schon geschrieben ___.','Письмо уже написано.',['worden','geworden','werden','wurde'],'В пассиве Perfekt — worden (без ge-): ist geschrieben worden.'],
-['Partizip I','Das ___ Kind braucht Hilfe.','Плачущему ребёнку нужна помощь.',['weinende','geweinte','weinend','weinenden'],'Partizip I (инфинитив + d) как прилагательное: das weinende Kind.'],
-['Partizip II','Das ___ Auto steht vor dem Haus.','Отремонтированная машина стоит перед домом.',['reparierte','reparierende','repariert','reparierten'],'Partizip II как прилагательное — то, что уже сделано: das reparierte Auto.'],
-['Konjunktiv I','Der Minister sagte, er ___ keine Zeit.','Министр сказал, что у него нет времени.',['habe','haben','habest','hätten'],'Косвенная речь в новостях — Konjunktiv I: er habe.'],
-['Двойные союзы','Ich habe ___ Zeit ___ Geld.','У меня нет ни времени, ни денег.',['weder … noch','sowohl … als auch','entweder … oder','nicht nur … sondern auch'],'weder … noch — «ни …, ни …».'],
-['Номинализация','Bei der ___ des Antrags hilft Ihnen Frau Müller.','С оформлением заявления вам поможет госпожа Мюллер.',['Bearbeitung','Bearbeiten','bearbeitet','Bearbeiter'],'После der нужно существительное женского рода: bearbeiten → die Bearbeitung.'],
-['Относительные в Genitiv','Der Autor, ___ Buch ich gerade lese, kommt aus Wien.','Автор, чью книгу я сейчас читаю, из Вены.',['dessen','deren','dem','den'],'«чей» для der и das — dessen.'],
-['Относительные в Genitiv','Das ist die Kollegin, ___ Sohn in Berlin studiert.','Это коллега, чей сын учится в Берлине.',['deren','dessen','der','die'],'«чей» для die и множественного числа — deren.'],
-['Предлоги с Genitiv','___ der Ferien ist die Schule geschlossen.','Во время каникул школа закрыта.',['Während','Seit','Bei','Mit'],'während + Genitiv — «во время».'],
-['Futur II','Bis morgen ___ ich den Bericht geschrieben haben.','К завтрашнему дню я уже напишу отчёт.',['werde','würde','wurde','habe'],'Futur II: werden + Partizip II + haben/sein — действие будет завершено к моменту в будущем.'],
-['Местоименные наречия','Ich freue mich schon ___, dich nächste Woche zu sehen.','Я уже с нетерпением жду встречи с тобой на следующей неделе.',['darauf','dafür','darüber','daran'],'sich freuen auf — о будущем → darauf. sich freuen über — о том, что уже есть.'],
-['Союзы','Es regnete stark, ___ das Spiel abgesagt wurde.','Шёл сильный дождь, так что игру отменили.',['sodass','damit','obwohl','um'],'sodass — «так что» (следствие). damit — «чтобы» (цель).'],
-['lassen','Ich ___ mein Auto in der Werkstatt reparieren.','Я отдаю машину в ремонт в мастерскую.',['lasse','mache','gebe','bin'],'lassen + инфинитив — «поручить сделать»: Ich lasse das Auto reparieren.'],
-['Модальные в Perfekt','Ich habe gestern lange arbeiten ___.','Вчера мне пришлось долго работать.',['müssen','gemusst','muss','musste'],'Модальный глагол рядом с другим глаголом в Perfekt стоит в инфинитиве: habe arbeiten müssen.'],
-['als + Konjunktiv II','Er tut so, als ___ er alles.','Он делает вид, будто знает всё.',['wüsste','weiß','wusste','gewusst'],'als (будто) + Konjunktiv II, глагол сразу после als: als wüsste er alles.'],
-['n-склонение','Ich habe gestern mit dem ___ gesprochen.','Вчера я поговорил со студентом.',['Studenten','Student','Studente','Studentes'],'Слова n-склонения (der Student, der Kollege) получают -en во всех падежах, кроме Nominativ.'],
-['Прилагательное без артикля','Bei ___ Wetter gehen wir spazieren.','В хорошую погоду мы идём гулять.',['schönem','schönen','schöner','schönes'],'Без артикля прилагательное само показывает падеж: Dativ ср.р. → -em.'],
-['anstatt … zu','___ zu arbeiten, sieht er den ganzen Tag fern.','Вместо того чтобы работать, он весь день смотрит телевизор.',['Anstatt','Um','Ohne','Damit'],'(an)statt … zu — «вместо того чтобы».']
-]};
+]
+};
 const KEY='deutsch-tests-v1';
 let R={};try{R=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(err){R={}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(R))}catch(err){}};
@@ -2343,14 +2386,14 @@ G.verb=()=>{const sv=VB.filter(v=>!v.f[0].includes(' '));if(rnd(2)){const v=sv[r
   const v=VB[rnd(VB.length)],a=v.aux==='s'?'ist':'hat',b=v.aux==='s'?'hat':'ist',f=fakeP2(v);return{q:`Perfekt: er ___ (${v.inf} — ${v.ru})`,ok:`${a} ${v.p2}`,o:[`${b} ${v.p2}`,`${a} ${f}`,`${b} ${f}`],h:`${auxRule(v)} Partizip II: ${v.p2}.`}};
 G.phr=()=>{const c=PH[rnd(PH.length)][1],k=rnd(c.length);return{q:`Как сказать: «${c[k][1]}»?`,ok:c[k][0],o:shuf(c.filter((_,j)=>j!==k).map(x=>x[0])),h:''}};
 const BANK=window.DTests&&DTests.bank;
-for(const L of ['a1','a2','b1','b2'])G[L]=()=>{const x=BANK[L][rnd(BANK[L].length)];return{q:x[1],sub:x[2],ok:x[3][0],o:x[3].slice(1),h:x[4]}};
+for(const L of ['a1','a2','b1'])G[L]=()=>{const x=BANK[L][rnd(BANK[L].length)];return{q:x[1],sub:x[2],ok:x[3][0],o:x[3].slice(1),h:x[4]}};
 
-window.DG=G;
+window.DG=G;window.DLS=LS;
 /* trainers on the page */
 quiz('pz','prep',G.prep);quiz('pl','plur',G.plur);quiz('au','aus',G.aus);
 
 /* ================= daily lesson & blitz ================= */
-const LMODS=['zeit','n0','n1','n2','big','dat','art','poss','verb','prep','plur','satz','vocab','fam','phr','aus','a1','a2','b1','b2'];
+const LMODS=['zeit','n0','n1','n2','big','dat','art','poss','verb','prep','plur','satz','vocab','fam','phr','aus','a1','a2','b1'];
 const mname=k=>(window.DProg&&DProg.mods.find(m=>m[0]===k)||[0,k])[1];
 const testPassed=k=>{const r=load('deutsch-tests-v1',{});return!!(r&&r[k]&&r[k].passed)};
 function pickMod(pool){const wt=k=>{const g=DProg.grade(k);return g===0?2:g>=5?4:g>=3?3:1};let tot=0;const ws=pool.map(k=>{const x=wt(k);tot+=x;return x});let r=Math.random()*tot;for(let i=0;i<pool.length;i++){r-=ws[i];if(r<=0)return pool[i]}return pool[0]}
@@ -2358,7 +2401,7 @@ function buildLesson(){
   const items=[],seen=new Set();
   const ml=shuf(DProg.mistList().filter(m=>m.o&&m.o.filter(x=>x!==m.a).length)).slice(0,6);
   for(const m of ml){items.push({mod:m.m,mist:m.id,q:m.q,ok:m.a,o:m.o.filter(x=>x!==m.a),h:m.h});seen.add(m.q)}
-  const lv=['a1','a2','b1','b2'],allow=['a1'];for(let i=0;i<3;i++)if(testPassed(lv[i]))allow.push(lv[i+1]);else break;
+  const lv=['a1','a2','b1'],allow=['a1'];for(let i=0;i<2;i++)if(testPassed(lv[i]))allow.push(lv[i+1]);else break;
   const pool=LMODS.filter(k=>G[k]&&(!/^[ab][12]$/.test(k)||allow.includes(k)));
   let g=0;while(items.length<20&&g++<200){const k=pickMod(pool),q=G[k]();if(seen.has(q.q))continue;seen.add(q.q);items.push({mod:k,...q})}
   return items;
@@ -2509,6 +2552,152 @@ $('fmopts').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 $('fmnext').addEventListener('click',fask);
 if(window.DG)window.DG.fam=GF;
 fdet('Mutter');fstory();fask();
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const uniq=(ok,list,n=3)=>{const o=[];for(const x of list)if(x!=null&&x!==''&&x!==ok&&!o.includes(x)&&o.length<n)o.push(x);return o};
+const load=(k,d)=>{try{const x=JSON.parse(localStorage.getItem(k)||'null');return x==null?d:x}catch(err){return d}};
+const store=(k,v)=>{try{localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v))}catch(err){}};
+const rec=(k,ok,item)=>window.DProg?DProg.rec(k,ok,item):'';
+const NOTE=[null,['sehr gut','отлично'],['gut','хорошо'],['befriedigend','удовлетворительно'],['ausreichend','достаточно'],['mangelhaft','плохо'],['ungenügend','неудовлетворительно']];
+const gradeOf=p=>p>=.95?1:p>=.85?2:p>=.7?3:p>=.55?4:p>=.35?5:6;
+const LVX={a1:{n:'A1',ru:'начальный',min:20},a2:{n:'A2',ru:'базовый',min:25},b1:{n:'B1',ru:'средний',min:30}};
+const ORDER=['a1','a2','b1'];
+/* listening: [spoken text, translation, question, [correct, wrong...]] */
+const HOER={
+a1:[['Der Zug nach Hamburg fährt heute um vierzehn Uhr fünfunddreißig von Gleis sieben.','Поезд до Гамбурга сегодня отправляется в 14:35 с седьмого пути.','Von welchem Gleis fährt der Zug?',['Gleis 7','Gleis 17','Gleis 70','Gleis 4']],
+ ['Hallo, hier ist Maria. Ich komme heute nicht zum Kurs. Ich bin krank. Bis Donnerstag!','Привет, это Мария. Я сегодня не приду на курс. Я заболела. До четверга!','Warum kommt Maria nicht zum Kurs?',['Sie ist krank.','Sie hat keine Zeit.','Sie muss arbeiten.','Sie ist im Urlaub.']],
+ ['Die Äpfel kosten heute nur zwei Euro neunzig das Kilo.','Яблоки сегодня стоят всего 2,90 евро за килограмм.','Was kostet ein Kilo Äpfel?',['2,90 €','2,19 €','9,20 €','12,90 €']],
+ ['Die Praxis von Doktor Weber ist am Montag und am Mittwoch von acht bis zwölf Uhr geöffnet.','Практика доктора Вебера открыта в понедельник и среду с 8 до 12 часов.','Wann ist die Praxis geöffnet?',['Montag und Mittwoch, 8 bis 12 Uhr','Montag bis Freitag, 8 bis 12 Uhr','Montag und Mittwoch, 12 bis 18 Uhr','Dienstag und Donnerstag, 8 bis 12 Uhr']]],
+a2:[['Achtung am Gleis drei: Der Regionalexpress nach München hat heute etwa zwanzig Minuten Verspätung.','Внимание, путь 3: региональный экспресс до Мюнхена сегодня опаздывает примерно на двадцать минут.','Was ist mit dem Zug nach München?',['Er kommt etwa 20 Minuten später.','Er fällt heute aus.','Er fährt von Gleis 13.','Er kommt 20 Minuten früher.']],
+ ['Guten Tag, hier ist die Zahnarztpraxis Schulz. Ihr Termin am Freitag muss leider ausfallen. Bitte rufen Sie uns an, um einen neuen Termin zu vereinbaren.','Добрый день, это стоматология Шульц. Ваш приём в пятницу, к сожалению, отменяется. Пожалуйста, позвоните нам, чтобы записаться на новое время.','Was soll man tun?',['Die Praxis anrufen','Am Freitag zur Praxis gehen','Eine E-Mail schreiben','Gar nichts']],
+ ['Am Samstag machen wir eine Party bei mir. Kannst du einen Salat mitbringen? Getränke haben wir genug.','В субботу у меня вечеринка. Можешь принести салат? Напитков у нас достаточно.','Was soll man mitbringen?',['einen Salat','Getränke','einen Kuchen','nichts']],
+ ['Wegen Bauarbeiten fährt die U-Bahn-Linie zwei bis Sonntag nicht. Bitte nehmen Sie den Bus.','Из-за строительных работ вторая линия метро не ходит до воскресенья. Пожалуйста, пользуйтесь автобусом.','Wie fährt man bis Sonntag?',['mit dem Bus','mit der U2','mit dem Taxi','mit dem Zug']]],
+b1:[['Liebe Kundinnen und Kunden, unser Geschäft schließt heute ausnahmsweise schon um achtzehn Uhr, weil wir Inventur machen. Ab morgen sind wir wieder wie gewohnt bis zwanzig Uhr für Sie da.','Уважаемые покупатели, сегодня наш магазин в виде исключения закрывается уже в 18 часов, потому что у нас инвентаризация. С завтрашнего дня мы снова работаем, как обычно, до 20 часов.','Warum schließt das Geschäft heute früher?',['wegen der Inventur','wegen eines Feiertags','weil es renoviert wird','weil Personal fehlt']],
+ ['Ich habe lange überlegt, ob ich in eine größere Wohnung ziehen soll. Am Ende bin ich doch geblieben, weil die Miete hier viel günstiger ist und ich nur zehn Minuten zur Arbeit brauche.','Я долго думал, переехать ли в квартиру побольше. В итоге всё-таки остался, потому что аренда здесь намного дешевле, а до работы мне всего десять минут.','Warum ist die Person nicht umgezogen?',['Die Miete ist günstig und die Arbeit ist nah.','Die neue Wohnung war zu klein.','Sie hat keine Wohnung gefunden.','Der Vermieter wollte es nicht.']],
+ ['Der Wetterbericht für morgen: Am Vormittag ist es noch sonnig, aber am Nachmittag kommen Gewitter und starker Regen. Die Temperaturen sinken auf vierzehn Grad.','Прогноз погоды на завтра: до обеда ещё солнечно, но после обеда придут грозы и сильный дождь. Температура опустится до четырнадцати градусов.','Wie wird das Wetter am Nachmittag?',['Gewitter und starker Regen','sonnig und warm','Schnee','windig, aber trocken']],
+ ['Wer an dem Sprachkurs teilnehmen möchte, muss sich bis zum Ende des Monats online anmelden. Eine Anmeldung per Telefon ist leider nicht möglich.','Кто хочет участвовать в языковом курсе, должен записаться онлайн до конца месяца. Записаться по телефону, к сожалению, нельзя.','Wie kann man sich anmelden?',['nur online','per Telefon','im Büro','per Post']]]};
+const WS={a1:['vocab','vocab','vocab','dat','n2','art'],a2:['verb','verb','plur','plur','phr','fam'],b1:['prep','prep','prep','satz','verb','phr']};
+function buildExam(k){
+  const L=LVX[k].n,parts=[];
+  const texts=(window.DLS||[]).filter(t=>t[0].startsWith(L));
+  const lq=[];texts.forEach(t=>t[3].forEach(q=>lq.push({type:'read',title:t[0],text:t[1],tru:t[2],q:q[0],ok:q[1][0],opts:shuf(q[1].slice()),h:'Ответ есть в тексте.'})));
+  parts.push({n:'Lesen',ru:'Чтение',hint:'Прочитай текст и ответь на вопросы к нему.',items:lq});
+  parts.push({n:'Hören',ru:'Аудирование',hint:'Нажми «Слушать». Каждый текст можно прослушать два раза.',items:shuf(HOER[k].slice()).map(x=>({type:'hear',say:x[0],tru:x[1],q:x[2],ok:x[3][0],opts:shuf(x[3].slice()),h:`Звучало: «${x[0]}» — ${x[1]}`}))});
+  const B=(window.DTests&&DTests.bank&&DTests.bank[k])||[];
+  parts.push({n:'Grammatik',ru:'Грамматика',hint:'Выбери слово, которое подходит в пропуск.',items:shuf(B.slice()).slice(0,6).map(x=>({type:'mc',q:x[1],sub:x[2],ok:x[3][0],opts:shuf(x[3].slice()),h:x[4]}))});
+  const G=window.DG||{},seen=new Set(),wi=[];
+  for(const g of WS[k]){if(!G[g])continue;let q,t=0;do{q=G[g]();t++}while(seen.has(q.q)&&t<12);seen.add(q.q);wi.push({type:'mc',q:q.q,sub:q.sub||'',ok:q.ok,opts:shuf([q.ok,...uniq(q.ok,q.o)]),h:q.h||''})}
+  parts.push({n:'Wortschatz',ru:'Лексика',hint:'Слова, фразы и формы — выбери правильный вариант.',items:wi});
+  return parts.filter(p=>p.items.length);
+}
+let X=null,quitArmed=0;
+const total=()=>X.parts.reduce((s,p)=>s+p.items.length,0);
+const doneCount=()=>X.parts.slice(0,X.pi).reduce((s,p)=>s+p.items.length,0)+X.qi;
+const hasVoice=()=>!!(window.DX&&DX.hasVoice());
+function head(meta){
+  const t=X&&X.end?Math.max(0,Math.round((X.end-Date.now())/1000)):0;
+  $('exhead').innerHTML=`<b>Prüfung ${X?LVX[X.k].n:'A1–B1'}</b><span class="exmeta">${esc(meta||'')}</span>${X&&X.end?`<span class="extime${t<120?' low':''}" id="extime">${pad(Math.floor(t/60))}:${pad(t%60)}</span>`:''}<button class="exquit" id="exquit">${X&&X.end?'Выйти':'Закрыть'}</button>`;
+  $('exbar').style.width=X&&X.parts?doneCount()/total()*100+'%':'0';
+}
+function openExam(k){
+  $('exov').hidden=false;document.body.style.overflow='hidden';X=null;
+  if(k&&LVX[k])showInfo(k);else showStart();
+  $('exov').scrollTop=0;
+}
+function closeExam(){
+  if(X&&X.timer)clearInterval(X.timer);X=null;quitArmed=0;
+  $('exov').hidden=true;document.body.style.overflow='';renderPanel();
+}
+function best(k){const r=load('deutsch-exam-v1',{});return r&&r[k]}
+function showStart(){
+  X=null;head('выбери уровень');
+  $('exbody').innerHTML=`<h2 class="expart">Тренировочный экзамен</h2><p class="lead">Как настоящий экзамен: четыре части — Lesen, Hören, Grammatik, Wortschatz — и таймер. Ответы проверяются только в конце, а потом ты увидишь «сертификат» с баллами и разбор ошибок.</p>
+  <div class="exlv">${ORDER.map(k=>{const b=best(k);return `<button data-lv="${k}"><b>${LVX[k].n}</b><span>${LVX[k].ru} · ${LVX[k].min} мин</span><small>${b?`лучший результат: ${b.best} %${b.passed?' · сдан ✓':''}`:'ещё не сдавал'}</small></button>`}).join('')}</div>`;
+}
+function showInfo(k){
+  X={k,parts:buildExam(k),pi:0,qi:0,ans:[],end:0,timer:0,pick:null,plays:0};
+  head(`уровень ${LVX[k].ru}`);
+  $('exbody').innerHTML=`<h2 class="expart">Экзамен ${LVX[k].n}</h2><p class="lead">${total()} вопросов, ${LVX[k].min} минут. Экзамен сдан, если набрано хотя бы 60 %.</p>
+  <ol class="exlist">${X.parts.map(p=>`<li><b>${p.n}</b> — ${p.ru}, ${p.items.length} ${p.items.length<5?'вопроса':'вопросов'}</li>`).join('')}</ol>
+  ${hasVoice()?'':'<p class="xfb">На этом устройстве нет немецкого голоса, поэтому в части Hören вместо прослушивания будет показан текст.</p>'}
+  <div class="exnav"><button class="btn pri" id="exbegin">Начать экзамен</button><button class="btn" id="exback">Другой уровень</button></div>`;
+}
+function begin(){X.end=Date.now()+LVX[X.k].min*60000;X.timer=setInterval(tick,1000);showPartIntro()}
+function tick(){if(!X||!X.end)return;const t=Math.max(0,Math.round((X.end-Date.now())/1000)),el=$('extime');if(el){el.textContent=`${pad(Math.floor(t/60))}:${pad(t%60)}`;el.classList.toggle('low',t<120)}if(!t)finish(true)}
+function showPartIntro(){
+  const p=X.parts[X.pi];head(`Teil ${X.pi+1} из ${X.parts.length} · ${p.n}`);
+  $('exbody').innerHTML=`<p class="fmeta">Teil ${X.pi+1}</p><h2 class="expart">${p.n}</h2><p class="lead">${p.ru}. ${p.hint}</p><div class="exnav"><button class="btn pri" id="exgo">Дальше</button></div>`;
+}
+function showQ(){
+  const p=X.parts[X.pi],it=p.items[X.qi];X.pick=null;X.plays=0;
+  head(`${p.n} · вопрос ${doneCount()+1} из ${total()}`);
+  let pre='';
+  if(it.type==='read')pre=`<div class="extext"><b>${esc(it.title)}</b>\n${esc(it.text)}</div>`;
+  if(it.type==='hear')pre=hasVoice()?`<div class="exnav"><button class="btn pri" id="explay">Слушать</button><span class="score" id="explays">можно 2 раза</span></div>`:`<div class="extext">${esc(it.say)}</div><p class="fmeta">Нет немецкого голоса — вместо прослушивания прочитай текст.</p>`;
+  $('exbody').innerHTML=`${pre}<p class="exq">${esc(it.q)}</p>${it.sub?`<p class="fmeta">${esc(it.sub)}</p>`:''}<div class="exopts" id="exopts">${it.opts.map(o=>`<button>${esc(o)}</button>`).join('')}</div>
+  <div class="exnav"><button class="btn pri" id="exnext" disabled>${X.qi+1<p.items.length||X.pi+1<X.parts.length?'Дальше':'Закончить экзамен'}</button></div>`;
+  $('exov').scrollTop=0;
+}
+function answer(){
+  const p=X.parts[X.pi],it=p.items[X.qi],ok=X.pick===it.ok;
+  X.ans.push({pi:X.pi,it,pick:X.pick,ok});
+  const q=it.type==='read'?`${it.title}: ${it.q}`:it.type==='hear'?`Аудирование: ${it.q} (текст: «${it.say}»)`:it.q+(it.sub?' — '+it.sub:'');
+  rec(X.k,ok,{q,a:it.ok,o:it.opts,h:it.h});
+  X.qi++;if(X.qi>=p.items.length){X.pi++;X.qi=0;if(X.pi>=X.parts.length){finish(false);return}showPartIntro()}else showQ();
+}
+function finish(timeout){
+  if(X.timer)clearInterval(X.timer);X.timer=0;
+  const by=X.parts.map((p,i)=>({n:p.n,ru:p.ru,t:p.items.length,c:X.ans.filter(a=>a.pi===i&&a.ok).length}));
+  const T=total(),C=by.reduce((s,b)=>s+b.c,0),pct=Math.round(C/T*100),g=gradeOf(C/T),passed=pct>=60,k=X.k;
+  const R=load('deutsch-exam-v1',{})||{},r=R[k]||{best:0,runs:0,passed:false};r.runs++;r.best=Math.max(r.best,pct);r.last=pct;if(passed)r.passed=true;R[k]=r;store('deutsch-exam-v1',R);
+  if(passed){const t=load('deutsch-tests-v1',{})||{},q=t[k]||{best:0,runs:0,passed:false};q.passed=true;t[k]=q;store('deutsch-tests-v1',t)}
+  const miss=X.ans.filter(a=>!a.ok),unanswered=T-X.ans.length;X.end=0;
+  const name=load('deutsch-exam-name','')||'',d=new Date(),date=`${pad(d.getDate())}.${pad(d.getMonth()+1)}.${d.getFullYear()}`,nx=ORDER[ORDER.indexOf(k)+1];
+  head(timeout?'время вышло':'результат');$('exbar').style.width='100%';
+  $('exbody').innerHTML=`<div class="excert"><p class="fmeta">Тренировочный экзамен · не официальный сертификат</p><h2 class="expart">Prüfungstraining Deutsch ${LVX[k].n}</h2>
+  <label class="exname">Имя<input id="exname" value="${esc(name)}" placeholder="впиши своё имя" autocomplete="off"></label>
+  <p class="fmeta">${date}</p>
+  <div class="exscore"><span class="tbig g${g}">${g}</span><div><b>${C} из ${T} · ${pct} %</b><span>${NOTE[g][0]} — ${NOTE[g][1]}</span><span class="${passed?'expass':'exfail'}">${passed?'bestanden — сдан ✓':'nicht bestanden — пока не сдан (нужно 60 %)'}</span></div></div>
+  <div class="exparts">${by.map(b=>`<div><span>${b.n} <i>${b.ru}</i></span><span class="pbar"><i style="width:${b.t?Math.round(b.c/b.t*100):0}%"></i></span><b>${b.c}/${b.t}</b></div>`).join('')}</div>
+  ${timeout&&unanswered?`<p class="xfb">Время вышло: ${unanswered} ${unanswered===1?'вопрос остался':'вопросов осталось'} без ответа.</p>`:''}</div>
+  ${miss.length?`<h3 class="exh3">Разбор ошибок</h3><ol class="exmiss">${miss.map(a=>`<li><b>${esc(a.it.q)}</b>${a.it.sub?` <i>${esc(a.it.sub)}</i>`:''}<span>твой ответ: ${esc(a.pick||'—')} · правильно: <b>${esc(a.it.ok)}</b></span><small>${esc(a.it.h||'')}</small></li>`).join('')}</ol><p class="fmeta">Все ошибки уже записаны в «Тетрадь ошибок».</p>`:'<p class="xfb">Ни одной ошибки — отлично!</p>'}
+  <div class="exnav"><button class="btn pri" id="exagain">Сдать ещё раз</button>${nx&&passed?`<button class="btn" data-lv="${nx}">Экзамен ${LVX[nx].n} →</button>`:''}<button class="btn" id="exclose">Закрыть</button></div>`;
+  $('exov').scrollTop=0;
+  if(window.DProg)DProg.msg(passed?`Экзамен ${LVX[k].n} сдан: ${pct} %, оценка ${g} — ${NOTE[g][0]}!`:`Экзамен ${LVX[k].n}: ${pct} %. Нужно 60 % — попробуй ещё раз.`);
+}
+$('exov').addEventListener('click',e=>{
+  const t=e.target;
+  if(t.closest('#exquit')){
+    if(!X||!X.end){closeExam();return}
+    if(!quitArmed){quitArmed=setTimeout(()=>{quitArmed=0;const b=$('exquit');if(b)b.textContent='Выйти'},4000);t.closest('#exquit').textContent='Точно выйти? Нажми ещё раз';return}
+    clearTimeout(quitArmed);closeExam();return;
+  }
+  const lv=t.closest('[data-lv]');if(lv){if(X&&X.timer)clearInterval(X.timer);showInfo(lv.dataset.lv);$('exov').scrollTop=0;return}
+  if(t.closest('#exback')){showStart();return}
+  if(t.closest('#exbegin')){begin();return}
+  if(t.closest('#exgo')){showQ();return}
+  if(t.closest('#explay')){if(X.plays>=2)return;X.plays++;DX.speak(X.parts[X.pi].items[X.qi].say);$('explays').textContent=X.plays>=2?'прослушано 2 раза':'можно ещё 1 раз';if(X.plays>=2)$('explay').disabled=true;return}
+  const o=t.closest('#exopts button');if(o){$('exopts').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===o));X.pick=o.textContent;$('exnext').disabled=false;return}
+  if(t.closest('#exnext')){if(X.pick!=null)answer();return}
+  if(t.closest('#exagain')){showInfo(X.k);begin();return}
+  if(t.closest('#exclose')){closeExam();return}
+});
+$('exov').addEventListener('input',e=>{if(e.target.id==='exname')store('deutsch-exam-name',JSON.stringify(e.target.value.slice(0,40)))});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-exam]');if(b){e.preventDefault();openExam(b.dataset.exam||null)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('exov').hidden&&!(X&&X.end))closeExam()});
+function renderPanel(){
+  const el=$('exlvs');if(!el)return;
+  el.innerHTML=ORDER.map(k=>{const b=best(k);return `<button class="exlvc" data-exam="${k}"><b>Экзамен ${LVX[k].n}</b><span>${LVX[k].ru} · Lesen, Hören, Grammatik, Wortschatz · ${LVX[k].min} мин</span><small>${b?`лучший результат: ${b.best} %${b.passed?' · сдан ✓':''}`:'ещё не сдавал'}</small></button>`}).join('');
+}
+renderPanel();
+window.DExam={open:openExam};
+if(location.hash==='#exam')openExam();
 }
 </script>
 <script>

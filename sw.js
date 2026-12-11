@@ -1,6 +1,6 @@
 /* Deutsch lernen — service worker: works offline.
    After changing any file except index.html, raise VERSION so phones download the new files. */
-const VERSION='deutsch-v1';
+const VERSION='deutsch-v2';
 const ASSETS=["./", "index.html", "fonts.css", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-192.png", "icon-maskable-512.png", "apple-touch-icon.png", "favicon-64.png", "fira-sans-condensed-cyrillic-600-normal.woff2", "fira-sans-condensed-cyrillic-700-normal.woff2", "fira-sans-condensed-latin-600-normal.woff2", "fira-sans-condensed-latin-700-normal.woff2", "fira-sans-cyrillic-400-normal.woff2", "fira-sans-cyrillic-500-normal.woff2", "fira-sans-cyrillic-600-normal.woff2", "fira-sans-cyrillic-700-normal.woff2", "fira-sans-latin-400-normal.woff2", "fira-sans-latin-500-normal.woff2", "fira-sans-latin-600-normal.woff2", "fira-sans-latin-700-normal.woff2"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VERSION).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
