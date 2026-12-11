@@ -70,7 +70,7 @@ time{white-space:nowrap;font-variant-numeric:tabular-nums}
 </style>
 <h1>Который час по-немецки</h1>
 <p class="sub">Любое время с 00:00 до 23:59: как сказать в разговоре, как официально и как это произносится.</p>
-<p class="jump"><a href="#lektion">Урок дня и блиц</a><a href="#fortschritt">Мой прогресс</a><a href="#fehler">Тетрадь ошибок</a><a href="#heute">Слова дня</a><a href="#zahlen">Числа 0–59</a><a href="#gross">Цены, годы, телефон</a><a href="#regeln">Правила и тест времени</a><a href="#vonbis">С … до …</a><a href="#datum">Даты</a><a href="#hoeren">На слух</a><a href="#artikel">Артикли</a><a href="#sein">sein, seine</a><a href="#verben">Глаголы</a><a href="#praep">Предлоги</a><a href="#plural">Множественное число</a><a href="#satz">Порядок слов</a><a href="#wortschatz">Слова по темам</a><a href="#familie">Семья</a><a href="#phrasen">Фразы</a><a href="#lesen">Чтение</a><a href="#briefe">Письма</a><a href="#aussprache">Произношение</a><a href="#schreiben">Напиши сам</a><a href="#tests">Экзамены A1–B1</a><a href="#alle">Все минуты</a></p>
+<p class="jump"><a href="#lektion">Урок дня и блиц</a><a href="#fortschritt">Мой прогресс</a><a href="#fehler">Тетрадь ошибок</a><a href="#heute">Слова дня</a><a href="#zahlen">Числа 0–59</a><a href="#gross">Цены, годы, телефон</a><a href="#regeln">Правила и тест времени</a><a href="#vonbis">С … до …</a><a href="#datum">Даты</a><a href="#hoeren">На слух</a><a href="#artikel">Артикли</a><a href="#sein">sein, seine</a><a href="#verben">Глаголы</a><a href="#praep">Предлоги</a><a href="#plural">Множественное число</a><a href="#satz">Порядок слов</a><a href="#wortschatz">Слова по темам</a><a href="#familie">Семья</a><a href="#phrasen">Фразы</a><a href="#lesen">Чтение</a><a href="#briefe">Письма</a><a href="#aussprache">Произношение</a><a href="#schreiben">Напиши сам</a><a href="#diktat">Диктант</a><a href="#tests">Экзамены A1–B1</a><a href="#alle">Все минуты</a></p>
 <div class="inst" id="inst" hidden><button id="instbtn" hidden>Установить приложение</button><span id="insthint"></span></div>
 <div class="exrow"><button data-exam="">Экзамен A1–B1</button><span>как настоящий: чтение, аудирование, грамматика, лексика, таймер</span></div>
 <div class="conv">
@@ -1007,6 +1007,86 @@ td b{font-weight:700}
 </form>
 </div></section>
 
+<section class="band diktat" id="diktat"><div class="wrap">
+<style>
+.diktat{border-top:1px solid var(--line)}
+.dksegs{display:flex;flex-wrap:wrap;gap:0 10px;align-items:center}
+.dkbest{margin:12px 0 0;font-size:15px;color:var(--mut)}
+.dkcard{margin-top:16px}
+.dktop{display:flex;align-items:center;gap:12px}
+.dktop .fmeta{flex:1 1 auto}
+.dkprog{flex:0 0 min(140px,34%);height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
+.dkprog i{display:block;height:100%;width:0;background:var(--m);border-radius:inherit;transition:width .3s}
+.dkplay{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.dkbig{display:inline-flex;align-items:center;gap:8px;min-height:56px;padding:0 22px 0 14px;border-radius:99px;border:0;background:#e2001a;color:#fff;font:600 19px/1 "Fira Sans",system-ui,sans-serif;cursor:pointer}
+.dkbig svg{width:28px;height:28px;flex:none}
+.dkbig[hidden],.dkplay [hidden],.dksegs .seg[hidden],#dkum[hidden]{display:none}
+#dkum{gap:5px}#dkum button{min-width:38px;min-height:42px}
+.dkin[rows="1"]{resize:none}
+.dklink{margin:10px 0 0;padding:4px 0;border:0;background:none;color:var(--m);font:15px/1.3 "Fira Sans",system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.dklink[hidden]{display:none}
+.dknv{margin:12px 0 0}
+.dkflash{margin:14px 0 0;padding:14px 16px;border-radius:12px;background:var(--soft);font:600 clamp(22px,3.4vw,30px)/1.3 "Fira Sans",system-ui,sans-serif;overflow-wrap:anywhere}
+.dkflash i{display:block;height:4px;margin-top:10px;border-radius:99px;background:var(--m);transform-origin:left}
+.dkru{margin:12px 0 0;font-size:17px;color:var(--mut)}
+.dkin{display:block;width:100%;margin-top:14px;min-height:56px;border-radius:12px;border:2px solid var(--line);padding:12px 14px;background:var(--bg);color:var(--ink);font:20px/1.35 "Fira Sans",system-ui,sans-serif;resize:vertical}
+.dkin:focus{border-color:var(--m);outline:none}
+.dkin:disabled{opacity:.75}
+.dkres{margin:14px 0 0;padding:14px 16px;border-radius:12px;background:var(--soft);font-size:16px}
+.dkres.ok{background:light-dark(#e3f5ec,#12301f)}
+.dkres.no{background:light-dark(#fde8ea,#3a1519)}
+.dkres>b{font-size:18px}
+.dkline{margin:6px 0 0;font:500 22px/1.75 "Fira Sans",system-ui,sans-serif;overflow-wrap:anywhere}
+.dkw{padding:1px 3px;border-radius:6px}
+.dkw.case{background:light-dark(#ffe9c2,#4a330c);color:light-dark(#7a4600,#ffcf85)}
+.dkw.no{background:light-dark(#fff,#16224a);box-shadow:inset 0 0 0 2px var(--red)}
+.dkw.no u{color:var(--red);text-decoration:underline 2px;text-underline-offset:3px}
+.dkw s{margin-right:5px;color:var(--mut);font-weight:400}
+.dkw.miss{color:var(--red);text-decoration:underline dashed 2px;text-underline-offset:5px}
+.dkw.extra s{margin:0;color:var(--red)}
+.dkres .dkru{margin-top:6px;font-size:16px}
+.dktips{margin:10px 0 0;padding-left:20px}
+.dktips li+li{margin-top:4px}
+.dklegend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:10px 0 0;font-size:14px;color:var(--mut)}
+.dklegend span{display:inline-flex;align-items:center;gap:6px}
+.dklegend i{display:inline-block;width:14px;height:14px;border-radius:4px}
+.dkend{margin-top:16px}
+.dkgrade{display:flex;align-items:center;gap:16px}
+.dkgrade>b{display:grid;place-items:center;width:76px;height:76px;flex:none;border-radius:50%;background:var(--sign);color:#fff;font:700 40px/1 "Fira Sans Condensed","Fira Sans",sans-serif}
+.dkgrade h3{margin:0;font:700 26px/1.15 "Fira Sans Condensed","Fira Sans",sans-serif}
+.dkgrade p{margin:2px 0 0;color:var(--mut)}
+.dkerr{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.dkerr li{padding:10px 14px;border-radius:12px;background:var(--soft);font-size:16px}
+.dkerr li b{display:block;font-size:18px}
+.dkerr li span{color:var(--mut)}
+@media(max-width:520px){.dkline{font-size:20px}.dkbig{flex:1 1 100%;justify-content:center}}
+</style>
+<h2>Диктант</h2>
+<p class="lead">Слушаешь и пишешь по-немецки, как в школе. После проверки видно, где ошибка: не та буква, пропущенное или лишнее слово, большая или маленькая буква. Знаки препинания не считаются, а вместо ä, ö, ü, ß можно писать ae, oe, ue, ss.</p>
+<div class="dksegs">
+<div class="seg" id="dkmode"><button data-k="s" aria-pressed="true">Фразы</button><button data-k="n" aria-pressed="false">Числа</button><button data-k="t" aria-pressed="false">Время</button></div>
+<div class="seg" id="dklvl"><button data-k="a1" aria-pressed="true">A1</button><button data-k="a2" aria-pressed="false">A2</button><button data-k="b1" aria-pressed="false">B1</button></div>
+</div>
+<p class="dkbest" id="dkbest"></p>
+<form class="wform dkcard" id="dkform" autocomplete="off">
+<div class="dktop"><p class="fmeta" id="dkmeta"></p><div class="dkprog" aria-hidden="true"><i id="dkbar"></i></div></div>
+<div class="dkplay">
+<button type="button" class="dkbig" id="dkp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><span id="dkpl">Слушать</span></button>
+<button type="button" class="btn" id="dkslow">Медленно</button>
+<button type="button" class="btn" id="dkhint" aria-pressed="false">Перевод</button>
+</div>
+<p class="fmeta dknv" id="dknv" hidden></p>
+<button type="button" class="dklink" id="dkshow">Не слышно? Показать текст на пару секунд</button>
+<p class="dkflash" id="dkflash" hidden></p>
+<p class="dkru" id="dkru" hidden></p>
+<textarea class="dkin" id="dkin" rows="2" lang="de" aria-label="Напиши, что услышал" autocapitalize="sentences" autocorrect="off" spellcheck="false"></textarea>
+<div class="wum" id="dkum"><button type="button">ä</button><button type="button">ö</button><button type="button">ü</button><button type="button">ß</button><button type="button">Ä</button><button type="button">Ö</button><button type="button">Ü</button></div>
+<div class="dkres" id="dkres" hidden aria-live="polite"></div>
+<div class="xk"><button class="btn pri" type="submit" id="dkgo">Проверить</button><button class="btn" type="button" id="dkskip">Не знаю</button><span class="score" id="dkscore"></span></div>
+</form>
+<div class="wform dkend" id="dkend" hidden aria-live="polite"></div>
+</div></section>
+
 <section class="band tests" id="tests"><div class="wrap">
 <style>
 .tests{background:var(--sign);color:#fff}
@@ -1161,7 +1241,7 @@ summary span{color:var(--mut);font-size:15px}
 <script>
 {
 const $=id=>document.getElementById(id);
-const MODS=[['zeit','Время: который час?','#zeitquiz'],['n0','Числа 0–12','#zahlen'],['n1','Числа 13–19','#zahlen'],['n2','Числа 20–59','#zahlen'],['big','Цены, годы, большие числа','#gross'],['dat','Даты, дни, месяцы','#datum'],['hor','На слух','#hoeren'],['art','Артикли der, die, das','#artikel'],['poss','sein, seine, seinen…','#sein'],['verb','Глаголы','#verben'],['prep','Предлоги и падежи','#praep'],['plur','Множественное число','#plural'],['satz','Порядок слов','#satz'],['vocab','Слова по темам','#wortschatz'],['fam','Семья','#familie'],['phr','Фразы для жизни','#phrasen'],['lesen','Чтение','#lesen'],['brief','Письма','#briefe'],['aus','Произношение','#aussprache'],['write','Напиши сам','#schreiben'],['a1','Тест A1 — начальный','#tests'],['a2','Тест A2 — базовый','#tests'],['b1','Тест B1 — средний','#tests']];
+const MODS=[['zeit','Время: который час?','#zeitquiz'],['n0','Числа 0–12','#zahlen'],['n1','Числа 13–19','#zahlen'],['n2','Числа 20–59','#zahlen'],['big','Цены, годы, большие числа','#gross'],['dat','Даты, дни, месяцы','#datum'],['hor','На слух','#hoeren'],['art','Артикли der, die, das','#artikel'],['poss','sein, seine, seinen…','#sein'],['verb','Глаголы','#verben'],['prep','Предлоги и падежи','#praep'],['plur','Множественное число','#plural'],['satz','Порядок слов','#satz'],['vocab','Слова по темам','#wortschatz'],['fam','Семья','#familie'],['phr','Фразы для жизни','#phrasen'],['lesen','Чтение','#lesen'],['brief','Письма','#briefe'],['aus','Произношение','#aussprache'],['write','Напиши сам','#schreiben'],['dikt','Диктант','#diktat'],['a1','Тест A1 — начальный','#tests'],['a2','Тест A2 — базовый','#tests'],['b1','Тест B1 — средний','#tests']];
 const NOTE=[null,['sehr gut','отлично'],['gut','хорошо'],['befriedigend','удовлетворительно'],['ausreichend','достаточно'],['mangelhaft','плохо'],['ungenügend','неудовлетворительно']];
 const KEY='deutsch-progress-v1',MKEY='deutsch-mistakes-v1',YKEY='deutsch-days-v1';
 const load=(k,d)=>{try{const x=JSON.parse(localStorage.getItem(k)||'null');return x==null?d:x}catch(err){return d}};
@@ -2698,6 +2778,304 @@ function renderPanel(){
 renderPanel();
 window.DExam={open:openExam};
 if(location.hash==='#exam')openExam();
+}
+</script>
+<script>
+{
+/* ================= Диктант ================= */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const rnd=n=>Math.floor(Math.random()*n);
+const pad=n=>String(n).padStart(2,'0');
+const load=(k,d)=>{try{const x=JSON.parse(localStorage.getItem(k)||'null');return x==null?d:x}catch(err){return d}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(err){}};
+const rec=(k,ok,item)=>window.DProg?DProg.rec(k,ok,item):'';
+const NOTE=[null,['sehr gut','отлично'],['gut','хорошо'],['befriedigend','удовлетворительно'],['ausreichend','достаточно'],['mangelhaft','плохо'],['ungenügend','неудовлетворительно']];
+const gradeOf=p=>p>=.95?1:p>=.85?2:p>=.7?3:p>=.55?4:p>=.35?5:6;
+const BKEY='deutsch-diktat-v1',N=10;
+
+const BANK={
+a1:[['Ich heiße Anna.','Меня зовут Анна.'],['Wie geht es dir?','Как у тебя дела?'],['Ich komme aus der Ukraine.','Я из Украины.'],['Ich wohne in Berlin.','Я живу в Берлине.'],['Ich bin zwanzig Jahre alt.','Мне двадцать лет.'],['Das ist mein Bruder.','Это мой брат.'],['Meine Schwester heißt Maria.','Мою сестру зовут Мария.'],['Wir haben einen Hund.','У нас есть собака.'],['Ich trinke gern Kaffee.','Я люблю пить кофе.'],['Das Wetter ist heute schön.','Погода сегодня хорошая.'],['Es ist halb acht.','Половина восьмого.'],['Der Bus kommt um neun Uhr.','Автобус приходит в девять часов.'],['Wo ist der Bahnhof?','Где вокзал?'],['Ich möchte ein Brot, bitte.','Мне хлеб, пожалуйста.'],['Was kostet das?','Сколько это стоит?'],['Das kostet drei Euro fünfzig.','Это стоит три евро пятьдесят.'],['Ich spreche ein bisschen Deutsch.','Я немного говорю по-немецки.'],['Am Montag habe ich keine Zeit.','В понедельник у меня нет времени.'],['Mein Vater arbeitet im Büro.','Мой папа работает в офисе.'],['Die Kinder spielen im Garten.','Дети играют в саду.'],['Ich lerne jeden Tag Deutsch.','Я учу немецкий каждый день.'],['Heute ist Freitag.','Сегодня пятница.'],['Ich habe Hunger.','Я хочу есть.'],['Das Zimmer ist groß und hell.','Комната большая и светлая.'],['Meine Mutter kocht sehr gut.','Моя мама очень хорошо готовит.'],['Wir gehen ins Kino.','Мы идём в кино.'],['Er fährt mit dem Fahrrad.','Он едет на велосипеде.'],['Ich stehe um sieben Uhr auf.','Я встаю в семь часов.'],['Die Schule beginnt um acht.','Школа начинается в восемь.'],['Ich habe zwei Brüder.','У меня два брата.'],['Das Buch liegt auf dem Tisch.','Книга лежит на столе.'],['Entschuldigung, wie spät ist es?','Извините, который час?'],['Es ist Viertel nach drei.','Четверть четвёртого (3:15).'],['Mein Handy ist kaputt.','Мой телефон сломался.'],['Wir wohnen in einer kleinen Wohnung.','Мы живём в маленькой квартире.'],['Wir sind eine große Familie.','Мы большая семья.'],['Die Straße ist sehr lang.','Улица очень длинная.'],['Tschüss, bis morgen!','Пока, до завтра!'],['Ich verstehe das nicht.','Я этого не понимаю.'],['Ich höre gern Musik.','Я люблю слушать музыку.'],['Morgen habe ich Geburtstag.','Завтра у меня день рождения.'],['Wo wohnst du?','Где ты живёшь?'],['Ich brauche ein neues Heft.','Мне нужна новая тетрадь.']],
+a2:[['Gestern bin ich ins Kino gegangen.','Вчера я ходил в кино.'],['Ich habe meine Hausaufgaben schon gemacht.','Я уже сделал домашнее задание.'],['Am Wochenende fahren wir zu meiner Oma.','На выходных мы едем к бабушке.'],['Kannst du mir bitte helfen?','Можешь мне, пожалуйста, помочь?'],['Ich muss heute länger arbeiten.','Сегодня мне нужно работать дольше.'],['Der Zug hat zehn Minuten Verspätung.','Поезд опаздывает на десять минут.'],['Ich hätte gern eine Tasse Tee.','Я бы хотел чашку чая.'],['Wir treffen uns um Viertel vor sechs.','Встречаемся без четверти шесть (5:45).'],['Mein Geburtstag ist am dritten Mai.','Мой день рождения третьего мая.'],['Ich interessiere mich für Musik.','Я интересуюсь музыкой.'],['Weil es regnet, bleibe ich zu Hause.','Так как идёт дождь, я остаюсь дома.'],['Sie hat zwei Kinder und einen Hund.','У неё двое детей и собака.'],['Ich war noch nie in Österreich.','Я ещё ни разу не был в Австрии.'],['Der Arzt hat mir Tabletten gegeben.','Врач дал мне таблетки.'],['Wie lange dauert die Fahrt?','Сколько длится поездка?'],['Ich suche eine Wohnung mit Balkon.','Я ищу квартиру с балконом.'],['Die Miete kostet achthundert Euro im Monat.','Аренда стоит восемьсот евро в месяц.'],['Mein Bruder ist älter als ich.','Мой брат старше меня.'],['Im Sommer ist es hier sehr heiß.','Летом здесь очень жарко.'],['Ich habe den Schlüssel vergessen.','Я забыл ключ.'],['Könnten Sie das bitte langsamer sagen?','Не могли бы вы сказать это помедленнее?'],['Wir haben uns im Urlaub kennengelernt.','Мы познакомились в отпуске.'],['Ich gehe zum Supermarkt, weil ich Milch brauche.','Я иду в супермаркет, потому что мне нужно молоко.'],['Das Kleid gefällt mir sehr gut.','Это платье мне очень нравится.'],['Um wie viel Uhr fängt der Film an?','Во сколько начинается фильм?'],['Ich bin um halb elf ins Bett gegangen.','Я лёг спать в половине одиннадцатого.'],['Mein Onkel wohnt seit drei Jahren in Hamburg.','Мой дядя живёт в Гамбурге уже три года.'],['Ich freue mich auf die Ferien.','Жду не дождусь каникул.'],['Wo kann ich hier Fahrkarten kaufen?','Где здесь можно купить билеты?'],['Am Abend sehe ich gern fern.','Вечером я люблю смотреть телевизор.'],['Ich habe Kopfschmerzen und bleibe im Bett.','У меня болит голова, и я остаюсь в постели.'],['Die Prüfung war leichter als gedacht.','Экзамен был легче, чем я думал.'],['Darf ich das Fenster aufmachen?','Можно открыть окно?'],['Wir müssen am Freitag früh aufstehen.','В пятницу нам нужно рано вставать.']],
+b1:[['Wenn ich mehr Zeit hätte, würde ich öfter reisen.','Если бы у меня было больше времени, я бы чаще путешествовал.'],['Ich weiß nicht, ob er heute kommt.','Я не знаю, придёт ли он сегодня.'],['Obwohl es spät war, haben wir weitergearbeitet.','Хотя было поздно, мы продолжали работать.'],['Das Buch, das du mir geschenkt hast, ist sehr spannend.','Книга, которую ты мне подарил, очень интересная.'],['Nachdem wir gegessen hatten, sind wir spazieren gegangen.','После того как мы поели, мы пошли гулять.'],['Ich bewerbe mich um eine Stelle als Verkäufer.','Я подаю заявку на место продавца.'],['Es wäre schön, wenn du mich anrufen könntest.','Было бы хорошо, если бы ты мог мне позвонить.'],['Die Wohnung wurde letztes Jahr renoviert.','Квартиру отремонтировали в прошлом году.'],['Je mehr ich übe, desto besser spreche ich.','Чем больше я тренируюсь, тем лучше говорю.'],['Ich habe vor, nächstes Jahr in Deutschland zu studieren.','Я собираюсь в следующем году учиться в Германии.'],['Sie hat sich darüber gefreut, dass alle gekommen sind.','Она обрадовалась, что все пришли.'],['Während der Fahrt habe ich ein Buch gelesen.','Во время поездки я читал книгу.'],['Statt zu lernen, hat er den ganzen Tag gespielt.','Вместо того чтобы учиться, он весь день играл.'],['Der Mann, mit dem ich gesprochen habe, ist mein Nachbar.','Мужчина, с которым я говорил, — мой сосед.'],['Wegen des Wetters wurde das Spiel abgesagt.','Из-за погоды игру отменили.'],['Man sollte jeden Tag genug Wasser trinken.','Каждый день нужно пить достаточно воды.'],['Seit ich in Deutschland wohne, spreche ich viel besser.','С тех пор как я живу в Германии, я говорю намного лучше.'],['Könnten Sie mir sagen, wo die nächste Apotheke ist?','Не могли бы вы сказать, где ближайшая аптека?'],['Ich bin damit einverstanden, dass wir später anfangen.','Я согласен, что мы начнём позже.'],['Bevor du gehst, mach bitte das Licht aus.','Перед тем как уйдёшь, выключи, пожалуйста, свет.'],['Er ist so müde, dass er sofort eingeschlafen ist.','Он так устал, что сразу уснул.'],['Die Stadt, in der ich geboren bin, liegt am Meer.','Город, в котором я родился, находится у моря.'],['Ich interessiere mich vor allem für Technik und Computer.','Я интересуюсь прежде всего техникой и компьютерами.'],['Sowohl mein Vater als auch meine Mutter arbeiten im Krankenhaus.','И папа, и мама работают в больнице.'],['Falls du Fragen hast, kannst du mir jederzeit schreiben.','Если будут вопросы, можешь писать мне в любое время.'],['Es lohnt sich, früh Tickets zu kaufen.','Билеты стоит покупать заранее.'],['Ich habe mich entschieden, einen Deutschkurs zu machen.','Я решил пойти на курс немецкого.'],['Damit wir pünktlich sind, nehmen wir ein Taxi.','Чтобы успеть вовремя, мы возьмём такси.'],['Letzte Woche musste ich zweimal zum Arzt gehen.','На прошлой неделе мне пришлось дважды сходить к врачу.'],['Es ist zu kalt, um schwimmen zu gehen.','Слишком холодно, чтобы идти плавать.'],['Ich hätte gern gewusst, warum der Termin verschoben wurde.','Я бы хотел знать, почему встречу перенесли.']]};
+
+/* ---------- голос: свой выбор, чтобы менять скорость ---------- */
+const synth=window.speechSynthesis;let voice=null;
+const hasV=()=>!!voice;
+function pickV(){try{const vs=synth.getVoices(),de=v=>/^de([-_]|$)/i.test(v.lang);voice=vs.find(v=>/^de[-_]DE$/i.test(v.lang)&&v.localService)||vs.find(v=>/^de[-_]DE$/i.test(v.lang))||vs.find(de)||null}catch(err){voice=null}if(cur)paintPlay()}
+function speak(t,rate){if(!voice)return;try{synth.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=voice.lang||'de-DE';u.voice=voice;u.rate=rate;synth.speak(u)}catch(err){}}
+
+/* ---------- числа словами ---------- */
+const words=n=>{try{if(window.DX&&DX.tN)return DX.tN(n).join('')}catch(err){}return window.DT?DT.num(n):String(n)};
+
+/* ---------- сравнение по словам ---------- */
+const toks=s=>s.split(/\s+/).map(w=>w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu,'')).filter(Boolean);
+const deum=s=>s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss');
+const up=w=>w[0]!==w[0].toLowerCase();
+function lev(a,b){const d=Array.from({length:b.length+1},(_,j)=>j);for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]}
+function cmpW(t,u){
+  if(t===u)return{c:0,s:'ok'};
+  const tl=t.toLowerCase(),ul=u.toLowerCase();
+  if(/^\d+$/.test(u)&&+u<10000&&words(+u).toLowerCase()===tl)return{c:0,s:'num'};
+  if(tl===ul)return{c:.5,s:'case'};
+  if(deum(tl)===deum(ul))return up(t)===up(u)?{c:0,s:'uml'}:{c:.5,s:'case'};
+  const d=lev(tl,ul);return d<=Math.max(1,Math.floor(tl.length/3))?{c:1,s:'typo'}:{c:1.5,s:'sub'};
+}
+function align(T,U){
+  const n=T.length,m=U.length,D=[],B=[];
+  for(let i=0;i<=n;i++){D.push(new Array(m+1).fill(0));B.push(new Array(m+1).fill(null))}
+  for(let i=1;i<=n;i++){D[i][0]=i;B[i][0]='d'}for(let j=1;j<=m;j++){D[0][j]=j;B[0][j]='i'}
+  for(let i=1;i<=n;i++)for(let j=1;j<=m;j++){
+    const r=cmpW(T[i-1],U[j-1]);let best=D[i-1][j-1]+r.c,bb=r;
+    if(D[i-1][j]+1<best){best=D[i-1][j]+1;bb='d'}
+    if(D[i][j-1]+1<best){best=D[i][j-1]+1;bb='i'}
+    D[i][j]=best;B[i][j]=bb;
+  }
+  const ops=[];let i=n,j=m;
+  while(i>0||j>0){const b=B[i][j];
+    if(b==='d'){ops.push({s:'miss',w:T[i-1]});i--}
+    else if(b==='i'){ops.push({s:'extra',u:U[j-1]});j--}
+    else{ops.push({s:b.s,w:T[i-1],u:U[j-1]});i--;j--}}
+  ops.reverse();
+  /* первое слово предложения: большая/маленькая буква не считается */
+  const f=ops.find(o=>o.s!=='extra');if(f&&f.w===T[0]&&f.s==='case'&&f.w.toLowerCase()===f.u.toLowerCase())f.s='first';
+  return ops;
+}
+const COST={ok:0,uml:0,num:0,first:0,case:.5,typo:1,sub:1,miss:1,extra:1};
+const errW=ops=>ops.reduce((a,o)=>a+COST[o.s],0);
+function markDiff(w,u){
+  const a=w.toLowerCase(),b=u.toLowerCase(),L=Array.from({length:a.length+1},()=>new Array(b.length+1).fill(0));
+  for(let i=a.length-1;i>=0;i--)for(let j=b.length-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  const keep=new Array(a.length).fill(false);let i=0,j=0;
+  while(i<a.length&&j<b.length){if(a[i]===b[j]){keep[i]=true;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
+  let out='',open=false;
+  for(let k=0;k<w.length;k++){if(!keep[k]&&!open){out+='<u>';open=true}if(keep[k]&&open){out+='</u>';open=false}out+=esc(w[k])}
+  return out+(open?'</u>':'');
+}
+function lineHTML(ops){
+  return ops.map(o=>{
+    if(o.s==='miss')return `<span class="dkw miss" title="пропущено">${esc(o.w)}</span>`;
+    if(o.s==='extra')return `<span class="dkw extra" title="лишнее слово"><s>${esc(o.u)}</s></span>`;
+    if(o.s==='case')return `<span class="dkw case" title="большая или маленькая буква">${esc(o.w)}</span>`;
+    if(o.s==='typo'||o.s==='sub')return `<span class="dkw no"><s>${esc(o.u)}</s>${o.s==='typo'?markDiff(o.w,o.u):esc(o.w)}</span>`;
+    return `<span class="dkw">${esc(o.w)}</span>`;
+  }).join(' ');
+}
+/* подсказки по типичным ошибкам */
+function tipFor(o){
+  const t=o.w,u=o.u||'',tl=t.toLowerCase(),ul=u.toLowerCase();
+  if(o.s==='case')return up(t)?(t==='Sie'?'Вежливое Sie («Вы») пишется с большой буквы.':`«${t}» — существительное, пишется с большой буквы.`):`«${t}» пишется с маленькой буквы: с большой только существительные.`;
+  if(o.s!=='typo')return null;
+  const plain=tl.replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u');
+  if(/[äöü]/.test(tl)&&plain===ul.replace(/[äöü]/g,c=>({ä:'a',ö:'o',ü:'u'}[c])))return `В слове «${t}» есть умлаут (${[...new Set(tl.match(/[äöü]/g))].join(', ')}). Если нет кнопки — пиши ae, oe, ue.`;
+  if(tl.includes('ß')&&tl.replace(/ß/g,'s')===ul)return `«${t}»: тут ß — долгое «с». Можно писать ss, но не одно s.`;
+  if((tl.includes('ie')&&tl.replace(/ie/g,'ei')===ul)||(tl.includes('ei')&&tl.replace(/ei/g,'ie')===ul))return `«${t}»: ie читается «и», ei — «ай».`;
+  if(/(eu|äu)/.test(tl)&&/oi|oj|oy/.test(ul))return `«${t}»: звук «ой» пишется eu или äu.`;
+  if(tl.includes('sch')&&!ul.includes('sch'))return `«${t}»: звук «ш» пишется sch.`;
+  if(tl.includes('z')&&/ts|c/.test(ul)&&!ul.includes('z'))return `«${t}»: звук «ц» пишется z.`;
+  if(tl.includes('w')&&!ul.includes('w')&&ul.includes('v'))return `«${t}»: звук «в» обычно пишется w.`;
+  if(tl.includes('v')&&!ul.includes('v')&&ul.includes('f'))return `«${t}»: тут v, хотя звучит как «ф» (как в Vater, viel).`;
+  if(tl.replace(/([bdfgklmnprst])\1/g,'$1')===ul)return `«${t}»: двойная согласная — она показывает, что гласная перед ней короткая.`;
+  if(tl.replace(/([aeiouäöü])h/g,'$1')===ul)return `«${t}»: тут немая h — она только тянет гласную.`;
+  const drop=(a,b)=>{for(let k=0;k<a.length;k++)if(a.slice(0,k)+a.slice(k+1)===b)return a[k];return null};
+  if(ul.length===tl.length+1&&drop(ul,tl))return `«${t}»: лишняя буква «${drop(ul,tl)}».`;
+  if(ul.length===tl.length-1&&drop(tl,ul))return `«${t}»: пропущена буква «${drop(tl,ul)}».`;
+  if(tl.length>4&&ul.length>=tl.length-2&&ul.length<=tl.length+1&&ul.slice(0,tl.length-2)===tl.slice(0,-2))return `«${t}»: проверь окончание.`;
+  return null;
+}
+/* похожие, но неверные варианты — для тетради ошибок */
+function fakes(de){
+  const W=de.split(' '),out=[],add=s=>{if(s&&s!==de&&!out.includes(s))out.push(s)};
+  const at=(i,w)=>{const c=W.slice();c[i]=w;return c.join(' ')};
+  const ix=shuf(W.map((_,i)=>i));
+  for(const i of ix){const w=W[i];if(i>0&&/^[A-ZÄÖÜ]/.test(w)&&!/^Sie\b/.test(w)){add(at(i,w[0].toLowerCase()+w.slice(1)));break}}
+  for(const i of ix){const w=W[i];if(/[äöü]/.test(w)){add(at(i,w.replace(/[äöü]/,c=>({ä:'a',ö:'o',ü:'u'}[c]))));break}if(/ß/.test(w)){add(at(i,w.replace('ß','s')));break}}
+  for(const i of ix){const w=W[i];if(/ie|ei/.test(w)){add(at(i,w.replace(/ie|ei/,x=>x==='ie'?'ei':'ie')));break}}
+  for(const i of ix){const w=W[i];if(/([bdfgklmnprst])\1/.test(w)){add(at(i,w.replace(/([bdfgklmnprst])\1/,'$1')));break}}
+  for(const i of ix){const w=W[i];if(/[aeiouäöü]h/i.test(w)&&w.length>2){add(at(i,w.replace(/([aeiouäöü])h/i,'$1')));break}}
+  const SW={der:'die',die:'der',das:'der',dem:'den',den:'dem',einen:'einem',einem:'einen',eine:'ein',ein:'eine',mein:'meine',meine:'mein',meiner:'meine'};
+  for(const i of ix){const w=W[i];if(SW[w]){add(at(i,SW[w]));break}}
+  for(const i of ix){const w=W[i];if(i>0&&/^[a-zäöü]{4,}/.test(w)){add(at(i,w[0].toUpperCase()+w.slice(1)));break}}
+  return shuf(out).slice(0,3);
+}
+
+/* ---------- генераторы ---------- */
+const bags={};
+function fromBag(k,len){if(!bags[k]||!bags[k].length)bags[k]=shuf([...Array(len).keys()]);return bags[k].pop()}
+function genNum(used){
+  for(let g=0;g<50;g++){const r=Math.random();let n;
+    if(r<.25)n=13+rnd(7);else if(r<.65){n=21+rnd(79);if(n%10===0)n++}else if(r<.72)n=20+10*rnd(8);else if(r<.92)n=101+rnd(899);else n=1001+rnd(8999);
+    if(!used.has(n)){used.add(n);return{k:'n',n,say:String(n),de:words(n)}}}
+  return{k:'n',n:47,say:'47',de:words(47)};
+}
+function genTime(used){
+  for(let g=0;g<50;g++){const h=1+rnd(12),r=Math.random(),m=r<.5?[0,15,30,45][rnd(4)]:r<.8?5*rnd(12):1+rnd(59),key=h*60+m;
+    if(used.has(key))continue;used.add(key);const s=window.DT?DT.say(h,m):{s:`${h} Uhr ${m}`,rule:''};
+    return{k:'t',h,m,r:s,say:`Es ist ${s.s}.`,de:`Es ist ${s.s}.`}}
+  return{k:'t',h:2,m:30,r:DT.say(2,30),say:'Es ist halb drei.',de:'Es ist halb drei.'};
+}
+function makeItems(md,lv){
+  const used=new Set(),it=[];
+  for(let i=0;i<N;i++){
+    if(md==='s'){const b=BANK[lv],j=fromBag('s'+lv,b.length);it.push({k:'s',lv,de:b[j][0],ru:b[j][1],say:b[j][0]})}
+    else if(md==='n')it.push(genNum(used));else it.push(genTime(used));
+  }
+  return it;
+}
+
+/* ---------- состояние ---------- */
+let mode='s',lvl='a1',R=null,cur=null,done=false,tR=0,tT=0,tS=0,flashT=0;
+const rkey=()=>mode==='s'?'s-'+lvl:mode;
+const MLAB={s:'Фраза',n:'Число',t:'Время'};
+
+function paintBest(){
+  const B=load(BKEY,{})||{},b=B[rkey()];
+  const what=mode==='s'?`фразы ${lvl.toUpperCase()}`:mode==='n'?'числа':'время';
+  $('dkbest').textContent=b&&b.runs?`Диктант «${what}»: лучший результат ${b.best} %, пройдено ${b.runs}`:`Диктант «${what}»: 10 заданий, в конце оценка от 1 до 6.`;
+}
+function paintPlay(){
+  if(!cur)return;const v=hasV(),s=cur.k==='s';
+  $('dkp').hidden=!v&&!s;$('dkpl').textContent=v?'Слушать':'Показать фразу';
+  $('dkslow').hidden=!v;$('dkhint').hidden=!s;$('dkshow').hidden=!v||done;
+  const nv=$('dknv');
+  if(v){nv.hidden=true;if(!done&&cur.k!=='s'&&$('dkflash').dataset.fix){$('dkflash').hidden=true;delete $('dkflash').dataset.fix}}
+  else{nv.hidden=false;
+    nv.textContent=s?'На этом устройстве нет немецкого голоса. Нажми «Показать фразу», запомни её — и напиши по памяти.':cur.k==='n'?'Нет немецкого голоса: прочитай число словами и напиши его цифрами.':'Нет немецкого голоса: прочитай, который час, и напиши время цифрами, например 2:30.';
+    if(!s){const f=$('dkflash');f.textContent=cur.de;f.hidden=false;f.dataset.fix='1'}}
+}
+function showItem(user){
+  cur=R.items[R.i];done=false;clearTimeout(flashT);
+  $('dkform').hidden=false;$('dkend').hidden=true;
+  $('dkmeta').textContent=`${MLAB[cur.k]} ${R.i+1} из ${R.items.length}${cur.k==='s'?' · '+cur.lv.toUpperCase():''}${R.redo?' · работа над ошибками':''}`;
+  $('dkbar').style.width=(R.i/R.items.length*100)+'%';
+  const f=$('dkflash');f.hidden=true;delete f.dataset.fix;f.textContent='';
+  $('dkru').hidden=true;$('dkru').textContent=cur.ru||'';$('dkhint').setAttribute('aria-pressed','false');
+  const inp=$('dkin');inp.value='';inp.disabled=false;
+  const s=cur.k==='s';inp.rows=s?2:1;inp.setAttribute('inputmode',s?'text':'decimal');inp.setAttribute('autocapitalize',s?'sentences':'off');
+  inp.placeholder=s?'Пиши, что слышишь…':cur.k==='n'?'Цифрами, например 47':'Время цифрами: 2.30';
+  $('dkum').hidden=!s;
+  $('dkres').hidden=true;$('dkres').className='dkres';
+  $('dkgo').textContent='Проверить';$('dkskip').hidden=false;
+  paintPlay();
+  if(user){if(hasV())speak(cur.say,.9);inp.focus({preventScroll:true})}
+}
+function newRound(items,redo,user){
+  R={md:mode,lv:lvl,items:items||makeItems(mode,lvl),i:0,res:[],redo:!!redo};
+  showItem(user);
+}
+function flash(){
+  if(!cur)return;const f=$('dkflash'),txt=cur.de,ms=Math.min(9000,1600+85*txt.length);
+  clearTimeout(flashT);f.innerHTML=`${esc(txt)}<i></i>`;f.hidden=false;delete f.dataset.fix;
+  const bar=f.querySelector('i');try{bar.animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:ms,easing:'linear',fill:'forwards'})}catch(err){}
+  flashT=setTimeout(()=>{if(!done){f.hidden=true;f.textContent=''}},ms);
+}
+
+/* ---------- проверка ---------- */
+function parseTime(v){const m=v.trim().match(/^(\d{1,2})(?:\s*[:.,h\s]\s*(\d{1,2}))?\s*(?:uhr)?$/i);if(!m)return null;return{H:+m[1],M:m[2]==null?0:+m[2]}}
+function check(skip){
+  if(done){next();return}
+  const raw=$('dkin').value.trim();
+  if(!raw&&!skip){$('dkin').focus();return}
+  done=true;clearTimeout(flashT);$('dkin').disabled=true;$('dkshow').hidden=true;
+  let ok=false,acc=0,html='',item=null,line='';
+  if(cur.k==='s'){
+    const T=toks(cur.de),U=skip?[]:toks(raw),ops=align(T,U),e=errW(ops);
+    acc=skip?0:Math.max(0,1-e/T.length);ok=!skip&&e===0;
+    const tips=[...new Set(ops.map(o=>o.w?tipFor(o):null).filter(Boolean))].slice(0,3);
+    const nUml=ops.some(o=>o.s==='uml'),nNum=ops.some(o=>o.s==='num'),nFirst=ops.some(o=>o.s==='first');
+    const kinds=new Set(ops.map(o=>o.s));
+    if(skip)html=`<b>Правильно:</b><p class="dkline">${esc(cur.de)}</p>`;
+    else{
+      const nerr=ops.filter(o=>COST[o.s]>0).length;
+      html=`<b>${ok?'Без ошибок!':acc>=.8?`Почти: ${nerr} ${nerr===1?'ошибка':nerr<5?'ошибки':'ошибок'}`:`Ошибок: ${nerr}`}</b><p class="dkline">${lineHTML(ops)}</p>`;
+      if(!ok)html+=`<p class="dkru">Правильно: ${esc(cur.de)}</p>`;
+      const lg=[];
+      if(kinds.has('typo')||kinds.has('sub'))lg.push('<span><i style="box-shadow:inset 0 0 0 2px var(--red)"></i>ошибка в слове</span>');
+      if(kinds.has('case'))lg.push('<span><i style="background:light-dark(#ffe9c2,#4a330c)"></i>большая/маленькая буква</span>');
+      if(kinds.has('miss'))lg.push('<span><i style="border-bottom:2px dashed var(--red);border-radius:0;height:8px"></i>пропущено</span>');
+      if(kinds.has('extra'))lg.push('<span><s style="color:var(--red)">abc</s>лишнее</span>');
+      if(lg.length)html+=`<div class="dklegend">${lg.join('')}</div>`;
+      const notes=[];if(nUml)notes.push('ae, oe, ue, ss вместо ä, ö, ü, ß засчитаны — но лучше нажимать кнопки с буквами.');
+      if(nNum)notes.push('Число цифрами засчитано, но в диктанте попробуй писать его словами.');
+      if(nFirst)notes.push('Предложение начинается с большой буквы.');
+      const all=[...tips,...notes];if(all.length)html+=`<ul class="dktips">${all.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`;
+    }
+    html+=`<p class="dkru">${esc(cur.ru)}</p>`;
+    line=cur.de;
+    if(!ok){let o=fakes(cur.de);if(!skip&&raw&&raw!==cur.de&&Math.abs(toks(raw).length-T.length)<=1&&!o.includes(raw))o=[raw,...o].slice(0,3);
+      item={q:`Диктант: как правильно написать «${cur.ru}»?`,a:cur.de,o,h:tips[0]||'Послушай эту фразу ещё раз в разделе «Диктант».'}}
+  }else if(cur.k==='n'){
+    const n=cur.n,dg=raw.replace(/[\s.]/g,''),val=/^\d+$/.test(dg)?+dg:raw.toLowerCase().replace(/\s/g,'')===cur.de.toLowerCase()?n:NaN;
+    ok=!skip&&val===n;acc=ok?1:0;
+    const ru=n<100&&window.DT?` <span class="fmeta">(${esc(DT.tr(DT.num(n)))})</span>`:'';
+    let hint='';
+    if(!ok&&!skip&&n>20&&n<100&&n%10&&String(val)===String(n).split('').reverse().join(''))hint='Ты переставил цифры. По-немецки сначала говорят единицы, потом десятки: '+cur.de.replace('und','-und-')+' = '+(n%10)+' и '+(n-n%10)+'.';
+    else if(!ok&&!skip&&((n>=13&&n<=19&&val===(n-10)*10)||(n>=30&&n<=90&&n%10===0&&val===n/10+10)))hint='-zehn — это 13–19 (siebzehn = 17), -zig — десятки (siebzig = 70).';
+    else if(!ok&&n>=100)hint='Сотни — hundert, тысячи — tausend, а остаток читается как обычное число: сначала единицы, потом десятки.';
+    else if(!ok)hint='В немецких числах сначала единицы, потом und и десятки: einundzwanzig = 21.';
+    html=`<b>${ok?'Верно!':skip?'Ответ:':'Не совсем.'}</b><p class="dkline">${n} — ${esc(cur.de)}${ru}</p>${!ok&&!skip?`<p class="dkru">Ты написал: ${esc(raw)}</p>`:''}${hint?`<ul class="dktips"><li>${esc(hint)}</li></ul>`:''}`;
+    line=`${n} — ${cur.de}`;
+    if(!ok){const o=[];const push=x=>{x=String(x);if(x!==String(n)&&!o.includes(x)&&o.length<3)o.push(x)};
+      if(!skip&&Number.isFinite(val))push(val);
+      if(n>20&&n<100&&n%10)push(+String(n).split('').reverse().join(''));
+      if(n>=13&&n<=19)push((n-10)*10);push(n+10);push(n>1?n-1:n+2);push(n+1);
+      item={q:`Какое это число: ${cur.de}?`,a:String(n),o,h:'Сначала единицы, потом десятки: sieben-und-vierzig = 47.'}}
+  }else{
+    const p=parseTime(raw),h=cur.h,m=cur.m,A=`${h}:${pad(m)}`,A2=`${h+12===24?0:h+12}:${pad(m)}`;
+    ok=!skip&&!!p&&p.M===m&&p.H%12===h%12&&p.H<24;acc=ok?1:0;
+    let hint=cur.r.rule||'';
+    if(!ok&&p&&p.M===m&&p.H%12===(h%12+1)%12&&/halb|vor/.test(cur.r.s))hint=`«${cur.r.s}» смотрит на следующий час: это ${A}, а не ${p.H}:${pad(p.M)}. `+hint;
+    else if(!ok&&p&&/ vor /.test(' '+cur.r.s+' ')&&p.M===60-m)hint=`vor — это «без»: ${cur.r.s} = без ${60-m} мин. → ${A}. `+hint;
+    html=`<b>${ok?'Верно!':skip?'Ответ:':'Не совсем.'}</b><p class="dkline">${esc(cur.r.s)} = ${A} <span class="fmeta">или ${A2}</span></p>${!ok&&!skip?`<p class="dkru">Ты написал: ${esc(raw)}</p>`:''}${hint?`<ul class="dktips"><li>${esc(hint)}</li></ul>`:''}`;
+    line=`${cur.r.s} = ${A}`;
+    if(!ok){const o=[];const push=x=>{if(x!==A&&!o.includes(x)&&o.length<3)o.push(x)};
+      if(!skip&&p&&p.M<60)push(`${p.H}:${pad(p.M)}`);push(`${h%12+1}:${pad(m)}`);if(m)push(`${h}:${pad(60-m)}`);push(`${h===1?12:h-1}:${pad(m)}`);push(`${h}:${pad((m+15)%60)}`);
+      item={q:`Который час: «${cur.r.s}»?`,a:A,o,h:cur.r.rule||''}}
+  }
+  tT++;if(ok){tR++;tS++}else tS=0;
+  const lab=rec('dikt',ok,ok?null:item);
+  R.res.push({it:cur,ok,acc,raw:skip?'':raw,line});
+  const r=$('dkres');r.className='dkres '+(ok?'ok':acc>=.8?'':'no');r.innerHTML=html;r.hidden=false;
+  $('dkgo').textContent=R.i+1<R.items.length?'Дальше':'Итог';$('dkskip').hidden=true;
+  $('dkbar').style.width=((R.i+1)/R.items.length*100)+'%';
+  $('dkscore').textContent=`Верно ${tR} из ${tT} · подряд ${tS}${lab?' · '+lab:''}`;
+  paintPlay();$('dkgo').focus({preventScroll:true});try{$('dkgo').scrollIntoView({block:'nearest',behavior:'smooth'})}catch(err){}
+}
+function next(){if(!R)return;if(R.i+1<R.items.length){R.i++;showItem(true)}else finish()}
+function finish(){
+  const n=R.res.length,good=R.res.filter(x=>x.ok).length,pct=Math.round(R.res.reduce((a,x)=>a+x.acc,0)/n*100),g=gradeOf(pct/100);
+  if(!R.redo){const B=load(BKEY,{})||{},k=rkey(),b=B[k]||{best:0,runs:0};b.runs++;b.best=Math.max(b.best,pct);b.last=pct;B[k]=b;store(BKEY,B)}
+  const bad=R.res.filter(x=>!x.ok);
+  const what=R.md==='s'?'Фразы без ошибок':R.md==='n'?'Чисел верно':'Время верно';
+  $('dkend').innerHTML=`<div class="dkgrade"><b>${g}</b><div><h3>${NOTE[g][0]} — ${NOTE[g][1]}</h3><p>${what}: ${good} из ${n}${R.md==='s'?` · слов верно: ${pct} %`:''}</p></div></div>
+  ${bad.length?`<p class="fmeta" style="margin-top:16px">Где были ошибки</p><ol class="dkerr">${bad.map(x=>`<li><b>${esc(x.line)}</b>${x.raw?`<span>ты написал: ${esc(x.raw)}</span>`:'<span>пропущено</span>'}</li>`).join('')}</ol>`:'<p class="dkru">Ни одной ошибки — отличный слух!</p>'}
+  <div class="xk"><button class="btn pri" type="button" id="dkagain">Новый диктант</button>${bad.length?`<button class="btn" type="button" id="dkredo">Повторить ошибки (${bad.length})</button>`:''}</div>`;
+  $('dkform').hidden=true;$('dkend').hidden=false;paintBest();
+  R.bad=bad.map(x=>x.it);cur=null;
+  try{$('dkend').scrollIntoView({block:'nearest'})}catch(err){}
+}
+
+/* ---------- события ---------- */
+$('dkform').addEventListener('submit',e=>{e.preventDefault();check(false)});
+$('dkin').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();check(false)}});
+$('dkskip').addEventListener('click',()=>{if(!done)check(true)});
+$('dkp').addEventListener('click',()=>{if(!cur)return;if(hasV())speak(cur.say,.9);else flash()});
+$('dkslow').addEventListener('click',()=>{if(cur)speak(cur.say,.55)});
+$('dkshow').addEventListener('click',flash);
+$('dkhint').addEventListener('click',()=>{const on=$('dkru').hidden;$('dkru').hidden=!on;$('dkhint').setAttribute('aria-pressed',String(on))});
+$('dkum').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=$('dkin');if(i.disabled)return;const s=i.selectionStart??i.value.length,en=i.selectionEnd??i.value.length;i.setRangeText(b.textContent,s,en,'end');i.focus()});
+$('dkend').addEventListener('click',e=>{
+  if(e.target.closest('#dkagain'))newRound(null,false,true);
+  else if(e.target.closest('#dkredo')&&R&&R.bad&&R.bad.length)newRound(shuf(R.bad.slice()),true,true);
+});
+function setSeg(id,k){$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k)))}
+$('dkmode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.k;setSeg('dkmode',mode);$('dklvl').hidden=mode!=='s';paintBest();newRound(null,false,false)});
+$('dklvl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lvl=b.dataset.k;setSeg('dklvl',lvl);paintBest();newRound(null,false,false)});
+
+if(synth){try{pickV();synth.addEventListener('voiceschanged',pickV)}catch(err){}}
+paintBest();newRound(null,false,false);
+window.DDikt={align,errW,cmpW,toks,fakes,parseTime};
 }
 </script>
 <script>

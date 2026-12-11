@@ -60,6 +60,16 @@
           "sizes": "192x192"
         }
       ]
+    },
+    {
+      "name": "Диктант",
+      "url": "./#diktat",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ],
   "screenshots": [
