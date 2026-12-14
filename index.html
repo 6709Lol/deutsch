@@ -59,20 +59,44 @@ time{white-space:nowrap;font-variant-numeric:tabular-nums}
 .ctl button{background:rgba(255,255,255,.14);color:#fff}
 .ctl button:hover{background:rgba(255,255,255,.26)}
 .ctl #now{background:#e2001a}.ctl #now:hover{background:#ff1f38}
-.jump{display:flex;flex-wrap:wrap;gap:4px 18px;margin:12px 0 0;font-size:15px}
-.jump a{color:#fff;text-underline-offset:3px}
+.menu{margin-top:20px}
+.mtop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:620px){.mtop{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:96px;padding:14px;border:0;border-radius:16px;background:rgba(255,255,255,.1);color:#fff;font:inherit;text-align:left;text-decoration:none;cursor:pointer}
+.mt:hover{background:rgba(255,255,255,.18)}
+.mt i{font-style:normal;font-size:26px;line-height:1}
+.mt b{margin-top:auto;font:700 18px/1.15 "Fira Sans Condensed","Fira Sans",sans-serif}
+.mt small{font-size:13px;line-height:1.3;color:#c9d4f2}
+.mt.red{background:#e2001a;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2)}.mt.red:hover{background:#ff1f38}.mt.red small{color:#ffd9de}
+.mall{margin-top:8px;border-radius:16px;background:rgba(255,255,255,.07)}
+.mall summary{display:flex;align-items:center;gap:10px;min-height:54px;padding:0 18px;cursor:pointer;font-weight:600;list-style:none}
+.mall summary::-webkit-details-marker{display:none}
+.mall summary span{font-weight:400;font-size:14px;color:#c9d4f2}
+.mall summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid;border-bottom:2px solid;transform:translateY(-3px) rotate(45deg);transition:transform .2s}
+.mall[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.mgrp{padding:0 18px 16px}
+.mgrp h3{margin:12px 0 8px;font:600 12px/1 "Fira Sans",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#c9d4f2}
+.mchips{display:flex;flex-wrap:wrap;gap:6px}
+.mchips a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 13px;border-radius:99px;background:rgba(255,255,255,.1);color:#fff;text-decoration:none;font-size:15px}
+.mchips a:hover{background:rgba(255,255,255,.22)}
 .inst{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:14px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.1);font-size:15px}
 .inst button{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:#fff;color:#0b1430;font:inherit;font-weight:600;cursor:pointer}
+.clh{margin:clamp(26px,4vw,40px) 0 0;font:700 clamp(24px,3.6vw,32px)/1.1 "Fira Sans Condensed","Fira Sans",sans-serif}
+.clh+.sub{margin-top:6px}
 .exrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:14px}
 .exrow button{min-height:48px;padding:0 20px;border:0;border-radius:12px;background:#e2001a;color:#fff;font:700 18px/1 "Fira Sans Condensed","Fira Sans",sans-serif;cursor:pointer;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2)}
 .exrow span{font-size:15px;color:#c9d4f2}
 @media(max-width:720px){.conv{grid-template-columns:minmax(0,1fr)}.clock{max-width:270px}}
 </style>
-<h1>Который час по-немецки</h1>
-<p class="sub">Любое время с 00:00 до 23:59: как сказать в разговоре, как официально и как это произносится.</p>
-<p class="jump"><a href="#lektion">Урок дня и блиц</a><a href="#fortschritt">Мой прогресс</a><a href="#fehler">Тетрадь ошибок</a><a href="#heute">Слова дня</a><a href="#zahlen">Числа 0–59</a><a href="#gross">Цены, годы, телефон</a><a href="#regeln">Правила и тест времени</a><a href="#vonbis">С … до …</a><a href="#datum">Даты</a><a href="#hoeren">На слух</a><a href="#artikel">Артикли</a><a href="#sein">sein, seine</a><a href="#verben">Глаголы</a><a href="#praep">Предлоги</a><a href="#plural">Множественное число</a><a href="#satz">Порядок слов</a><a href="#wortschatz">Слова по темам</a><a href="#familie">Семья</a><a href="#phrasen">Фразы</a><a href="#lesen">Чтение</a><a href="#briefe">Письма</a><a href="#aussprache">Произношение</a><a href="#schreiben">Напиши сам</a><a href="#diktat">Диктант</a><a href="#sprechen">Микрофон</a><a href="#tests">Экзамены A1–B1</a><a href="#alle">Все минуты</a></p>
+<h1>Немецкий с нуля до B1</h1>
+<p class="sub">Время и числа, артикли, грамматика, слова, диктант, игра и экзамены — всё в одном месте, работает и без интернета.</p>
+<nav class="menu" aria-label="Разделы">
+<div class="mtop"><a class="mt" href="#lektion"><i>☀️</i><b>Урок дня</b><small>10 заданий и блиц</small></a><a class="mt" href="#spiel"><i>🎮</i><b>Игра</b><small>der · die · das</small></a><a class="mt" href="#fortschritt"><i>📊</i><b>Прогресс</b><small>оценки и значки</small></a><button class="mt red" type="button" data-exam=""><i>🎓</i><b>Экзамен</b><small>A1–B1 с таймером</small></button></div>
+<details class="mall" id="mall"><summary>☰ Все разделы <span>32</span></summary><div class="mgrp"><h3>Мой учёт</h3><div class="mchips"><a href="#fortschritt">📊 Мой прогресс</a><a href="#znachki">🏅 Значки</a><a href="#fehler">📕 Тетрадь ошибок</a><a href="#heute">🌅 Слова дня</a></div><h3>Время и числа</h3><div class="mchips"><a href="#uhr">🕐 Часы</a><a href="#regeln">📏 Правила и тест времени</a><a href="#vonbis">↔️ С … до …</a><a href="#alle">🗒️ Все минуты</a><a href="#zahlen">🔢 Числа 0–59</a><a href="#gross">💶 Цены, годы, телефон</a><a href="#datum">📅 Даты</a><a href="#hoeren">👂 На слух</a></div><h3>Грамматика</h3><div class="mchips"><a href="#artikel">🔵 Артикли</a><a href="#kasus">🔄 ein, kein, den, dem</a><a href="#sein">👤 sein, seine</a><a href="#verben">⚙️ Глаголы</a><a href="#praep">📍 Предлоги</a><a href="#plural">👥 Множественное число</a><a href="#satz">🧱 Порядок слов</a></div><h3>Слова и фразы</h3><div class="mchips"><a href="#wortschatz">🗂️ Слова по темам</a><a href="#familie">👪 Семья</a><a href="#phrasen">💬 Фразы</a><a href="#woerter">📒 Мой словарь</a></div><h3>Практика</h3><div class="mchips"><a href="#spiel">🎮 Игра der/die/das</a><a href="#diktat">✍️ Диктант</a><a href="#sprechen">🎤 Микрофон</a><a href="#bauen">🧩 Собери перевод</a><a href="#schreiben">⌨️ Напиши сам</a><a href="#lesen">📖 Чтение</a><a href="#briefe">✉️ Письма</a><a href="#aussprache">👄 Произношение</a></div><h3>Проверка</h3><div class="mchips"><a href="#tests">🎓 Экзамены A1–B1</a></div></div></details>
+</nav>
 <div class="inst" id="inst" hidden><button id="instbtn" hidden>Установить приложение</button><span id="insthint"></span></div>
-<div class="exrow"><button data-exam="">Экзамен A1–B1</button><span>как настоящий: чтение, аудирование, грамматика, лексика, таймер</span></div>
+<h2 class="clh" id="uhr">Который час?</h2>
+<p class="sub">Любое время с 00:00 до 23:59: как сказать в разговоре, как официально и как это произносится.</p>
 <div class="conv">
 <svg class="clock" viewBox="0 0 200 200" role="img" aria-label="Часы с выбранным временем">
 <circle cx="100" cy="100" r="98" fill="#1b1d22"/>
@@ -205,6 +229,27 @@ time{white-space:nowrap;font-variant-numeric:tabular-nums}
 <div class="xk"><button class="btn pri" id="exload">Загрузить прогресс</button><span class="score" id="exmsg" aria-live="polite"></span></div>
 </details>
 <div class="toast" id="toast" role="status" hidden></div>
+</div></section>
+
+<section class="band znachki" id="znachki"><div class="wrap">
+<style>
+.znachki{border-top:1px solid var(--line)}
+.bdsum{margin:8px 0 0;font-size:16px;color:var(--mut)}
+.bdgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px;margin-top:16px}
+.bd{display:grid;justify-items:center;gap:4px;padding:14px 10px 12px;border-radius:14px;background:var(--soft);text-align:center}
+.bd i{font-style:normal;font-size:34px;line-height:1}
+.bd b{font-size:15px;line-height:1.2}
+.bd small{font-size:13px;line-height:1.3;color:var(--mut)}
+.bd.off i{filter:grayscale(1);opacity:.35}
+.bd.off b{color:var(--mut)}
+.bd.on{background:light-dark(#fff4d6,#2f2610);box-shadow:inset 0 0 0 2px light-dark(#f0c04a,#8a6a1c)}
+.bdbar{width:80%;height:5px;margin-top:2px;border-radius:99px;background:var(--line);overflow:hidden}
+.bdbar span{display:block;height:100%;background:var(--m)}
+</style>
+<h2>Мои значки</h2>
+<p class="lead">Значки за успехи: дни подряд, ответы, экзамены, диктант, игра и другое. Серый — ещё не получен, под ним видно, сколько осталось.</p>
+<p class="bdsum" id="bdsum"></p>
+<div class="bdgrid" id="bdgrid"></div>
 </div></section>
 
 <section class="band fehler" id="fehler"><div class="wrap">
@@ -583,9 +628,9 @@ time{white-space:nowrap;font-variant-numeric:tabular-nums}
 .stage>.seg{margin:0 0 12px}
 </style>
 <h2>Артикли: der, die или das?</h2>
-<p class="lead">Карточки со 191 частым словом. Выбери артикль, и сразу увидишь ein, sein и подсказку, как запомнить. На компьютере работают клавиши 1, 2, 3.</p>
+<p class="lead">Карточки с 700 словами — от повседневных до работы и документов (die Personalnummer, der Arbeitsvertrag…). Выбери артикль, и сразу увидишь ein, sein и подсказку, как запомнить. На компьютере работают клавиши 1, 2, 3.</p>
 <div class="stage">
-<div class="seg" id="aseg"><button data-am="all" aria-pressed="true">Все слова (191)</button><button data-am="day" aria-pressed="false">Слова дня (6)</button></div>
+<div class="seg" id="aseg"><button data-am="all" aria-pressed="true">Все (700)</button><button data-am="job" aria-pressed="false">Работа, документы (97)</button><button data-am="day" aria-pressed="false">Слова дня</button></div>
 <div class="kcard" aria-live="polite">
 <p class="klab">Какой артикль у слова?</p>
 <p class="word"><span class="art" id="art">das</span><span id="noun"></span></p>
@@ -602,6 +647,73 @@ time{white-space:nowrap;font-variant-numeric:tabular-nums}
 <p class="hint" id="ghint"></p>
 </div>
 <div class="krow"><button class="btn pri" id="gnext">Дальше</button><button class="btn aspk" data-say="g" hidden>Послушать</button><span class="score" id="gscore"></span></div>
+</div>
+</div></section>
+
+<section class="band kasus" id="kasus"><div class="wrap">
+<style>
+.kasus{border-top:1px solid var(--line)}
+.kstab{width:100%;max-width:560px;margin-top:16px;border-collapse:separate;border-spacing:4px;font-size:16px;text-align:center}
+.kstab th{font-weight:600;color:var(--mut);font-size:14px;padding:4px}
+.kstab td{padding:8px 4px;border-radius:8px;background:var(--soft);font-weight:600;transition:background .2s}
+.kstab td.hl{background:light-dark(#ffe9a8,#5a4510);box-shadow:inset 0 0 0 2px light-dark(#e3a800,#c99a2e)}
+.kstab th[scope=row]{text-align:left}
+.kstab .m{color:var(--m)}.kstab .f{color:var(--f)}.kstab .n{color:var(--n)}
+.ksq{margin:6px 0 0;font:600 clamp(24px,4.4vw,32px)/1.3 "Fira Sans",system-ui,sans-serif;overflow-wrap:anywhere}
+.ksq u{text-decoration:none;display:inline-block;min-width:3.2em;border-bottom:3px solid var(--m);text-align:center}
+.kssub{margin:6px 0 0;color:var(--mut);font-size:15px}
+</style>
+<h2>Другие артикли: ein, kein, den, dem</h2>
+<p class="lead">Артикль меняется не только по роду, но и по падежу. Главное правило: в Akkusativ (кого? что?) меняется только мужской род — der → den, ein → einen. В Dativ (кому? с кем? где? после mit, neben, von…) — der → dem, die → der, das → dem.</p>
+<div class="seg" id="ksmode"><button data-k="all" aria-pressed="true">Всё</button><button data-k="d" aria-pressed="false">der/den/dem</button><button data-k="i" aria-pressed="false">ein</button><button data-k="k" aria-pressed="false">kein</button></div>
+<div class="scroll"><table class="kstab" id="kstab"></table></div>
+<div class="fcard"><p class="fmeta" id="ksmeta"></p><p class="ksq" id="ksq"></p><p class="kssub" id="kssub"></p><div class="xopts" id="ksopts"></div><p class="xfb" id="ksfb" hidden></p>
+<div class="xk"><button class="btn pri" id="ksnext">Дальше</button><span class="score" id="kssc"></span></div></div>
+</div></section>
+
+<section class="band spiel" id="spiel"><div class="wrap">
+<style>
+.spiel{background:var(--sign);color:#fff}
+.spiel .lead{color:#c9d4f2}
+.gmbox{margin-top:18px;max-width:560px}
+.gmhud{display:flex;justify-content:space-between;align-items:center;gap:10px;font:600 17px/1 "Fira Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.gmhud .gmlv{color:#c9d4f2}
+.gmlives{letter-spacing:3px;color:#ff5a6c}
+.gmfield{position:relative;height:min(52vh,380px);min-height:280px;margin-top:10px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.12));overflow:hidden;touch-action:manipulation}
+.gmfield::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,#e2001a 0 14px,transparent 14px 24px)}
+.gmword{position:absolute;top:0;left:0;max-width:calc(100% - 12px);padding:10px 16px;border-radius:14px;background:#fff;color:#0b1430;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.25);will-change:transform;white-space:nowrap}
+.gmword b{display:block;font:700 clamp(24px,5.4vw,32px)/1.1 "Fira Sans Condensed","Fira Sans",sans-serif;white-space:normal;overflow-wrap:anywhere}
+.gmword small{display:block;margin-top:2px;font-size:14px;color:#566079}
+.gmword i{font-style:normal}
+.gmword.ok{background:#d9f5e6}.gmword.no{background:#fde2e5}
+.gmword .am{color:#1d5bd8}.gmword .af{color:#d42a3c}.gmword .an{color:#13945a}
+.gmmsg{position:absolute;left:0;right:0;top:38%;text-align:center;font:700 30px/1 "Fira Sans Condensed","Fira Sans",sans-serif;pointer-events:none;opacity:0;transition:opacity .2s}
+.gmmsg.show{opacity:1}
+.gmover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;text-align:center;background:rgba(11,20,48,.86)}
+.gmover[hidden]{display:none}
+.gmover h3{margin:0;font:700 30px/1.1 "Fira Sans Condensed","Fira Sans",sans-serif}
+.gmover p{margin:0;color:#c9d4f2}
+.gmover ul{margin:4px 0;padding:0;list-style:none;font-size:16px;line-height:1.5}
+.gmover .m{color:#7aa3ff}.gmover .f{color:#ff7580}.gmover .n{color:#4fd08b}
+.gmgo{min-height:56px;padding:0 30px;border:0;border-radius:14px;background:#e2001a;color:#fff;font:700 22px/1 "Fira Sans Condensed","Fira Sans",sans-serif;cursor:pointer;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2)}
+.gmbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.gmbtns button{min-height:64px;border:0;border-radius:14px;color:#fff;font:700 26px/1 "Fira Sans Condensed","Fira Sans",sans-serif;cursor:pointer;box-shadow:inset 0 -5px 0 rgba(0,0,0,.22)}
+.gmbtns button:active{transform:translateY(2px)}
+.gmbtns [data-g=m]{background:#1d5bd8}.gmbtns [data-g=f]{background:#d42a3c}.gmbtns [data-g=n]{background:#13945a}
+.gmbtns button:disabled{opacity:.45}
+.gmhint{margin:10px 0 0;font-size:14px;color:#c9d4f2}
+</style>
+<h2>Игра: падающие слова</h2>
+<p class="lead">Слово падает сверху — успей нажать der, die или das, пока оно не упало. Каждые 6 правильных ответов — новый уровень и слова падают быстрее. У тебя 3 жизни.</p>
+<div class="gmbox">
+<div class="gmhud"><span class="gmlives" id="gmlives" aria-label="Жизни">❤❤❤</span><span class="gmlv" id="gmlv">Уровень 1</span><span id="gmsc">0 очков</span></div>
+<div class="gmfield" id="gmfield">
+<div class="gmword" id="gmword" hidden><b></b><small></small></div>
+<div class="gmmsg" id="gmmsg"></div>
+<div class="gmover" id="gmover"><h3 id="gmh">Падающие слова</h3><p id="gmp">Рекорд: —</p><ul id="gmmiss"></ul><button class="gmgo" id="gmgo" type="button">Играть</button></div>
+</div>
+<div class="gmbtns" id="gmbtns"><button data-g="m" type="button" disabled>der</button><button data-g="f" type="button" disabled>die</button><button data-g="n" type="button" disabled>das</button></div>
+<p class="gmhint">На компьютере можно клавишами 1, 2, 3.</p>
 </div>
 </div></section>
 
@@ -1159,9 +1271,21 @@ td b{font-weight:700}
 .sphist{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:6px}
 .sphist li{padding:8px 12px;border-radius:10px;background:var(--soft);font-size:15px}
 .sphist li span{color:var(--mut)}
+.spset{margin-top:14px;border-radius:12px;border:1px solid var(--line)}
+.spset summary{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;cursor:pointer;font-weight:600;list-style:none}
+.spset summary::-webkit-details-marker{display:none}
+.spset summary span{margin-left:auto;font-weight:400;font-size:15px;color:var(--mut)}
+.spsetb{padding:0 14px 14px}
+.sptrs{display:grid;gap:6px;margin-top:4px}
+.sptrs label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:var(--soft);cursor:pointer}
+.sptrs input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:#e2001a}
+.sptrs b{display:block}.sptrs small{display:block;color:var(--mut);font-size:14px;line-height:1.35}
+.sptrs label.off{opacity:.55}
+.spchk{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:16px}
+.spchk input{width:20px;height:20px;accent-color:#e2001a}
 </style>
 <h2>Микрофон: говори и переводи</h2>
-<p class="lead">Нажми на микрофон и говори — телефон запишет, что услышал, и переведёт. В режиме «Повтори» он проверит, понятно ли ты произносишь по-немецки. Нужен интернет и разрешение на микрофон.</p>
+<p class="lead">Нажми на микрофон и говори — телефон запишет, что услышал, и сам переведёт (внутри Claude переводит Claude и коротко объясняет, в приложении — сервис MyMemory). В режиме «Повтори» он проверит, понятно ли ты произносишь по-немецки. Нужен интернет и разрешение на микрофон.</p>
 <div class="seg" id="spmode"><button data-k="de" aria-pressed="true">Я по-немецки</button><button data-k="ru" aria-pressed="false">Я по-русски</button><button data-k="rep" aria-pressed="false">Повтори</button></div>
 <div class="wform spcard">
 <div id="sptgt" hidden><p class="fmeta">Скажи по-немецки:</p><p class="sptarget" id="sptext"></p>
@@ -1169,8 +1293,75 @@ td b{font-weight:700}
 <div class="spmic"><button class="spbtn" type="button" id="spbtn" aria-label="Начать запись"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3z" fill="currentColor"/><path d="M18.5 11.5a6.5 6.5 0 0 1-13 0M12 18v3.2M8.6 21.2h6.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><p class="spst" id="spst" aria-live="polite">Нажми на микрофон и говори</p></div>
 <p class="spnote" id="spnote" hidden></p>
 <div class="spout" id="spout" hidden aria-live="polite"></div>
+<details class="spset" id="spset"><summary>⚙ Настройки перевода <span id="spsetcur"></span></summary><div class="spsetb">
+<div class="sptrs" id="sptrs">
+<label><input type="radio" name="sptr" value="auto"><span><b>Авто</b><small>Сначала словарь приложения, потом Claude (если доступен), потом MyMemory</small></span></label>
+<label id="sptrcl"><input type="radio" name="sptr" value="claude"><span><b>Claude</b><small id="spclst">Лучший перевод и подсказка. Работает только на странице внутри Claude</small></span></label>
+<label><input type="radio" name="sptr" value="mm"><span><b>MyMemory</b><small>Бесплатный онлайн-переводчик, работает везде, качество среднее</small></span></label>
+<label><input type="radio" name="sptr" value="dict"><span><b>Только словарь приложения</b><small>Без интернета для перевода: фразы и слова из приложения</small></span></label>
+<label><input type="radio" name="sptr" value="google"><span><b>Google Переводчик</b><small>Открывается отдельно по кнопке</small></span></label>
+</div>
+<label class="spchk"><input type="checkbox" id="spnote2"> Подсказка от Claude к переводу 💡</label>
+<label class="spchk"><input type="checkbox" id="spauto"> Сразу озвучивать немецкий текст</label>
+</div></details>
 <ul class="sphist" id="sphist"></ul>
 </div>
+</div></section>
+
+<section class="band bauen" id="bauen"><div class="wrap">
+<style>
+.bauen{border-top:1px solid var(--line)}
+.bauru{margin:6px 0 0;font:600 clamp(21px,3.6vw,26px)/1.3 "Fira Sans",system-ui,sans-serif}
+.bauans{display:flex;flex-wrap:wrap;gap:6px;min-height:62px;margin-top:14px;padding:8px;border-radius:12px;border:2px dashed var(--line);align-content:flex-start}
+.bauans.ok{border:2px solid var(--n);background:light-dark(#e3f5ec,#12301f)}
+.bauans.no{border:2px solid var(--red);background:light-dark(#fde8ea,#3a1519)}
+.baupool{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;min-height:48px}
+.bautile{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 19px/1 "Fira Sans",system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 0 var(--line)}
+.bautile.used{visibility:hidden}
+.bauans .bautile{background:var(--soft)}
+.baufb{margin:12px 0 0;font-size:16px}
+.baufb b{display:block;font-size:19px}
+</style>
+<h2>Собери перевод</h2>
+<p class="lead">Дана фраза по-русски — собери её по-немецки из слов. Нажимай на слова по порядку; нажми на слово в ответе, чтобы убрать его. Среди плиток есть пара лишних.</p>
+<div class="seg" id="baulv"><button data-k="a1" aria-pressed="true">A1</button><button data-k="a2" aria-pressed="false">A2</button><button data-k="b1" aria-pressed="false">B1</button></div>
+<div class="wform">
+<p class="fmeta">Как сказать по-немецки?</p>
+<p class="bauru" id="bauru"></p>
+<div class="bauans" id="bauans" aria-label="Твой ответ"></div>
+<div class="baupool" id="baupool"></div>
+<p class="baufb" id="baufb" hidden aria-live="polite"></p>
+<div class="xk"><button class="btn pri" type="button" id="baugo">Проверить</button><button class="btn" type="button" id="bauclr">Сбросить</button><button class="btn" type="button" id="bausay" hidden>▶ Послушать</button><span class="score" id="bausc"></span></div>
+</div>
+</div></section>
+
+<section class="band woerter" id="woerter"><div class="wrap">
+<style>
+.woerter{border-top:1px solid var(--line)}
+.mwform{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:16px}
+.mwform input{min-height:50px;border-radius:12px;border:2px solid var(--line);padding:0 12px;background:var(--bg);color:var(--ink);font-size:18px}
+.mwform input:focus{border-color:var(--m);outline:none}
+@media(max-width:560px){.mwform{grid-template-columns:1fr}}
+.mwlist{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.mwlist li{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:10px;background:var(--soft);font-size:17px}
+.mwlist li span{flex:1}.mwlist li small{color:var(--mut)}
+.mwlist button{width:40px;height:40px;border:0;border-radius:10px;background:none;color:var(--mut);font-size:22px;cursor:pointer}
+.mwcard{margin-top:16px;text-align:center}
+.mwq{margin:6px 0 0;font:700 clamp(26px,5vw,36px)/1.2 "Fira Sans Condensed","Fira Sans",sans-serif;overflow-wrap:anywhere}
+.mwa{margin:8px 0 0;font:600 clamp(22px,4vw,28px)/1.2 "Fira Sans",system-ui,sans-serif;color:var(--m);overflow-wrap:anywhere}
+.mwcard .xk{justify-content:center}
+.mwempty{margin:14px 0 0;color:var(--mut)}
+</style>
+<h2>Мой словарь</h2>
+<p class="lead">Добавляй слова и фразы, которые встретил сам — в школе, на улице, в игре. Потом тренируй их карточками: сначала видишь русский, вспоминаешь немецкий и проверяешь себя. Слова, которые ты не знаешь, будут попадаться чаще.</p>
+<form class="mwform" id="mwform" autocomplete="off"><input id="mwde" lang="de" placeholder="По-немецки, например der Schlüssel" aria-label="Немецкое слово" autocapitalize="off" spellcheck="false"><input id="mwru" placeholder="Перевод, например ключ" aria-label="Перевод"><button class="btn pri" type="submit">Добавить</button></form>
+<div class="wform mwcard" id="mwcard" hidden>
+<p class="fmeta" id="mwmeta"></p><p class="mwq" id="mwq"></p><p class="mwa" id="mwa" hidden></p>
+<div class="xk" id="mwk1"><button class="btn pri" type="button" id="mwshow">Показать ответ</button></div>
+<div class="xk" id="mwk2" hidden><button class="btn" type="button" id="mwno">Не знал</button><button class="btn pri" type="button" id="mwyes">Знал ✓</button><button class="btn" type="button" id="mwsay" hidden>▶</button></div>
+</div>
+<p class="mwempty" id="mwempty">Пока пусто. Добавь первые слова — и здесь появится тренировка.</p>
+<ul class="mwlist" id="mwlist"></ul>
 </div></section>
 
 <section class="band tests" id="tests"><div class="wrap">
@@ -1327,7 +1518,7 @@ summary span{color:var(--mut);font-size:15px}
 <script>
 {
 const $=id=>document.getElementById(id);
-const MODS=[['zeit','Время: который час?','#zeitquiz'],['n0','Числа 0–12','#zahlen'],['n1','Числа 13–19','#zahlen'],['n2','Числа 20–59','#zahlen'],['big','Цены, годы, большие числа','#gross'],['dat','Даты, дни, месяцы','#datum'],['hor','На слух','#hoeren'],['art','Артикли der, die, das','#artikel'],['poss','sein, seine, seinen…','#sein'],['verb','Глаголы','#verben'],['prep','Предлоги и падежи','#praep'],['plur','Множественное число','#plural'],['satz','Порядок слов','#satz'],['vocab','Слова по темам','#wortschatz'],['fam','Семья','#familie'],['phr','Фразы для жизни','#phrasen'],['lesen','Чтение','#lesen'],['brief','Письма','#briefe'],['aus','Произношение','#aussprache'],['write','Напиши сам','#schreiben'],['dikt','Диктант','#diktat'],['spr','Говорение (микрофон)','#sprechen'],['a1','Тест A1 — начальный','#tests'],['a2','Тест A2 — базовый','#tests'],['b1','Тест B1 — средний','#tests']];
+const MODS=[['zeit','Время: который час?','#zeitquiz'],['n0','Числа 0–12','#zahlen'],['n1','Числа 13–19','#zahlen'],['n2','Числа 20–59','#zahlen'],['big','Цены, годы, большие числа','#gross'],['dat','Даты, дни, месяцы','#datum'],['hor','На слух','#hoeren'],['art','Артикли der, die, das','#artikel'],['kas','ein, kein, den, dem','#kasus'],['poss','sein, seine, seinen…','#sein'],['verb','Глаголы','#verben'],['prep','Предлоги и падежи','#praep'],['plur','Множественное число','#plural'],['satz','Порядок слов','#satz'],['vocab','Слова по темам','#wortschatz'],['fam','Семья','#familie'],['phr','Фразы для жизни','#phrasen'],['lesen','Чтение','#lesen'],['brief','Письма','#briefe'],['aus','Произношение','#aussprache'],['write','Напиши сам','#schreiben'],['dikt','Диктант','#diktat'],['spr','Говорение (микрофон)','#sprechen'],['bau','Собери перевод','#bauen'],['a1','Тест A1 — начальный','#tests'],['a2','Тест A2 — базовый','#tests'],['b1','Тест B1 — средний','#tests']];
 const NOTE=[null,['sehr gut','отлично'],['gut','хорошо'],['befriedigend','удовлетворительно'],['ausreichend','достаточно'],['mangelhaft','плохо'],['ungenügend','неудовлетворительно']];
 const KEY='deutsch-progress-v1',MKEY='deutsch-mistakes-v1',YKEY='deutsch-days-v1';
 const load=(k,d)=>{try{const x=JSON.parse(localStorage.getItem(k)||'null');return x==null?d:x}catch(err){return d}};
@@ -1681,8 +1872,10 @@ const rnd=k=>Math.floor(Math.random()*k);
 const ART={m:'der',f:'die',n:'das',pl:'die'};
 const RAW='m|Tisch|стол;m|Stuhl|стул;m|Hund|собака;m|Vater|отец;m|Bruder|брат;m|Sohn|сын;m|Mann|мужчина;m|Freund|друг;m|Lehrer|учитель;m|Arzt|врач;m|Schüler|школьник;m|Apfel|яблоко;m|Kaffee|кофе;m|Tee|чай;m|Käse|сыр;m|Saft|сок;m|Wein|вино;m|Fisch|рыба;m|Zucker|сахар;m|Kuchen|пирог;m|Löffel|ложка;m|Teller|тарелка;m|Zug|поезд;m|Bus|автобус;m|Bahnhof|вокзал;m|Flughafen|аэропорт;m|Platz|площадь, место;m|Park|парк;m|Garten|сад;m|Baum|дерево;m|Berg|гора;m|Fluss|река;m|See|озеро;m|Himmel|небо;m|Regen|дождь;m|Schnee|снег;m|Wind|ветер;m|Tag|день;m|Monat|месяц;m|Morgen|утро;m|Abend|вечер;m|Montag|понедельник;m|Januar|январь;m|Sommer|лето;m|Winter|зима;m|Computer|компьютер;m|Kühlschrank|холодильник;m|Schlüssel|ключ;m|Name|имя;m|Kopf|голова;m|Arm|рука (от плеча);m|Fuß|нога (ступня);m|Mund|рот;m|Schuh|ботинок;m|Rock|юбка;m|Pullover|свитер;m|Geburtstag|день рождения;m|Urlaub|отпуск;m|Termin|запись, встреча;m|Beruf|профессия;'
 +'f|Mutter|мать;f|Schwester|сестра;f|Tochter|дочь;f|Frau|женщина;f|Freundin|подруга;f|Lehrerin|учительница;f|Katze|кошка;f|Tür|дверь;f|Wand|стена;f|Lampe|лампа;f|Uhr|часы;f|Stadt|город;f|Straße|улица;f|Schule|школа;f|Universität|университет;f|Wohnung|квартира;f|Küche|кухня;f|Zeitung|газета;f|Zeit|время;f|Woche|неделя;f|Nacht|ночь;f|Hand|рука (кисть);f|Nase|нос;f|Milch|молоко;f|Butter|масло;f|Banane|банан;f|Tomate|помидор;f|Kartoffel|картофель;f|Suppe|суп;f|Pizza|пицца;f|Flasche|бутылка;f|Tasse|чашка;f|Gabel|вилка;f|Hose|брюки;f|Jacke|куртка;f|Brille|очки;f|Tasche|сумка;f|Arbeit|работа;f|Familie|семья;f|Sprache|язык;f|Frage|вопрос;f|Antwort|ответ;f|Farbe|цвет;f|Musik|музыка;f|Blume|цветок;f|Sonne|солнце;f|Straßenbahn|трамвай;f|U-Bahn|метро;f|Bank|банк, скамейка;f|Apotheke|аптека;f|Polizei|полиция;f|Rechnung|счёт;f|Prüfung|экзамен;f|Gesundheit|здоровье;f|Freiheit|свобода;f|Mannschaft|команда;f|Information|информация;'
-+'n|Kind|ребёнок;n|Baby|младенец;n|Mädchen|девочка;n|Haus|дом;n|Zimmer|комната;n|Bett|кровать;n|Fenster|окно;n|Sofa|диван;n|Bad|ванная;n|Auto|машина;n|Fahrrad|велосипед;n|Flugzeug|самолёт;n|Schiff|корабль;n|Buch|книга;n|Heft|тетрадь;n|Handy|мобильный телефон;n|Telefon|телефон;n|Bild|картина;n|Foto|фото;n|Wasser|вода;n|Brot|хлеб;n|Brötchen|булочка;n|Ei|яйцо;n|Fleisch|мясо;n|Obst|фрукты;n|Gemüse|овощи;n|Bier|пиво;n|Eis|мороженое;n|Essen|еда;n|Frühstück|завтрак;n|Glas|стакан;n|Messer|нож;n|Hemd|рубашка;n|Kleid|платье;n|Geld|деньги;n|Land|страна;n|Dorf|деревня;n|Kino|кинотеатр;n|Theater|театр;n|Museum|музей;n|Restaurant|ресторан;n|Hotel|гостиница;n|Krankenhaus|больница;n|Büro|офис;n|Zentrum|центр;n|Wetter|погода;n|Jahr|год;n|Wochenende|выходные;n|Problem|проблема;n|Spiel|игра;n|Lied|песня;n|Wort|слово;n|Geschenk|подарок;n|Auge|глаз;n|Ohr|ухо;n|Herz|сердце;n|Tier|животное;n|Pferd|лошадь;m|Großvater|дедушка;f|Großmutter|бабушка;m|Opa|дедушка (разг.);f|Oma|бабушка (разг.);m|Onkel|дядя;f|Tante|тётя;m|Cousin|двоюродный брат;f|Cousine|двоюродная сестра;m|Neffe|племянник;f|Nichte|племянница;m|Enkel|внук;f|Enkelin|внучка;m|Ehemann|муж;f|Ehefrau|жена;m|Schwiegervater|свёкор, тесть;f|Schwiegermutter|свекровь, тёща';
-const W=RAW.split(';').map(s=>{const [g,w,ru]=s.split('|');return{g,w,ru}});
++'n|Kind|ребёнок;n|Baby|младенец;n|Mädchen|девочка;n|Haus|дом;n|Zimmer|комната;n|Bett|кровать;n|Fenster|окно;n|Sofa|диван;n|Bad|ванная;n|Auto|машина;n|Fahrrad|велосипед;n|Flugzeug|самолёт;n|Schiff|корабль;n|Buch|книга;n|Heft|тетрадь;n|Handy|мобильный телефон;n|Telefon|телефон;n|Bild|картина;n|Foto|фото;n|Wasser|вода;n|Brot|хлеб;n|Brötchen|булочка;n|Ei|яйцо;n|Fleisch|мясо;n|Obst|фрукты;n|Gemüse|овощи;n|Bier|пиво;n|Eis|мороженое;n|Essen|еда;n|Frühstück|завтрак;n|Glas|стакан;n|Messer|нож;n|Hemd|рубашка;n|Kleid|платье;n|Geld|деньги;n|Land|страна;n|Dorf|деревня;n|Kino|кинотеатр;n|Theater|театр;n|Museum|музей;n|Restaurant|ресторан;n|Hotel|гостиница;n|Krankenhaus|больница;n|Büro|офис;n|Zentrum|центр;n|Wetter|погода;n|Jahr|год;n|Wochenende|выходные;n|Problem|проблема;n|Spiel|игра;n|Lied|песня;n|Wort|слово;n|Geschenk|подарок;n|Auge|глаз;n|Ohr|ухо;n|Herz|сердце;n|Tier|животное;n|Pferd|лошадь;m|Großvater|дедушка;f|Großmutter|бабушка;m|Opa|дедушка (разг.);f|Oma|бабушка (разг.);m|Onkel|дядя;f|Tante|тётя;m|Cousin|двоюродный брат;f|Cousine|двоюродная сестра;m|Neffe|племянник;f|Nichte|племянница;m|Enkel|внук;f|Enkelin|внучка;m|Ehemann|муж;f|Ehefrau|жена;m|Schwiegervater|свёкор, тесть;f|Schwiegermutter|свекровь, тёща'
++';m|Teppich|ковёр;m|Schrank|шкаф;m|Spiegel|зеркало;m|Boden|пол;m|Keller|подвал;m|Balkon|балкон;m|Fernseher|телевизор;m|Laptop|ноутбук;m|Bildschirm|экран;m|Drucker|принтер;m|Stift|ручка;m|Bleistift|карандаш;m|Rucksack|рюкзак;m|Koffer|чемодан;m|Regenschirm|зонт;m|Ring|кольцо;m|Hut|шляпа;m|Mantel|пальто;m|Gürtel|ремень;m|Handschuh|перчатка;m|Reis|рис;m|Salat|салат;m|Pfeffer|перец;m|Honig|мёд;m|Joghurt|йогурт;m|Wald|лес;m|Strand|пляж;m|Stein|камень;m|Vogel|птица;m|Fuchs|лиса;m|Bär|медведь;m|Hase|заяц;m|Löwe|лев;m|Affe|обезьяна;m|Hals|шея;m|Rücken|спина;m|Bauch|живот;m|Finger|палец;m|Zahn|зуб;m|Markt|рынок;m|Laden|магазин, лавка;m|Supermarkt|супермаркет;m|Weg|дорога, путь;m|Hafen|порт;m|Turm|башня;m|Kellner|официант;m|Koch|повар;m|Nachbar|сосед;m|Chef|начальник;m|Kunde|клиент;m|Polizist|полицейский;m|Verkäufer|продавец;m|Fahrer|водитель;m|Brief|письмо;m|Film|фильм;m|Fußball|футбол;m|Sport|спорт;m|Ball|мяч;m|Preis|цена;m|Fehler|ошибка;m|Unterricht|занятия, урок;m|Kurs|курс;m|Frühling|весна;m|Herbst|осень;m|Dienstag|вторник;m|Feiertag|праздник;m|Moment|момент;f|Tafel|доска;f|Treppe|лестница;f|Decke|одеяло, потолок;f|Dusche|душ;f|Toilette|туалет;f|Heizung|отопление;f|Maus|мышь;f|Tastatur|клавиатура;f|Kamera|камера;f|Kette|цепочка;f|Mütze|шапка;f|Socke|носок;f|Bluse|блузка;f|Wurst|колбаса;f|Nudel|лапша;f|Schokolade|шоколад;f|Orange|апельсин;f|Zitrone|лимон;f|Erdbeere|клубника;f|Gurke|огурец;f|Zwiebel|лук;f|Kirche|церковь;f|Brücke|мост;f|Insel|остров;f|Burg|крепость;f|Haltestelle|остановка;f|Fahrkarte|билет;f|Ampel|светофор;f|Kreuzung|перекрёсток;f|Post|почта;f|Bibliothek|библиотека;f|Firma|фирма;f|Kasse|касса;f|Ärztin|врач (женщина);f|Nachbarin|соседка;f|Kellnerin|официантка;f|Verkäuferin|продавщица;f|Stunde|час;f|Minute|минута;f|Sekunde|секунда;f|Pause|перерыв;f|Reise|поездка;f|Party|вечеринка;f|Idee|идея;f|Geschichte|история;f|Hausaufgabe|домашнее задание;f|Klasse|класс;f|Note|оценка;f|Ente|утка;f|Kuh|корова;f|Biene|пчела;f|Schlange|змея;f|Spinne|паук;n|Regal|полка;n|Kissen|подушка;n|Handtuch|полотенце;n|Licht|свет;n|Dach|крыша;n|Tor|ворота;n|Schloss|замок;n|Spielzeug|игрушка;n|Papier|бумага;n|Tablet|планшет;n|Internet|интернет;n|Radio|радио;n|Fernsehen|телевидение;n|Taxi|такси;n|Ticket|билет;n|Gepäck|багаж;n|Geschäft|магазин;n|Café|кафе;n|Stadion|стадион;n|Schwimmbad|бассейн;n|Meer|море;n|Feld|поле;n|Gras|трава;n|Blatt|лист;n|Huhn|курица;n|Schwein|свинья;n|Schaf|овца;n|Gesicht|лицо;n|Bein|нога;n|Knie|колено;n|Haar|волос;n|Salz|соль;n|Öl|масло (растительное);n|Mehl|мука;n|Hähnchen|курица (еда);n|Getränk|напиток;n|Abendessen|ужин;n|Mittagessen|обед;n|Konzert|концерт;n|Training|тренировка;n|Hobby|хобби;n|Fest|праздник;n|Datum|дата;n|Ende|конец;n|Ziel|цель;n|Beispiel|пример;n|Thema|тема;n|Fach|школьный предмет;n|Zeugnis|табель с оценками'
++';f|Personalnummer|персональный (табельный) номер|job;f|Steuernummer|налоговый номер|job;f|Steuer-ID|налоговый идентификатор|job;f|Sozialversicherungsnummer|номер соцстрахования|job;f|Krankenkasse|больничная касса|job;f|Krankenversicherung|медицинская страховка|job;f|Versicherung|страховка|job;f|Versichertenkarte|карта медстрахования|job;f|Krankmeldung|больничный (сообщение о болезни)|job;f|Arbeitsunfähigkeitsbescheinigung|больничный лист|job;f|Lohnabrechnung|расчётный лист|job;f|Gehaltsabrechnung|расчёт зарплаты|job;f|Kündigung|увольнение, расторжение|job;f|Probezeit|испытательный срок|job;f|Schicht|смена|job;f|Frühschicht|утренняя смена|job;f|Spätschicht|вечерняя смена|job;f|Nachtschicht|ночная смена|job;f|Überstunde|сверхурочный час|job;f|Kollegin|коллега (женщина)|job;f|Abteilung|отдел|job;f|Werkstatt|мастерская|job;f|Baustelle|стройка|job;f|Arbeitszeit|рабочее время|job;f|Stelle|место, вакансия|job;f|Bewerbung|заявление о приёме на работу|job;f|Ausbildung|профобучение|job;f|Mitarbeiterin|сотрудница|job;f|Aufenthaltserlaubnis|вид на жительство|job;f|Anmeldung|регистрация по месту жительства|job;f|Meldebescheinigung|справка о регистрации|job;f|Ausländerbehörde|ведомство по делам иностранцев|job;f|Behörde|ведомство, орган|job;f|Unterschrift|подпись|job;f|Frist|срок|job;f|Gebühr|сбор, пошлина|job;f|Kontonummer|номер счёта|job;f|Überweisung|банковский перевод|job;f|Bankkarte|банковская карта|job;f|Rente|пенсия|job;f|Miete|аренда, квартплата|job;f|Kaution|залог|job;f|Steuer|налог|job;f|Steuererklärung|налоговая декларация|job;f|Geburtsurkunde|свидетельство о рождении|job;f|Arbeitserlaubnis|разрешение на работу|job;f|Kopie|копия|job;f|Adresse|адрес|job;f|Postleitzahl|почтовый индекс|job;f|Hausnummer|номер дома|job;f|Telefonnummer|номер телефона|job;f|E-Mail|электронное письмо|job;f|Quittung|квитанция|job;f|Staatsangehörigkeit|гражданство|job;m|Lohn|зарплата|job;m|Arbeitsvertrag|трудовой договор|job;m|Vertrag|договор|job;m|Urlaubsantrag|заявление на отпуск|job;m|Arbeitgeber|работодатель|job;m|Arbeitnehmer|работник|job;m|Kollege|коллега|job;m|Abteilungsleiter|начальник отдела|job;m|Feierabend|конец рабочего дня|job;m|Lebenslauf|резюме|job;m|Betrieb|предприятие|job;m|Mitarbeiter|сотрудник|job;m|Ausweis|удостоверение|job;m|Personalausweis|удостоверение личности|job;m|Reisepass|загранпаспорт|job;m|Antrag|заявление|job;m|Bescheid|официальное решение (письмо)|job;m|Mietvertrag|договор аренды|job;m|Vermieter|арендодатель|job;m|Strom|электричество|job;m|Führerschein|водительские права|job;m|Integrationskurs|интеграционный курс|job;m|Sprachkurs|языковой курс|job;m|Dolmetscher|переводчик (устный)|job;m|Briefkasten|почтовый ящик|job;m|Kassenbon|чек|job;m|Nachname|фамилия|job;m|Vorname|имя|job;n|Gehalt|оклад, зарплата|job;n|Lager|склад|job;n|Vorstellungsgespräch|собеседование|job;n|Praktikum|практика|job;n|Bürgeramt|бюро гражданских дел|job;n|Jobcenter|джобцентр|job;n|Amt|ведомство|job;n|Formular|бланк, анкета|job;n|Konto|банковский счёт|job;n|Kindergeld|детское пособие|job;n|Zertifikat|сертификат|job;n|Dokument|документ|job;n|Passwort|пароль|job;n|Paket|посылка|job;n|Heimatland|родина|job;f|Birne|груша;f|Traube|виноград;f|Kirsche|вишня;f|Ananas|ананас;f|Paprika|перец (овощ);f|Möhre|морковь;f|Bohne|фасоль;f|Erbse|горох;f|Soße|соус;f|Sahne|сливки;f|Marmelade|варенье;f|Nuss|орех;f|Cola|кола;f|Mahlzeit|приём пищи;f|Pfanne|сковорода;f|Schüssel|миска;f|Serviette|салфетка;f|Mikrowelle|микроволновка;f|Spülmaschine|посудомойка;f|Waschmaschine|стиральная машина;f|Garage|гараж;f|Klingel|дверной звонок;f|Mülltonne|мусорный бак;f|Steckdose|розетка;f|Batterie|батарейка;f|Pflanze|растение;f|Kerze|свеча;f|Matratze|матрас;f|Bettdecke|одеяло;f|Abfahrt|отправление;f|Ankunft|прибытие;f|Verspätung|опоздание;f|Tankstelle|заправка;f|Ecke|угол;f|Werbung|реклама;f|Feuerwehr|пожарная команда;f|Fähre|паром;f|Praxis|кабинет врача;f|Krankheit|болезнь;f|Erkältung|простуда;f|Grippe|грипп;f|Salbe|мазь;f|Spritze|укол;f|Wunde|рана;f|Notaufnahme|приёмный покой;f|Schulter|плечо;f|Brust|грудь;f|Lippe|губа;f|Zunge|язык (во рту);f|Stirn|лоб;f|Wange|щека;f|Haut|кожа;f|Jeans|джинсы;f|Unterhose|трусы;f|Krawatte|галстук;f|Größe|размер;f|Seite|страница;f|Übung|упражнение;f|Grammatik|грамматика;f|Aussprache|произношение;f|Lösung|решение (задачи);f|Aufgabe|задание;f|Regel|правило;f|Hochschule|вуз;f|Studentin|студентка;f|Serie|сериал;f|Nachricht|сообщение;f|Spielerin|игрок (женщина);f|Konsole|игровая приставка;f|App|приложение;f|Datei|файл;f|Zukunft|будущее;f|Vergangenheit|прошлое;f|Gegenwart|настоящее;f|Hilfe|помощь;f|Angst|страх;f|Freude|радость;f|Liebe|любовь;f|Ruhe|покой, тишина;f|Meinung|мнение;f|Möglichkeit|возможность;f|Erfahrung|опыт;f|Entscheidung|решение (выбор);f|Sache|вещь, дело;f|Hälfte|половина;f|Nummer|номер;f|Zahl|число;f|Wolke|облако;f|Erde|земля;f|Luft|воздух;f|Temperatur|температура;f|Jahreszeit|время года;f|Fliege|муха;f|Mücke|комар;f|Giraffe|жираф;f|Ziege|коза;f|Person|человек, персона;f|Hochzeit|свадьба;f|Ehe|брак;f|Partnerin|партнёрша;f|Geburt|рождение;m|Knoblauch|чеснок;m|Kohl|капуста;m|Pilz|гриб;m|Senf|горчица;m|Quark|творог;m|Keks|печенье;m|Schinken|ветчина;m|Lachs|лосось;m|Kakao|какао;m|Durst|жажда;m|Hunger|голод;m|Topf|кастрюля;m|Becher|кружка, стаканчик;m|Ofen|духовка, печь;m|Herd|плита;m|Flur|коридор;m|Aufzug|лифт;m|Müll|мусор;m|Eimer|ведро;m|Besen|веник;m|Staubsauger|пылесос;m|Vorhang|штора;m|Sessel|кресло;m|Bahnsteig|перрон;m|Fahrplan|расписание;m|Parkplatz|парковка;m|Stau|пробка;m|Bürgersteig|тротуар;m|Eingang|вход;m|Ausgang|выход;m|Automat|автомат;m|Notruf|экстренный вызов;m|Unfall|авария;m|Lastwagen|грузовик;m|Roller|самокат, скутер;m|Zahnarzt|стоматолог;m|Patient|пациент;m|Husten|кашель;m|Schnupfen|насморк;m|Notarzt|врач скорой помощи;m|Körper|тело;m|Ellbogen|локоть;m|Bart|борода;m|Nagel|ноготь;m|Magen|желудок;m|Schal|шарф;m|Stiefel|сапог;m|Turnschuh|кроссовка;m|Anzug|костюм;m|Knopf|пуговица;m|Test|тест;m|Satz|предложение;m|Text|текст;m|Student|студент;m|Verein|клуб;m|Ausflug|поездка, экскурсия;m|Spieler|игрок;m|Lautsprecher|колонка;m|Kopfhörer|наушники;m|Ordner|папка;m|Server|сервер;m|Anfang|начало;m|Spaß|удовольствие;m|Lärm|шум;m|Grund|причина;m|Wunsch|желание;m|Teil|часть;m|Euro|евро;m|Cent|цент;m|Mittwoch|среда;m|Donnerstag|четверг;m|Freitag|пятница;m|Samstag|суббота;m|Sonntag|воскресенье;m|Februar|февраль;m|März|март;m|April|апрель;m|Mai|май;m|Juni|июнь;m|Juli|июль;m|August|август;m|September|сентябрь;m|Oktober|октябрь;m|November|ноябрь;m|Dezember|декабрь;m|Nebel|туман;m|Mond|луна;m|Stern|звезда;m|Grad|градус;m|Hamster|хомяк;m|Elefant|слон;m|Tiger|тигр;m|Wolf|волк;m|Frosch|лягушка;m|Mensch|человек;m|Junge|мальчик;m|Gast|гость;m|Besuch|визит, гости;m|Partner|партнёр;m|Tod|смерть;n|Rindfleisch|говядина;n|Schweinefleisch|свинина;n|Mineralwasser|минеральная вода;n|Müsli|мюсли;n|Rezept|рецепт;n|Schlafzimmer|спальня;n|Wohnzimmer|гостиная;n|Kinderzimmer|детская;n|Kabel|кабель;n|Ladegerät|зарядка;n|Laken|простыня;n|Gleis|путь (номер платформы);n|Rathaus|ратуша;n|Motorrad|мотоцикл;n|Boot|лодка;n|Fieber|температура (жар);n|Medikament|лекарство;n|Pflaster|пластырь;n|Blut|кровь;n|Gehirn|мозг;n|T-Shirt|футболка;n|Wörterbuch|словарь;n|Ergebnis|результат;n|Semester|семестр;n|Fitnessstudio|фитнес-зал;n|Zelt|палатка;n|Video|видео;n|Level|уровень (в игре);n|Mikrofon|микрофон;n|Programm|программа;n|Update|обновление;n|Netz|сеть;n|WLAN|вай-фай;n|Glück|счастье, удача;n|Gefühl|чувство;n|Ding|вещь;n|Paar|пара;n|Gewitter|гроза;n|Feuer|огонь;n|Kaninchen|кролик;n|Krokodil|крокодил;n|Alter|возраст';
+const W=RAW.split(';').filter(Boolean).map(s=>{const [g,w,ru,t]=s.split('|');return t?{g,w,ru,t}:{g,w,ru}});
 const H={Vater:'p',Bruder:'p',Sohn:'p',Mann:'p',Freund:'p',Lehrer:'p',Arzt:'p',Schüler:'p',Mutter:'w',Schwester:'w',Tochter:'w',Frau:'w',Freundin:'w',Lehrerin:'w',Montag:'t',Januar:'t',Sommer:'t',Winter:'t',Morgen:'t',Abend:'t',Tag:'t',Monat:'t',Nacht:'x',Regen:'r',Schnee:'r',Wind:'r',Essen:'v',Kühlschrank:'c:der Schrank',Bahnhof:'c:der Hof',Flughafen:'c:der Hafen',Geburtstag:'c:der Tag',Krankenhaus:'c:das Haus',Fahrrad:'c:das Rad',Flugzeug:'c:das Zeug',Frühstück:'c:das Stück',Wochenende:'c:das Ende',Straßenbahn:'c:die Bahn','U-Bahn':'c:die Bahn',Großvater:'c:der Vater',Großmutter:'c:die Mutter',Schwiegervater:'c:der Vater',Schwiegermutter:'c:die Mutter',Ehemann:'c:der Mann',Ehefrau:'c:die Frau',Opa:'p',Onkel:'p',Cousin:'p',Neffe:'p',Enkel:'p',Oma:'w',Tante:'w',Cousine:'w',Nichte:'w',Enkelin:'w'};
 const HT={p:'Мужчины и мужские профессии — der.',w:'Женщины — die. Женские профессии на -in тоже die: die Lehrerin.',t:'Дни недели, месяцы, времена года и части суток — der.',x:'Части суток — der (der Morgen, der Abend), но die Nacht — исключение.',r:'Осадки и ветер — der: der Regen, der Schnee, der Wind.',v:'Глагол, ставший существительным, — das: essen → das Essen.'};
 function hintG(o){
@@ -1736,7 +1929,7 @@ const updSpk=()=>document.querySelectorAll('.aspk').forEach(b=>{const k=b.datase
 
 /* gender trainer */
 function gnext(){
-  if(!deck.length){deck=shuf((amode==='day'?todays():W).slice());if(deck.length>1&&deck[0]===cw)deck.push(deck.shift())}
+  if(!deck.length){deck=shuf((amode==='day'?todays():amode==='job'?W.filter(x=>x.t==='job'):W).slice());if(deck.length>1&&deck[0]===cw)deck.push(deck.shift())}
   cw=deck.shift();gdone=false;
   const a=$('art');a.textContent='das';a.className='art';
   $('noun').textContent=cw.w;$('ru').textContent=cw.ru;$('fb').hidden=true;
@@ -3272,6 +3465,38 @@ function localTr(text,from){
 const TRS={};
 async function prepTr(from,to){try{if(!('Translator' in self))return;const k=from+to;if(TRS[k])return;const av=await Translator.availability({sourceLanguage:from,targetLanguage:to});if(av==='unavailable')return;TRS[k]=Translator.create({sourceLanguage:from,targetLanguage:to})}catch(err){}}
 async function brTr(text,from,to){try{const p=TRS[from+to];if(!p)return null;const t=await p;return await t.translate(text)}catch(err){return null}}
+/* ---------- Claude (только внутри Claude) ---------- */
+let CL=null,clOff=false;
+(async()=>{try{if(window.claude&&typeof claude.use==='function')CL=await claude.use('sample')}catch(err){CL=null}try{paintSet()}catch(err){}})();
+const LN={de:'немецкого',ru:'русского'},LT={de:'немецкий',ru:'русский'};
+async function claudeTr(text,from,to,withNote){
+  if(!CL||clOff)return null;
+  const prompt=`Ты помогаешь русскоязычному ученику, который учит немецкий (уровень A1–B1). Фраза распознана с микрофона и может содержать ошибки распознавания.
+Переведи её с ${LN[from]} на ${LT[to]}. Если фраза явно искажена распознаванием, переведи наиболее вероятный смысл.
+Ответь только JSON без пояснений вокруг: {"translation":"перевод","note":"${withNote?'одно короткое предложение по-русски: полезное объяснение для ученика (слово, грамматика или как сказать естественнее); пустая строка, если нечего сказать':''}"}
+Фраза: ${JSON.stringify(text)}`;
+  try{const r=await CL.json(prompt,{modelTier:'quick'});if(r&&typeof r.translation==='string'&&r.translation.trim())return{t:r.translation.trim(),note:typeof r.note==='string'?r.note.trim():''};return null}
+  catch(err){if(err&&err.code==='not_granted')clOff=true;return null}
+}
+/* ---------- MyMemory (бесплатный онлайн-перевод) ---------- */
+async function memTr(text,from,to){
+  try{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),8000);
+    const r=await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text.slice(0,450))}&langpair=${from}|${to}`,{signal:ac.signal});clearTimeout(t);
+    if(!r.ok)return null;const j=await r.json();const tr=j&&j.responseData&&j.responseData.translatedText;
+    if(j.responseStatus!=200&&j.responseStatus!=='200')return null;if(!tr||/MYMEMORY WARNING|QUERY LENGTH LIMIT|INVALID LANGUAGE/i.test(tr))return null;
+    const d=document.createElement('textarea');d.innerHTML=tr;return d.value}catch(err){return null}
+}
+/* ---------- настройки ---------- */
+const SKEY='deutsch-translate-v1';
+let SET=(()=>{try{const o=JSON.parse(localStorage.getItem(SKEY)||'null');if(o&&typeof o==='object')return Object.assign({tr:'auto',note:true,auto:false},o)}catch(err){}return{tr:'auto',note:true,auto:false}})();
+const TRN={auto:'авто',claude:'Claude',mm:'MyMemory',dict:'словарь',google:'Google'};
+function saveSet(){try{localStorage.setItem(SKEY,JSON.stringify(SET))}catch(err){}paintSet()}
+function paintSet(){
+  document.querySelectorAll('#sptrs input').forEach(i=>i.checked=i.value===SET.tr);
+  $('spnote2').checked=!!SET.note;$('spauto').checked=!!SET.auto;$('spsetcur').textContent=TRN[SET.tr]||'';
+  const ok=!!CL&&!clOff;$('sptrcl').classList.toggle('off',!ok);
+  $('spclst').textContent=ok?'Лучший перевод и подсказка 💡 · доступен ✓':'Лучший перевод и подсказка. Работает только на странице внутри Claude — здесь сейчас недоступен';
+}
 const gLink=(t,from,to)=>`https://translate.google.com/?sl=${from}&tl=${to}&text=${encodeURIComponent(t)}&op=translate`;
 
 /* ---------- фразы для повторения ---------- */
@@ -3327,11 +3552,17 @@ async function done(alts){
   const from=mode,to=mode==='de'?'ru':'de';
   out.innerHTML=`<p class="fmeta">${from==='de'?'Ты сказал по-немецки':'Ты сказал по-русски'}</p><p class="spheard">${esc(said)}</p><div class="sptr" id="sptr"><small>Перевод</small>…</div>
     <div class="sprow">${voice?`<button class="btn" type="button" data-sp="say" ${from==='ru'?'hidden':''}>▶ Озвучить</button>`:''}<a class="btn" href="${gLink(said,from,to)}" target="_blank" rel="noopener">Перевести в Google</a></div>`;
-  let tr=await brTr(said,from,to),how='перевод Chrome';
-  const loc=localTr(said,from);
-  if(!tr&&loc&&loc.full){tr=loc.full;how='из словаря приложения'}
+  const loc=localTr(said,from),m=SET.tr;let tr=null,how='',nt='',warn='';
+  const useCl=async()=>{const c=await claudeTr(said,from,to,SET.note);if(c){tr=c.t;nt=SET.note?c.note:'';how='перевёл Claude'}};
+  const useMm=async()=>{tr=await memTr(said,from,to);if(tr)how='MyMemory'};
+  if(m==='auto'){if(loc&&loc.full){tr=loc.full;how='из словаря приложения'}if(!tr)await useCl();if(!tr){tr=await brTr(said,from,to);if(tr)how='перевод Chrome'}if(!tr)await useMm()}
+  else if(m==='claude'){if(CL&&!clOff)await useCl();else warn='Claude переводит только на странице внутри Claude — здесь перевёл MyMemory.';if(!tr)await useMm()}
+  else if(m==='mm'){await useMm();if(!tr&&loc&&loc.full){tr=loc.full;how='из словаря приложения'}}
+  else if(m==='dict'){if(loc&&loc.full){tr=loc.full;how='из словаря приложения'}}
   const box=$('sptr');if(!box)return;
-  if(tr){box.innerHTML=`<small>Перевод · ${how}</small>${esc(tr)}`;out.dataset.de=from==='de'?said:tr;
+  if(warn)box.insertAdjacentHTML('beforebegin',`<p class="fmeta" style="margin-top:10px">${esc(warn)}</p>`);
+  if(SET.auto&&voice){const d=from==='de'?said:tr;if(d)speak(d)}
+  if(tr){box.innerHTML=`<small>Перевод · ${how}</small>${esc(tr)}${nt?`<small style="margin-top:8px;font-size:15px">💡 ${esc(nt)}</small>`:''}`;out.dataset.de=from==='de'?said:tr;
     if(from==='ru'&&voice){const b=out.querySelector('[data-sp="say"]');if(b)b.hidden=false}}
   else if(loc&&loc.gl){box.innerHTML=`<small>Знакомые слова из словаря</small><ul class="spgl">${loc.gl.map(g=>`<li>${esc(g)}</li>`).join('')}</ul><small style="margin-top:6px">Весь перевод — по кнопке «Перевести в Google».</small>`;out.dataset.de=from==='de'?said:''}
   else{box.innerHTML=`<small>Перевод</small>Нажми «Перевести в Google» — откроется переводчик.`;out.dataset.de=from==='de'?said:''}
@@ -3345,11 +3576,289 @@ $('spsay').addEventListener('click',()=>{if(target)speak(target[0])});
 $('spnew').addEventListener('click',newTarget);
 $('spout').addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(!b)return;const k=b.dataset.sp;
   if(k==='say'){const t=$('spout').dataset.de;if(t)speak(t)}else if(k==='again'){$('spout').hidden=true;start()}else if(k==='next'){newTarget()}});
+$('sptrs').addEventListener('change',e=>{if(e.target.name==='sptr'){SET.tr=e.target.value;saveSet()}});
+$('spnote2').addEventListener('change',e=>{SET.note=e.target.checked;saveSet()});
+$('spauto').addEventListener('change',e=>{SET.auto=e.target.checked;saveSet()});
+paintSet();
 if(!SR){$('spbtn').disabled=true;note('В этом браузере нет распознавания речи. Лучше всего работает Chrome на Android или компьютере и Safari на iPhone.')}
 if(!voice)$('spsay').hidden=true;
 if(synth)try{synth.addEventListener('voiceschanged',()=>{$('spsay').hidden=!voice})}catch(err){}
 status();
 window.DSpr={localTr,setMode};
+}
+</script>
+<script>
+{
+/* ================= Игра: падающие слова ================= */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd=n=>Math.floor(Math.random()*n);
+const rec=(k,ok,item)=>window.DProg?DProg.rec(k,ok,item):'';
+const W=(window.DA&&DA.W)||[],ART=(window.DA&&DA.ART)||{m:'der',f:'die',n:'das'};
+const GKEY='deutsch-game-v1';
+const load=()=>{try{const o=JSON.parse(localStorage.getItem(GKEY)||'null');return o&&typeof o==='object'?o:{best:0,games:0}}catch(err){return{best:0,games:0}}};
+const save=o=>{try{localStorage.setItem(GKEY,JSON.stringify(o))}catch(err){}};
+let G=null,raf=0;
+const field=$('gmfield'),wd=$('gmword');
+function hud(){$('gmlives').textContent='❤'.repeat(G.lives)+'♡'.repeat(3-G.lives);$('gmlv').textContent='Уровень '+G.lvl;$('gmsc').textContent=G.score+' очков'}
+function msg(t){const m=$('gmmsg');m.textContent=t;m.classList.add('show');clearTimeout(msg.t);msg.t=setTimeout(()=>m.classList.remove('show'),900)}
+const dur=()=>Math.max(1900,6800-(G.lvl-1)*620);
+function pick(){let o;for(let k=0;k<20;k++){o=W[rnd(W.length)];if(!G.recent.includes(o.w))break}G.recent.push(o.w);if(G.recent.length>12)G.recent.shift();return o}
+function spawn(){
+  if(!G||G.over)return;
+  G.cur=pick();G.busy=false;
+  wd.className='gmword';wd.hidden=false;
+  wd.querySelector('b').innerHTML=`<i>___</i> ${esc(G.cur.w)}`;wd.querySelector('small').textContent=G.cur.ru||'';
+  const fw=field.clientWidth||320,ww=wd.offsetWidth||160;
+  G.x=Math.max(6,Math.round(Math.random()*Math.max(0,fw-ww-12)));
+  G.max=Math.max(60,(field.clientHeight||300)-(wd.offsetHeight||60)-8);
+  G.t0=performance.now();G.d=dur();G.paused=0;
+  wd.style.transform=`translate(${G.x}px,0px)`;
+  btns(true);cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
+}
+function tick(now){
+  if(!G||G.over||G.busy)return;
+  if(G.hold){raf=requestAnimationFrame(tick);return}
+  const p=Math.min(1,(now-G.t0)/G.d);
+  wd.style.transform=`translate(${G.x}px,${Math.round(p*G.max)}px)`;
+  if(p>=1){answer(null);return}
+  raf=requestAnimationFrame(tick);
+}
+function btns(on){$('gmbtns').querySelectorAll('button').forEach(b=>b.disabled=!on)}
+function answer(g){
+  if(!G||G.over||G.busy||!G.cur)return;
+  G.busy=true;cancelAnimationFrame(raf);
+  const o=G.cur,ok=g===o.g;
+  wd.querySelector('b').innerHTML=`<span class="a${o.g}">${ART[o.g]}</span> ${esc(o.w)}`;
+  wd.classList.add(ok?'ok':'no');
+  rec('art',ok,ok?null:{q:`Какой артикль: ${o.w} (${o.ru})?`,a:ART[o.g],o:['der','die','das'].filter(x=>x!==ART[o.g]),h:window.DA&&DA.hintG?DA.hintG(o):''});
+  if(ok){G.combo++;G.right++;G.score+=10*G.lvl+(G.combo>=3?5*Math.min(G.combo,10):0);if(G.combo>=3&&G.combo%3===0)msg(`Серия ${G.combo}! 🔥`);
+    if(G.right%6===0){G.lvl++;setTimeout(()=>msg(`Уровень ${G.lvl}! ⚡`),150)}}
+  else{G.combo=0;G.lives--;G.miss.push(o);if(g===null)msg('Упало!')}
+  hud();btns(false);
+  setTimeout(()=>{if(G.lives<=0)end();else spawn()},ok?420:1100);
+}
+function start(){
+  G={lives:3,lvl:1,score:0,combo:0,right:0,miss:[],recent:[],over:false};
+  $('gmover').hidden=true;hud();spawn();
+}
+function end(){
+  G.over=true;cancelAnimationFrame(raf);wd.hidden=true;btns(false);
+  const S=load();const rec2=G.score>(S.best||0);S.best=Math.max(S.best||0,G.score);S.games=(S.games||0)+1;save(S);
+  $('gmh').textContent=rec2&&G.score>0?'Новый рекорд! 🏆':'Игра окончена';
+  $('gmp').textContent=`${G.score} очков · уровень ${G.lvl} · верно ${G.right} · рекорд ${S.best}`;
+  const seen=new Set(),ms=G.miss.filter(o=>!seen.has(o.w)&&seen.add(o.w)).slice(0,5);
+  $('gmmiss').innerHTML=ms.map(o=>`<li><b class="${o.g}">${ART[o.g]}</b> ${esc(o.w)} — ${esc(o.ru||'')}</li>`).join('');
+  $('gmgo').textContent='Ещё раз';$('gmover').hidden=false;
+}
+$('gmgo').addEventListener('click',start);
+$('gmbtns').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)answer(b.dataset.g)});
+document.addEventListener('keydown',e=>{if(!G||G.over||e.target.closest('input,textarea,select'))return;const g={'1':'m','2':'f','3':'n'}[e.key];if(g){e.preventDefault();answer(g)}});
+document.addEventListener('visibilitychange',()=>{if(!G||G.over)return;if(document.hidden){G.hold=performance.now()}else if(G.hold){G.t0+=performance.now()-G.hold;G.hold=0}});
+const S0=load();$('gmp').textContent=S0.best?`Рекорд: ${S0.best} очков`:'Нажми «Играть» и выбирай артикль, пока слово падает.';
+if(!W.length){$('gmgo').disabled=true}
+window.DGame={start,answer};
+}
+</script>
+<script>
+{
+/* ================= Собери перевод ================= */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const rnd=n=>Math.floor(Math.random()*n);
+const rec=(k,ok,item)=>window.DProg?DProg.rec(k,ok,item):'';
+const BANK=(window.DDikt&&DDikt.BANK)||{a1:[['Ich lerne Deutsch.','Я учу немецкий.']],a2:[],b1:[]};
+const clean=w=>w.replace(/[.,!?;:]+$/,'');
+let lv='a1',cur=null,ans=[],tiles=[],done=false,R=0,T=0,S=0,bag=[];
+const synth=window.speechSynthesis;let voice=null;
+function pickV(){try{voice=synth.getVoices().find(v=>/^de([-_]|$)/i.test(v.lang))||null}catch(err){voice=null}$('bausay').hidden=!voice||!done}
+if(synth)try{pickV();synth.addEventListener('voiceschanged',pickV)}catch(err){}
+function next(){
+  const b=BANK[lv]&&BANK[lv].length?BANK[lv]:BANK.a1;
+  if(!bag.length||bag.lv!==lv){bag=shuf([...b.keys()]);bag.lv=lv}
+  cur=b[bag.pop()];done=false;ans=[];
+  const words=cur[0].split(/\s+/).map(clean);
+  const other=[];const all=[].concat(...Object.values(BANK)).map(x=>x[0]);
+  for(let g=0;g<40&&other.length<2;g++){const w=clean(all[rnd(all.length)].split(/\s+/)[1+rnd(4)]||'');if(w&&!words.includes(w)&&!other.includes(w)&&w.length>2)other.push(w)}
+  tiles=shuf([...words,...other].map((w,i)=>({w,i})));
+  $('bauru').textContent=cur[1];$('baufb').hidden=true;$('bauans').className='bauans';$('baugo').textContent='Проверить';$('bausay').hidden=true;
+  paint();
+}
+function paint(){
+  $('bauans').innerHTML=ans.map((t,k)=>`<button class="bautile" type="button" data-a="${k}">${esc(t.w)}</button>`).join('');
+  $('baupool').innerHTML=tiles.map((t,k)=>`<button class="bautile${ans.includes(t)?' used':''}" type="button" data-p="${k}">${esc(t.w)}</button>`).join('');
+}
+function check(){
+  if(done){next();return}
+  if(!ans.length)return;
+  done=true;T++;
+  const want=cur[0].split(/\s+/).map(clean).join(' '),got=ans.map(t=>t.w).join(' ');
+  const ok=want===got;if(ok){R++;S++}else S=0;
+  try{const o=JSON.parse(localStorage.getItem('deutsch-bau-v1')||'{}')||{};if(ok)o.ok=(o.ok||0)+1;o.t=(o.t||0)+1;localStorage.setItem('deutsch-bau-v1',JSON.stringify(o))}catch(err){}
+  const fk=window.DDikt&&DDikt.fakes?DDikt.fakes(cur[0]):[];
+  const lab=rec('bau',ok,ok?null:{q:`Как по-немецки «${cur[1]}»?`,a:cur[0],o:fk,h:'Собери эту фразу ещё раз в разделе «Собери перевод».'});
+  $('bauans').className='bauans '+(ok?'ok':'no');
+  const fb=$('baufb');fb.innerHTML=ok?`<b>Верно!</b>${esc(cur[0])}`:`<b>Правильно так:</b>${esc(cur[0])}`;fb.hidden=false;
+  $('baugo').textContent='Дальше';$('bausay').hidden=!voice;
+  $('bausc').textContent=`Верно ${R} из ${T} · подряд ${S}${lab?' · '+lab:''}`;
+}
+$('baupool').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b||done)return;const t=tiles[+b.dataset.p];if(ans.includes(t))return;ans.push(t);paint()});
+$('bauans').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||done)return;ans.splice(+b.dataset.a,1);paint()});
+$('baugo').addEventListener('click',check);
+$('bauclr').addEventListener('click',()=>{if(done){next();return}ans=[];paint()});
+$('bausay').addEventListener('click',()=>{if(!voice||!cur)return;try{synth.cancel();const u=new SpeechSynthesisUtterance(cur[0]);u.lang='de-DE';u.voice=voice;u.rate=.9;synth.speak(u)}catch(err){}});
+$('baulv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lv=b.dataset.k;$('baulv').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));next()});
+next();
+}
+</script>
+<script>
+{
+/* ================= Мой словарь ================= */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='deutsch-mywords-v1';
+let MW=(()=>{try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a.filter(x=>x&&typeof x.de==='string'&&typeof x.ru==='string'):[]}catch(err){return[]}})();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(MW))}catch(err){}};
+const synth=window.speechSynthesis;let voice=null;
+function pickV(){try{voice=synth.getVoices().find(v=>/^de([-_]|$)/i.test(v.lang))||null}catch(err){voice=null}}
+if(synth)try{pickV();synth.addEventListener('voiceschanged',pickV)}catch(err){}
+let cur=null,last=null;
+function list(){
+  $('mwlist').innerHTML=MW.map((x,i)=>`<li><span>${esc(x.de)} <small>— ${esc(x.ru)}</small></span><small>${x.k>0?'✓'.repeat(Math.min(x.k,3)):''}</small><button type="button" data-del="${i}" aria-label="Удалить ${esc(x.de)}">×</button></li>`).join('');
+  $('mwempty').hidden=MW.length>0;$('mwcard').hidden=MW.length===0;
+}
+function pick(){
+  if(!MW.length){cur=null;return}
+  // слова с меньшим числом «знал» выпадают чаще
+  const w=MW.map(x=>1/(1+Math.max(0,x.k||0))**2);let s=w.reduce((a,b)=>a+b,0),r=Math.random()*s,i=0;
+  for(;i<MW.length-1;i++){r-=w[i];if(r<=0)break}
+  if(MW.length>1&&MW[i]===last)i=(i+1)%MW.length;
+  cur=MW[i];last=cur;
+  $('mwmeta').textContent=`Слов в словаре: ${MW.length} · вспомни по-немецки`;
+  $('mwq').textContent=cur.ru;$('mwa').textContent=cur.de;$('mwa').hidden=true;$('mwk1').hidden=false;$('mwk2').hidden=true;
+}
+$('mwform').addEventListener('submit',e=>{e.preventDefault();const de=$('mwde').value.trim().slice(0,80),ru=$('mwru').value.trim().slice(0,80);
+  if(!de||!ru){(de?$('mwru'):$('mwde')).focus();return}
+  if(MW.some(x=>x.de.toLowerCase()===de.toLowerCase())){if(window.DProg)DProg.msg('Это слово уже есть в словаре');return}
+  MW.unshift({de,ru,k:0});save();$('mwde').value='';$('mwru').value='';$('mwde').focus();list();if(!cur||MW.length===1)pick()});
+$('mwlist').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const x=MW[+b.dataset.del];MW.splice(+b.dataset.del,1);save();list();if(cur===x)pick()});
+$('mwshow').addEventListener('click',()=>{if(!cur)return;$('mwa').hidden=false;$('mwk1').hidden=true;$('mwk2').hidden=false;$('mwsay').hidden=!voice;
+  if(voice)try{synth.cancel();const u=new SpeechSynthesisUtterance(cur.de);u.lang='de-DE';u.voice=voice;u.rate=.9;synth.speak(u)}catch(err){}});
+$('mwyes').addEventListener('click',()=>{if(!cur)return;cur.k=(cur.k||0)+1;save();list();pick()});
+$('mwno').addEventListener('click',()=>{if(!cur)return;cur.k=Math.max(0,(cur.k||0)-1);save();list();pick()});
+$('mwsay').addEventListener('click',()=>{if(cur&&voice)try{synth.cancel();const u=new SpeechSynthesisUtterance(cur.de);u.lang='de-DE';u.voice=voice;u.rate=.9;synth.speak(u)}catch(err){}});
+list();pick();
+}
+</script>
+<script>
+{
+/* ================= Значки ================= */
+const $=id=>document.getElementById(id);
+const L=(k,d)=>{try{const x=JSON.parse(localStorage.getItem(k)||'null');return x==null?d:x}catch(err){return d}};
+const dkey=dt=>`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+function stats(){
+  const P=L('deutsch-progress-v1',{})||{},DY=L('deutsch-days-v1',{goal:20,d:{}})||{goal:20,d:{}},g=DY.goal||20,d=DY.d||{};
+  let ans=0,good=0;for(const k in P){const s=P[k];if(s&&typeof s.t==='number'){ans+=s.t}if(s&&Array.isArray(s.w)&&s.w.length>=10){const r=s.w.reduce((a,b)=>a+b,0)/s.w.length;if(r>=.95)good++}}
+  // самая длинная серия дней из сохранённой истории
+  let best=0,cur=0;const keys=Object.keys(d).sort();if(keys.length){const a=new Date(keys[0]+'T12:00:00'),t=new Date();for(const x=new Date(a);x<=t;x.setDate(x.getDate()+1)){if((d[dkey(x)]||0)>=g){cur++;best=Math.max(best,cur)}else cur=0}}
+  const days=Object.values(d).filter(v=>v>=g).length;
+  const E=L('deutsch-exam-v1',{})||{},T=L('deutsch-tests-v1',{})||{},pass=k=>!!((E[k]&&E[k].passed)||(T[k]&&T[k].passed));
+  const D=L('deutsch-diktat-v1',{})||{};let dk100=false,dkRuns=0;for(const k in D){if(D[k]&&D[k].best>=100)dk100=true;dkRuns+=(D[k]&&D[k].runs)||0}
+  const Gm=L('deutsch-game-v1',{})||{},B=L('deutsch-bau-v1',{})||{},MW=L('deutsch-mywords-v1',[]),spr=P.spr||{};
+  return{ans,good,best,days,pass,dk100,dkRuns,game:Gm.best||0,bau:B.ok||0,mw:Array.isArray(MW)?MW.length:0,spr:spr.c||0};
+}
+const BD=[
+  ['🌱','Первый шаг','Выполнить цель дня',s=>[s.days,1]],
+  ['🔥','3 дня подряд','Цель дня 3 дня подряд',s=>[s.best,3]],
+  ['⚡','Неделя','7 дней подряд',s=>[s.best,7]],
+  ['🏔️','Месяц','30 дней подряд',s=>[s.best,30]],
+  ['💯','100 ответов','Ответить на 100 заданий',s=>[s.ans,100]],
+  ['🚀','1000 ответов','Ответить на 1000 заданий',s=>[s.ans,1000]],
+  ['⭐','Отличник','3 темы на оценку 1',s=>[s.good,3]],
+  ['🥉','Экзамен A1','Сдать экзамен A1',s=>[+s.pass('a1'),1]],
+  ['🥈','Экзамен A2','Сдать экзамен A2',s=>[+s.pass('a2'),1]],
+  ['🥇','Экзамен B1','Сдать экзамен B1',s=>[+s.pass('b1'),1]],
+  ['✍️','Диктант','Пройти 5 диктантов',s=>[s.dkRuns,5]],
+  ['🎯','Без ошибок','Диктант на 100 %',s=>[+s.dk100,1]],
+  ['🎮','Игрок','500 очков в «Падающих словах»',s=>[s.game,500]],
+  ['🧩','Строитель','Собрать 20 переводов',s=>[s.bau,20]],
+  ['📒','Свой словарь','Добавить 10 своих слов',s=>[s.mw,10]],
+  ['🎤','Говорун','10 фраз через микрофон',s=>[s.spr,10]],
+];
+const OKEY='deutsch-badges-v1';
+function render(silent){
+  const s=stats();let n=0;const got=[];
+  $('bdgrid').innerHTML=BD.map(([ic,name,desc,f],i)=>{const [v,need]=f(s),on=v>=need;if(on){n++;got.push(i)}
+    const pct=Math.min(100,Math.round(v/need*100));
+    return `<div class="bd ${on?'on':'off'}"><i>${ic}</i><b>${name}</b><small>${desc}</small>${on?'<small>получен ✓</small>':need>1?`<div class="bdbar"><span style="width:${pct}%"></span></div><small>${Math.min(v,need)} из ${need}</small>`:''}</div>`}).join('');
+  $('bdsum').textContent=`Получено ${n} из ${BD.length}`;
+  const old=L(OKEY,null);
+  if(Array.isArray(old)){const nw=got.filter(i=>!old.includes(i));if(nw.length&&!silent&&window.DProg&&DProg.msg)DProg.msg(`Новый значок: ${BD[nw[0]][0]} ${BD[nw[0]][1]}!`)}
+  try{localStorage.setItem(OKEY,JSON.stringify(got))}catch(err){}
+}
+render(true);
+setInterval(()=>{if(!document.hidden)render(false)},15000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)render(false)});
+window.DBadges={render};
+}
+</script>
+<script>{const d=document.getElementById("mall");if(d)d.addEventListener("click",e=>{if(e.target.closest("a"))d.open=false})}</script>
+<script>
+{
+/* ================= ein, kein, den, dem ================= */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const rnd=n=>Math.floor(Math.random()*n);
+const rec=(k,ok,item)=>window.DProg?DProg.rec(k,ok,item):'';
+const W=(window.DA&&DA.W)||[];
+const F={d:{N:{m:'der',f:'die',n:'das'},A:{m:'den',f:'die',n:'das'},D:{m:'dem',f:'der',n:'dem'}},
+         i:{N:{m:'ein',f:'eine',n:'ein'},A:{m:'einen',f:'eine',n:'ein'},D:{m:'einem',f:'einer',n:'einem'}},
+         k:{N:{m:'kein',f:'keine',n:'kein'},A:{m:'keinen',f:'keine',n:'kein'},D:{m:'keinem',f:'keiner',n:'keinem'}}};
+const TN={d:'определённый артикль (der)',i:'неопределённый артикль (ein)',k:'отрицание kein («никакой, нет»)'};
+const CN={N:'Nominativ — кто? что?',A:'Akkusativ — кого? что?',D:'Dativ — кому? с кем? где?'};
+const GN={m:'мужской род',f:'женский род',n:'средний род'};
+const TPL={N:[['Das ist ___ {w}.','Это {r}.'],['Hier ist ___ {w}.','Вот {r}.']],
+           A:[['Ich sehe ___ {w}.','Я вижу: {r}.'],['Ich brauche ___ {w}.','Мне нужно: {r}.'],['Wir suchen ___ {w}.','Мы ищем: {r}.']],
+           D:[['Ich stehe neben ___ {w}.','Я стою рядом: {r}.'],['Wir sprechen von ___ {w}.','Мы говорим о: {r}.']]};
+const TPLK={N:[['Das ist ___ {w}.','Это не {r}.']],A:[['Ich habe ___ {w}.','У меня нет: {r}.'],['Ich sehe ___ {w}.','Я не вижу: {r}.']],D:[['Ich spreche mit ___ {w}.','Я ни с кем не говорю: {r}.']]};
+let mode='all',cur=null,done=false,R=0,T=0,S=0;
+function table(t,c,g){
+  const tt=t||'d',G=['m','f','n'];
+  $('kstab').innerHTML=`<tr><th></th>${G.map(x=>`<th class="${x}">${x==='m'?'муж.':x==='f'?'жен.':'сред.'}</th>`).join('')}</tr>`+
+    ['N','A','D'].map(k=>`<tr><th scope="row">${k==='N'?'Nom.':k==='A'?'Akk.':'Dat.'}</th>${G.map(x=>`<td class="${x}${c===k&&g===x?' hl':''}">${F[tt][k][x]}</td>`).join('')}</tr>`).join('');
+}
+function ask(){
+  done=false;const t=mode==='all'?['d','i','k'][rnd(3)]:mode,c=['N','A','A','D'][rnd(4)],o=W[rnd(W.length)];
+  const L=(t==='k'?TPLK:TPL)[c],tp=L[rnd(L.length)];
+  const ok=F[t][c][o.g],all=[...new Set([].concat(...['N','A','D'].map(k=>Object.values(F[t][k]))))];
+  const opts=shuf([ok,...shuf(all.filter(x=>x!==ok)).slice(0,3)]);
+  cur={t,c,o,ok,opts,de:tp[0].replace('{w}',o.w),ru:tp[1].replace('{r}',o.ru)};
+  $('ksmeta').textContent=`${TN[t]} · ${CN[c]}`;
+  $('ksq').innerHTML=esc(cur.de).replace('___','<u>___</u>');
+  $('kssub').textContent=`${o.w} — ${o.ru} · ${cur.ru}`;
+  $('ksopts').innerHTML=opts.map(x=>`<button>${esc(x)}</button>`).join('');$('ksfb').hidden=true;
+  table(t,null,null);
+}
+$('ksopts').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||done)return;done=true;T++;
+  const ok=b.textContent===cur.ok;if(ok){R++;S++}else S=0;
+  $('ksopts').querySelectorAll('button').forEach(x=>{x.disabled=true;if(x.textContent===cur.ok)x.classList.add('ok');else if(x===b)x.classList.add('no')});
+  $('ksq').innerHTML=esc(cur.de).replace('___',`<u>${esc(cur.ok)}</u>`);
+  const g=cur.o.g,c=cur.c,base=F[cur.t].N[g];
+  let why=`${cur.o.w} — ${GN[g]} (${window.DA?DA.ART[g]:''}). `;
+  if(c==='N')why+=`Nominativ — артикль как в словаре: ${base}.`;
+  else if(c==='A')why+=g==='m'?`Akkusativ: мужской род меняется — ${base} → ${cur.ok}.`:`Akkusativ: женский и средний род не меняются — остаётся ${cur.ok}.`;
+  else why+=`Dativ: ${g==='f'?`женский род — ${base} → ${cur.ok}`:`мужской и средний род — ${base} → ${cur.ok}`}.`;
+  $('ksfb').textContent=(ok?'Верно! ':`Правильно: ${cur.ok}. `)+why;$('ksfb').hidden=false;
+  table(cur.t,c,g);
+  const lab=rec('kas',ok,ok?null:{q:`${cur.de} (${CN[c].split(' —')[0]})`,a:cur.ok,o:cur.opts.filter(x=>x!==cur.ok),h:why});
+  $('kssc').textContent=`Верно ${R} из ${T} · подряд ${S}${lab?' · '+lab:''}`;$('ksnext').focus({preventScroll:true});
+});
+$('ksnext').addEventListener('click',ask);
+$('ksmode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.k;$('ksmode').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));ask()});
+if(W.length)ask();
 }
 </script>
 <script>
