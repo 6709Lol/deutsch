@@ -70,7 +70,7 @@ time{white-space:nowrap;font-variant-numeric:tabular-nums}
 </style>
 <h1>Который час по-немецки</h1>
 <p class="sub">Любое время с 00:00 до 23:59: как сказать в разговоре, как официально и как это произносится.</p>
-<p class="jump"><a href="#lektion">Урок дня и блиц</a><a href="#fortschritt">Мой прогресс</a><a href="#fehler">Тетрадь ошибок</a><a href="#heute">Слова дня</a><a href="#zahlen">Числа 0–59</a><a href="#gross">Цены, годы, телефон</a><a href="#regeln">Правила и тест времени</a><a href="#vonbis">С … до …</a><a href="#datum">Даты</a><a href="#hoeren">На слух</a><a href="#artikel">Артикли</a><a href="#sein">sein, seine</a><a href="#verben">Глаголы</a><a href="#praep">Предлоги</a><a href="#plural">Множественное число</a><a href="#satz">Порядок слов</a><a href="#wortschatz">Слова по темам</a><a href="#familie">Семья</a><a href="#phrasen">Фразы</a><a href="#lesen">Чтение</a><a href="#briefe">Письма</a><a href="#aussprache">Произношение</a><a href="#schreiben">Напиши сам</a><a href="#diktat">Диктант</a><a href="#tests">Экзамены A1–B1</a><a href="#alle">Все минуты</a></p>
+<p class="jump"><a href="#lektion">Урок дня и блиц</a><a href="#fortschritt">Мой прогресс</a><a href="#fehler">Тетрадь ошибок</a><a href="#heute">Слова дня</a><a href="#zahlen">Числа 0–59</a><a href="#gross">Цены, годы, телефон</a><a href="#regeln">Правила и тест времени</a><a href="#vonbis">С … до …</a><a href="#datum">Даты</a><a href="#hoeren">На слух</a><a href="#artikel">Артикли</a><a href="#sein">sein, seine</a><a href="#verben">Глаголы</a><a href="#praep">Предлоги</a><a href="#plural">Множественное число</a><a href="#satz">Порядок слов</a><a href="#wortschatz">Слова по темам</a><a href="#familie">Семья</a><a href="#phrasen">Фразы</a><a href="#lesen">Чтение</a><a href="#briefe">Письма</a><a href="#aussprache">Произношение</a><a href="#schreiben">Напиши сам</a><a href="#diktat">Диктант</a><a href="#sprechen">Микрофон</a><a href="#tests">Экзамены A1–B1</a><a href="#alle">Все минуты</a></p>
 <div class="inst" id="inst" hidden><button id="instbtn" hidden>Установить приложение</button><span id="insthint"></span></div>
 <div class="exrow"><button data-exam="">Экзамен A1–B1</button><span>как настоящий: чтение, аудирование, грамматика, лексика, таймер</span></div>
 <div class="conv">
@@ -506,10 +506,48 @@ time{white-space:nowrap;font-variant-numeric:tabular-nums}
 .hnote{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.12);font-size:15px}
 .hoeren .fcard{margin-top:18px}
 .hoeren .xopts button{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.hrng{margin-top:18px}
+.hrl{margin:0;font-size:15px;color:#c9d4f2}.hrl b{color:#fff;font-variant-numeric:tabular-nums}
+.hchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.hchips button{min-height:42px;padding:0 14px;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:none;color:#fff;font:600 16px/1 "Fira Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;cursor:pointer}
+.hchips button[aria-pressed=true]{background:#fff;color:#0b1430;border-color:#fff}
+.hcust{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.hcust[hidden]{display:none}
+.hcust label{display:flex;align-items:center;gap:6px;color:#c9d4f2}
+.hcust input{width:104px;min-height:44px;border-radius:10px;border:0;padding:0 10px;font-size:18px;background:#fff;color:#0b1430}
+.hpl{margin-top:16px;padding:16px clamp(14px,3vw,24px) 18px;border-radius:16px;background:rgba(255,255,255,.08);text-align:center}
+.hpltop{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left}
+.hpll{margin:0;font-weight:700}
+.hplc{color:#c9d4f2;font-size:15px;font-variant-numeric:tabular-nums}
+.hpnum{display:block;margin:6px auto 0;padding:0 16px;min-width:2ch;border:0;background:none;color:#fff;font:700 clamp(68px,17vw,116px)/1.05 "Fira Sans Condensed","Fira Sans",sans-serif;font-variant-numeric:tabular-nums;cursor:pointer}
+.hpnum.hid{color:rgba(255,255,255,.28)}
+.hpword{margin:2px 0 0;font:600 clamp(22px,4.4vw,30px)/1.2 "Fira Sans",system-ui,sans-serif;overflow-wrap:anywhere}
+.hpparts{margin:6px 0 0;min-height:1.5em;color:#c9d4f2;font-size:16px;line-height:1.45;white-space:pre-line;overflow-wrap:anywhere}
+.hpctl{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:14px}
+.hpb{display:grid;place-items:center;width:56px;height:56px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:none;color:#fff;cursor:pointer}
+.hpb svg{width:26px;height:26px}
+.hpctl .hbig{min-width:150px}
+.hpopt{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px;margin-top:8px}
+.hqh{margin:24px 0 0;font:700 22px/1.1 "Fira Sans Condensed","Fira Sans",sans-serif}
+.hoeren [hidden]{display:none!important}
 </style>
 <h2>На слух</h2>
-<p class="lead">Нажми «Слушать» — телефон скажет число, время, цену или слово по-немецки. Выбери, что услышал. Можно слушать сколько угодно раз.</p>
-<div class="seg" id="hseg"><button data-k="n" aria-pressed="true">Числа 0–100</button><button data-k="t" aria-pressed="false">Время</button><button data-k="p" aria-pressed="false">Цены</button><button data-k="w" aria-pressed="false">Слова</button></div>
+<p class="lead">Нажми «Слушать» — телефон скажет число, время, цену или слово по-немецки. Выбери, что услышал. Для чисел выбери диапазон, например 1–10 или 10–30: сначала послушай их подряд, потом проверь себя.</p>
+<div class="seg" id="hseg"><button data-k="n" aria-pressed="true">Числа</button><button data-k="t" aria-pressed="false">Время</button><button data-k="p" aria-pressed="false">Цены</button><button data-k="w" aria-pressed="false">Слова</button></div>
+<div class="hrng" id="hrng">
+<p class="hrl">Какие числа: <b id="hrcur">1–10</b></p>
+<div class="hchips" id="hchips"><button data-r="1-10">1–10</button><button data-r="10-20">10–20</button><button data-r="10-30">10–30</button><button data-r="20-50">20–50</button><button data-r="50-100">50–100</button><button data-r="1-100">1–100</button><button data-r="100-1000">100–1000</button><button data-r="c">Свой</button></div>
+<div class="hcust" id="hcust" hidden><label>от <input id="hra" type="number" inputmode="numeric" min="0" max="99999" aria-label="Начало диапазона"></label><label>до <input id="hrb" type="number" inputmode="numeric" min="0" max="99999" aria-label="Конец диапазона"></label><button class="btn" id="hrok" type="button">Готово</button></div>
+</div>
+<div class="hpl" id="hpl">
+<div class="hpltop"><p class="hpll">Слушать подряд</p><span class="hplc" id="hplc"></span></div>
+<button class="hpnum" id="hpnum" type="button" aria-label="Повторить это число">1</button>
+<p class="hpword" id="hpword"></p>
+<p class="hpparts" id="hpparts"></p>
+<div class="hpctl"><button class="hpb" id="hpprev" type="button" aria-label="Предыдущее число"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="hbig" id="hpbtn" type="button">Слушать</button><button class="hpb" id="hpnext" type="button" aria-label="Следующее число"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<div class="hpopt"><label class="hslow"><input type="checkbox" id="hprnd"> вперемешку</label><label class="hslow"><input type="checkbox" id="hphide"> прятать число</label><label class="hslow"><input type="checkbox" id="hploop"> по кругу</label><label class="hslow"><input type="checkbox" id="hpslow"> медленнее</label></div>
+</div>
+<h3 class="hqh" id="hqh">Проверь себя</h3>
 <div class="hplay"><button class="hbig" id="hplay">Слушать</button><label class="hslow"><input type="checkbox" id="hslow"> медленнее</label></div>
 <p class="hnote" id="hnote" hidden>На этом устройстве не найден немецкий голос, поэтому тренировка на слух не работает. Добавь немецкий язык или голос в настройках телефона (озвучивание текста), затем обнови страницу. Обычно немецкий голос есть в Safari на iPhone и в Chrome на Android и компьютере.</p>
 <div class="fcard"><p class="fmeta" id="hqm">Что ты услышал?</p><div class="xopts" id="hopts"></div><p class="xfb" id="hfb" hidden></p>
@@ -1012,6 +1050,8 @@ td b{font-weight:700}
 .diktat{border-top:1px solid var(--line)}
 .dksegs{display:flex;flex-wrap:wrap;gap:0 10px;align-items:center}
 .dkbest{margin:12px 0 0;font-size:15px;color:var(--mut)}
+.dkrl{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-size:15px;color:var(--mut)}.dkrl[hidden]{display:none}
+.dkrl select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:17px;padding:0 10px}
 .dkcard{margin-top:16px}
 .dktop{display:flex;align-items:center;gap:12px}
 .dktop .fmeta{flex:1 1 auto}
@@ -1066,6 +1106,7 @@ td b{font-weight:700}
 <div class="dksegs">
 <div class="seg" id="dkmode"><button data-k="s" aria-pressed="true">Фразы</button><button data-k="n" aria-pressed="false">Числа</button><button data-k="t" aria-pressed="false">Время</button></div>
 <div class="seg" id="dklvl"><button data-k="a1" aria-pressed="true">A1</button><button data-k="a2" aria-pressed="false">A2</button><button data-k="b1" aria-pressed="false">B1</button></div>
+<label class="dkrl" id="dkrl" hidden>Какие числа <select id="dkrng"><option value="">вперемешку</option><option value="1-10">1–10</option><option value="10-20">10–20</option><option value="10-30">10–30</option><option value="20-50">20–50</option><option value="50-100">50–100</option><option value="1-100">1–100</option><option value="100-1000">100–1000</option><option value="1000-9999">1000–9999</option></select></label>
 </div>
 <p class="dkbest" id="dkbest"></p>
 <form class="wform dkcard" id="dkform" autocomplete="off">
@@ -1085,6 +1126,51 @@ td b{font-weight:700}
 <div class="xk"><button class="btn pri" type="submit" id="dkgo">Проверить</button><button class="btn" type="button" id="dkskip">Не знаю</button><span class="score" id="dkscore"></span></div>
 </form>
 <div class="wform dkend" id="dkend" hidden aria-live="polite"></div>
+</div></section>
+
+<section class="band sprechen" id="sprechen"><div class="wrap">
+<style>
+.sprechen{border-top:1px solid var(--line)}
+.spcard{margin-top:16px}
+#spmode button{padding:0 12px;white-space:nowrap}
+.spmic{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.spbtn{display:grid;place-items:center;width:84px;height:84px;flex:none;border:0;border-radius:50%;background:#e2001a;color:#fff;cursor:pointer;box-shadow:0 6px 18px rgba(226,0,26,.3)}
+.spbtn svg{width:38px;height:38px}
+.spbtn.on{animation:sppulse 1.2s ease-in-out infinite}
+.spbtn:disabled{opacity:.4;cursor:default;animation:none}
+@keyframes sppulse{0%,100%{box-shadow:0 0 0 0 rgba(226,0,26,.45)}50%{box-shadow:0 0 0 16px rgba(226,0,26,0)}}
+@media(prefers-reduced-motion:reduce){.spbtn.on{animation:none;outline:4px solid rgba(226,0,26,.4)}}
+.spst{margin:0;font-size:16px;color:var(--mut);flex:1 1 180px}
+.sptarget{margin:4px 0 14px;font:700 clamp(24px,4vw,32px)/1.25 "Fira Sans",system-ui,sans-serif;overflow-wrap:anywhere}
+.sptarget small{display:block;margin-top:4px;font:400 16px/1.4 "Fira Sans",system-ui,sans-serif;color:var(--mut)}
+.spout{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--soft)}
+.spout[hidden],.spnote[hidden],.sprow [hidden]{display:none}
+.spheard{margin:2px 0 0;font:600 clamp(21px,3.6vw,26px)/1.35 "Fira Sans",system-ui,sans-serif;overflow-wrap:anywhere}
+.sptr{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:19px;overflow-wrap:anywhere}
+.sptr small{display:block;font-size:14px;color:var(--mut)}
+.spgl{margin:8px 0 0;padding-left:20px;font-size:16px}
+.sprow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.sprow a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.spw{padding:1px 3px;border-radius:6px}
+.spw.ok{color:var(--n)}
+.spw.no{background:light-dark(#fde2e5,#4a1a20);color:var(--red)}
+.spw.miss{color:var(--red);text-decoration:underline dashed 2px;text-underline-offset:5px}
+.spnote{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:light-dark(#fff4dc,#3a2a0c);font-size:15px}
+.sphist{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.sphist li{padding:8px 12px;border-radius:10px;background:var(--soft);font-size:15px}
+.sphist li span{color:var(--mut)}
+</style>
+<h2>Микрофон: говори и переводи</h2>
+<p class="lead">Нажми на микрофон и говори — телефон запишет, что услышал, и переведёт. В режиме «Повтори» он проверит, понятно ли ты произносишь по-немецки. Нужен интернет и разрешение на микрофон.</p>
+<div class="seg" id="spmode"><button data-k="de" aria-pressed="true">Я по-немецки</button><button data-k="ru" aria-pressed="false">Я по-русски</button><button data-k="rep" aria-pressed="false">Повтори</button></div>
+<div class="wform spcard">
+<div id="sptgt" hidden><p class="fmeta">Скажи по-немецки:</p><p class="sptarget" id="sptext"></p>
+<div class="sprow" style="margin:-4px 0 14px"><button class="btn" type="button" id="spsay">▶ Послушать</button><button class="btn" type="button" id="spnew">Другая фраза</button></div></div>
+<div class="spmic"><button class="spbtn" type="button" id="spbtn" aria-label="Начать запись"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3z" fill="currentColor"/><path d="M18.5 11.5a6.5 6.5 0 0 1-13 0M12 18v3.2M8.6 21.2h6.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><p class="spst" id="spst" aria-live="polite">Нажми на микрофон и говори</p></div>
+<p class="spnote" id="spnote" hidden></p>
+<div class="spout" id="spout" hidden aria-live="polite"></div>
+<ul class="sphist" id="sphist"></ul>
+</div>
 </div></section>
 
 <section class="band tests" id="tests"><div class="wrap">
@@ -1241,7 +1327,7 @@ summary span{color:var(--mut);font-size:15px}
 <script>
 {
 const $=id=>document.getElementById(id);
-const MODS=[['zeit','Время: который час?','#zeitquiz'],['n0','Числа 0–12','#zahlen'],['n1','Числа 13–19','#zahlen'],['n2','Числа 20–59','#zahlen'],['big','Цены, годы, большие числа','#gross'],['dat','Даты, дни, месяцы','#datum'],['hor','На слух','#hoeren'],['art','Артикли der, die, das','#artikel'],['poss','sein, seine, seinen…','#sein'],['verb','Глаголы','#verben'],['prep','Предлоги и падежи','#praep'],['plur','Множественное число','#plural'],['satz','Порядок слов','#satz'],['vocab','Слова по темам','#wortschatz'],['fam','Семья','#familie'],['phr','Фразы для жизни','#phrasen'],['lesen','Чтение','#lesen'],['brief','Письма','#briefe'],['aus','Произношение','#aussprache'],['write','Напиши сам','#schreiben'],['dikt','Диктант','#diktat'],['a1','Тест A1 — начальный','#tests'],['a2','Тест A2 — базовый','#tests'],['b1','Тест B1 — средний','#tests']];
+const MODS=[['zeit','Время: который час?','#zeitquiz'],['n0','Числа 0–12','#zahlen'],['n1','Числа 13–19','#zahlen'],['n2','Числа 20–59','#zahlen'],['big','Цены, годы, большие числа','#gross'],['dat','Даты, дни, месяцы','#datum'],['hor','На слух','#hoeren'],['art','Артикли der, die, das','#artikel'],['poss','sein, seine, seinen…','#sein'],['verb','Глаголы','#verben'],['prep','Предлоги и падежи','#praep'],['plur','Множественное число','#plural'],['satz','Порядок слов','#satz'],['vocab','Слова по темам','#wortschatz'],['fam','Семья','#familie'],['phr','Фразы для жизни','#phrasen'],['lesen','Чтение','#lesen'],['brief','Письма','#briefe'],['aus','Произношение','#aussprache'],['write','Напиши сам','#schreiben'],['dikt','Диктант','#diktat'],['spr','Говорение (микрофон)','#sprechen'],['a1','Тест A1 — начальный','#tests'],['a2','Тест A2 — базовый','#tests'],['b1','Тест B1 — средний','#tests']];
 const NOTE=[null,['sehr gut','отлично'],['gut','хорошо'],['befriedigend','удовлетворительно'],['ausreichend','достаточно'],['mangelhaft','плохо'],['ungenügend','неудовлетворительно']];
 const KEY='deutsch-progress-v1',MKEY='deutsch-mistakes-v1',YKEY='deutsch-days-v1';
 const load=(k,d)=>{try{const x=JSON.parse(localStorage.getItem(k)||'null');return x==null?d:x}catch(err){return d}};
@@ -1919,7 +2005,7 @@ const synth=window.speechSynthesis;let voice=null,slow=false;
 function speak(t){try{synth.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';if(voice)u.voice=voice;u.rate=slow?.6:.9;synth.speak(u)}catch(err){}}
 function updVoice(){
   document.querySelectorAll('.xspk').forEach(b=>b.hidden=!voice);
-  $('hplay').disabled=!voice;$('hnote').hidden=!!voice;
+  $('hplay').disabled=!voice;$('hnote').hidden=!!voice;const pb=$('hpbtn');if(pb)pb.disabled=!voice;
 }
 function pickVoice(){try{voice=synth.getVoices().find(v=>/^de([-_]|$)/i.test(v.lang))||null}catch(err){voice=null}updVoice()}
 if(synth){pickVoice();try{synth.addEventListener('voiceschanged',pickVoice)}catch(err){}}else updVoice();
@@ -2044,32 +2130,101 @@ $('dopts').addEventListener('click',e=>{
 $('dnext').addEventListener('click',dAsk);
 
 /* ================= listening ================= */
-let hk='n',hq=null,hdone=false,hR=0,hT=0,hS=0;
+let hk='n',hq=null,hdone=false,hR=0,hT=0,hS=0,hLast=-1;
+/* ---------- numbers: chosen range ---------- */
+const RKEY='deutsch-range-v1',PRESET=['1-10','10-20','10-30','20-50','50-100','1-100','100-1000'];
+let RG=(()=>{try{const r=JSON.parse(localStorage.getItem(RKEY)||'null');if(r&&Number.isInteger(r.a)&&Number.isInteger(r.b)&&r.a>=0&&r.b<=99999&&r.a<=r.b)return[r.a,r.b]}catch(err){}return[1,10]})();
+const rgSize=()=>RG[1]-RG[0]+1;
 function hAsk(){
   let say,ok,wr=[];
-  if(hk==='n'){const n=rnd(101),u=n%10,t=Math.floor(n/10);say=W2([tN(n)]);ok=String(n);
-    if(n>=10&&n<100&&u&&u!==t)wr.push(String(u*10+t));
-    if(n>=13&&n<=19)wr.push(String((n-10)*10));if(n>=30&&n<=90&&!u)wr.push(String(n/10+10));
-    wr.push(String(n+1),String(Math.abs(n-1)),String(n<90?n+10:n-10));}
+  if(hk==='n'){const [a,b]=RG,s=rgSize();let n;do{n=a+rnd(s)}while(s>1&&n===hLast);hLast=n;const u=n%10,t=Math.floor(n/10)%10;say=W2([tN(n)]);ok=String(n);
+    const cand=[];if(n>=21&&n<100&&u&&u!==t)cand.push(u*10+t);if(n>=13&&n<=19)cand.push((n-10)*10);if(n>=30&&n<=90&&!u)cand.push(n/10+10);
+    cand.push(...shuf([n+1,n-1,n+2,n-2,n+10,n-10,n+11,n-11]));
+    wr=cand.filter(x=>x>=a&&x<=b).map(String);
+    for(let k=0;k<60&&s>=4&&uniq(ok,wr).length<3;k++)wr.push(String(a+rnd(s)));
+    if(uniq(ok,wr).length<3)wr.push(...cand.filter(x=>x>=0).map(String));}
   else if(hk==='t'){const h=1+rnd(12),m=rnd(2)?5*rnd(12):rnd(60),f=(H,M)=>`${((H+11)%12)+1}:${pad(M)}`;say=DT.say(h,m).s;ok=f(h,m);
     if(m&&m!==30)wr.push(f(h,60-m));wr.push(f(h+1,m),f(h+11,m),f(h,(m+5)%60),f(h,(m+55)%60));}
   else if(hk==='p'){const e=rnd(5)===0?0:1+rnd(20),c=e===0?[50,80,99][rnd(3)]:[0,20,50,75,90,99,45][rnd(7)];say=W2(wP(e,c));ok=fmtP(e,c);
     if(c>=10&&c%10)wr.push(fmtP(e,(c%10)*10+Math.floor(c/10)));if(c>=30&&c%10===0)wr.push(fmtP(e,c/10+10));wr.push(fmtP(e+1,c),fmtP(Math.max(0,e-1),c),fmtP(e,(c+10)%100));}
   else{const o=DA.W[rnd(DA.W.length)];say=`${DA.ART[o.g]} ${o.w}`;ok=say;const pool=shuf(DA.W.filter(x=>x!==o&&x.w[0]===o.w[0])).concat(shuf(DA.W.filter(x=>x!==o)));
     wr=[`${DA.ART[o.g==='m'?'f':'m']} ${o.w}`,...pool.slice(0,4).map(x=>`${DA.ART[x.g]} ${x.w}`)];}
-  hq={say,ok};hdone=false;
+  hq={say,ok};hdone=false;$('hqm').textContent=hk==='n'?`Что ты услышал? Числа ${RG[0]}–${RG[1]}`:'Что ты услышал?';
   $('hopts').innerHTML=shuf([ok,...uniq(ok,wr)]).map(o=>`<button>${o}</button>`).join('');$('hfb').hidden=true;
 }
-function hMode(k){hk=k;$('hseg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k)));hAsk()}
+function hMode(k){hk=k;$('hseg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k)));if(k!=='n')plStop(false);$('hrng').hidden=$('hpl').hidden=$('hqh').hidden=k!=='n';hAsk()}
 $('hseg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)hMode(b.dataset.k)});
-$('hslow').addEventListener('change',e=>{slow=e.target.checked});
-$('hplay').addEventListener('click',()=>{if(hq)speak(hq.say)});
+$('hslow').addEventListener('change',e=>{slow=e.target.checked;$('hpslow').checked=slow});
+$('hpslow').addEventListener('change',e=>{slow=e.target.checked;$('hslow').checked=slow});
+$('hplay').addEventListener('click',()=>{plStop(false);if(hq)speak(hq.say)});
 $('hopts').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||hdone)return;hdone=true;hT++;const ok=b.textContent===hq.ok;if(ok){hR++;hS++}else hS=0;
   mark($('hopts'),b,hq.ok);$('hfb').textContent=(ok?'Верно! ':`Правильно: ${hq.ok}. `)+`Звучало: «${hq.say}».`;$('hfb').hidden=false;
   $('hscore').textContent=sc(hR,hT,hS,rec('hor',ok,{q:`Что значит «${hq.say}»?`,a:hq.ok,o:optsOf($('hopts')),h:''}));$('hnext').focus({preventScroll:true});
 });
-$('hnext').addEventListener('click',()=>{hAsk();if(voice)speak(hq.say)});
+$('hnext').addEventListener('click',()=>{plStop(false);hAsk();if(voice)speak(hq.say)});
+
+/* ---------- numbers: range chips ---------- */
+function paintRange(){
+  const key=RG.join('-'),pre=PRESET.includes(key);
+  $('hchips').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.r==='c'?!pre||!$('hcust').hidden:b.dataset.r===key&&$('hcust').hidden)));
+  $('hrcur').textContent=`${RG[0]}–${RG[1]}`;$('hra').value=RG[0];$('hrb').value=RG[1];
+}
+function setRange(a,b){
+  a=Math.max(0,Math.min(99999,Math.round(+a||0)));b=Math.max(0,Math.min(99999,Math.round(+b||0)));if(a>b)[a,b]=[b,a];
+  RG=[a,b];try{localStorage.setItem(RKEY,JSON.stringify({a,b}))}catch(err){}
+  paintRange();plReset();if(hk==='n')hAsk();
+}
+$('hchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.r==='c'){$('hcust').hidden=false;paintRange();$('hra').focus();return}
+  $('hcust').hidden=true;const [a,z]=b.dataset.r.split('-').map(Number);setRange(a,z)});
+$('hrok').addEventListener('click',()=>setRange($('hra').value,$('hrb').value));
+['hra','hrb'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();setRange($('hra').value,$('hrb').value)}}));
+
+/* ---------- numbers: listen one after another ---------- */
+const PL={i:0,cur:RG[0],order:null,on:false,ended:false,tok:0,t:0,t2:0};
+function plNumAt(i){const s=rgSize();if(!$('hprnd').checked)return RG[0]+i;if(s<=5000){if(!PL.order||PL.order.length!==s)PL.order=shuf([...Array(s).keys()].map(k=>RG[0]+k));return PL.order[i%s]}return RG[0]+rnd(s)}
+function plShow(reveal){
+  const n=PL.cur,w=tN(n),hide=$('hphide').checked&&!reveal,u=n%10,t=n-u;
+  const num=$('hpnum');num.textContent=hide?'?':String(n);num.classList.toggle('hid',hide);
+  $('hpword').textContent=hide?'…':W2([w]);
+  $('hpparts').textContent=hide?'':(w.length>1?w.join(' · ')+(n>20&&n<100&&u?` → ${u} и ${t}`:'')+'\n':'')+'['+w.map(x=>RT[x]||x).join('-')+']';
+  $('hplc').textContent=PL.ended?`Готово: ${rgSize()} из ${rgSize()} ✓`:`${Math.min(PL.i+1,rgSize())} / ${rgSize()}${$('hprnd').checked?' · вперемешку':''}`;
+}
+function sayThen(text,cb){
+  const tok=++PL.tok;let fired=false;const fin=()=>{if(fired||tok!==PL.tok)return;fired=true;clearTimeout(PL.t);if(cb)cb()};
+  try{synth.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='de-DE';if(voice)u.voice=voice;u.rate=slow?.6:.9;u.onend=fin;
+    u.onerror=e=>{if(tok!==PL.tok)return;if(e&&/interrupted|canceled/.test(e.error||'')){if(PL.on)plStop(false)}else fin()};synth.speak(u)}catch(err){}
+  clearTimeout(PL.t);PL.t=setTimeout(fin,(900+text.length*95)/(slow?.6:.9)+1500);
+}
+function plBtn(){$('hpbtn').textContent=PL.on?'Пауза':PL.ended?'Ещё раз':'Слушать'}
+function plStep(){
+  if(!PL.on)return;plShow(false);
+  sayThen(W2([tN(PL.cur)]),()=>{if(!PL.on)return;plShow(true);
+    clearTimeout(PL.t2);PL.t2=setTimeout(()=>{if(!PL.on)return;
+      const s=rgSize();
+      if(PL.i+1>=s&&!$('hploop').checked){PL.ended=true;plStop(false);plShow(true);return}
+      PL.i=(PL.i+1)%s;if(PL.i===0)PL.order=null;PL.cur=plNumAt(PL.i);plStep()},slow?1900:1300)});
+}
+function plStop(){const was=PL.on;PL.on=false;PL.tok++;clearTimeout(PL.t);clearTimeout(PL.t2);if(was){try{synth.cancel()}catch(err){}}plBtn()}
+function plReset(){plStop();PL.i=0;PL.order=null;PL.ended=false;PL.cur=plNumAt(0);plShow(!$('hphide').checked);plBtn()}
+function plJump(d){
+  const s=rgSize();PL.ended=false;PL.i=((PL.i+d)%s+s)%s;PL.cur=plNumAt(PL.i);
+  if(PL.on){PL.tok++;clearTimeout(PL.t2);plStep();return}
+  plBtn();plShow(!voice);if(voice)sayThen(W2([tN(PL.cur)]),()=>plShow(true));
+}
+$('hpbtn').addEventListener('click',()=>{
+  if(PL.on){plStop();plShow(true);return}if(!voice)return;
+  if(PL.ended){PL.ended=false;PL.i=0;PL.order=null;PL.cur=plNumAt(0)}
+  PL.on=true;plBtn();plStep();
+});
+$('hpprev').addEventListener('click',()=>plJump(-1));
+$('hpnext').addEventListener('click',()=>plJump(1));
+$('hpnum').addEventListener('click',()=>{if(PL.on){PL.tok++;clearTimeout(PL.t2);plStep()}else if(voice)sayThen(W2([tN(PL.cur)]),()=>plShow(true));else plShow(true)});
+$('hprnd').addEventListener('change',plReset);
+$('hphide').addEventListener('change',()=>plShow(!$('hphide').checked||PL.on));
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&PL.on){plStop();plShow(true)}});
+paintRange();plReset();
 
 /* ================= verbs ================= */
 const PR=['ich','du','er/sie/es','wir','ihr','sie/Sie'];
@@ -2904,6 +3059,9 @@ function fakes(de){
 const bags={};
 function fromBag(k,len){if(!bags[k]||!bags[k].length)bags[k]=shuf([...Array(len).keys()]);return bags[k].pop()}
 function genNum(used){
+  if(drng){const [a,b]=drng.split('-').map(Number),sz=b-a+1;let n=a;
+    for(let g=0;g<80;g++){n=a+rnd(sz);if(!used.has(n)||(sz<N&&n!==used.last))break}
+    used.add(n);used.last=n;return{k:'n',n,say:String(n),de:words(n)}}
   for(let g=0;g<50;g++){const r=Math.random();let n;
     if(r<.25)n=13+rnd(7);else if(r<.65){n=21+rnd(79);if(n%10===0)n++}else if(r<.72)n=20+10*rnd(8);else if(r<.92)n=101+rnd(899);else n=1001+rnd(8999);
     if(!used.has(n)){used.add(n);return{k:'n',n,say:String(n),de:words(n)}}}
@@ -2926,12 +3084,13 @@ function makeItems(md,lv){
 
 /* ---------- состояние ---------- */
 let mode='s',lvl='a1',R=null,cur=null,done=false,tR=0,tT=0,tS=0,flashT=0;
-const rkey=()=>mode==='s'?'s-'+lvl:mode;
+let drng='';
+const rkey=()=>mode==='s'?'s-'+lvl:mode==='n'&&drng?'n-'+drng:mode;
 const MLAB={s:'Фраза',n:'Число',t:'Время'};
 
 function paintBest(){
   const B=load(BKEY,{})||{},b=B[rkey()];
-  const what=mode==='s'?`фразы ${lvl.toUpperCase()}`:mode==='n'?'числа':'время';
+  const what=mode==='s'?`фразы ${lvl.toUpperCase()}`:mode==='n'?(drng?`числа ${drng.replace('-','–')}`:'числа'):'время';
   $('dkbest').textContent=b&&b.runs?`Диктант «${what}»: лучший результат ${b.best} %, пройдено ${b.runs}`:`Диктант «${what}»: 10 заданий, в конце оценка от 1 до 6.`;
 }
 function paintPlay(){
@@ -2947,7 +3106,7 @@ function paintPlay(){
 function showItem(user){
   cur=R.items[R.i];done=false;clearTimeout(flashT);
   $('dkform').hidden=false;$('dkend').hidden=true;
-  $('dkmeta').textContent=`${MLAB[cur.k]} ${R.i+1} из ${R.items.length}${cur.k==='s'?' · '+cur.lv.toUpperCase():''}${R.redo?' · работа над ошибками':''}`;
+  $('dkmeta').textContent=`${MLAB[cur.k]} ${R.i+1} из ${R.items.length}${cur.k==='s'?' · '+cur.lv.toUpperCase():''}${cur.k==='n'&&R.rng?' · '+R.rng.replace('-','–'):''}${R.redo?' · работа над ошибками':''}`;
   $('dkbar').style.width=(R.i/R.items.length*100)+'%';
   const f=$('dkflash');f.hidden=true;delete f.dataset.fix;f.textContent='';
   $('dkru').hidden=true;$('dkru').textContent=cur.ru||'';$('dkhint').setAttribute('aria-pressed','false');
@@ -2961,7 +3120,7 @@ function showItem(user){
   if(user){if(hasV())speak(cur.say,.9);inp.focus({preventScroll:true})}
 }
 function newRound(items,redo,user){
-  R={md:mode,lv:lvl,items:items||makeItems(mode,lvl),i:0,res:[],redo:!!redo};
+  R={md:mode,lv:lvl,rng:mode==='n'?drng:'',items:items||makeItems(mode,lvl),i:0,res:[],redo:!!redo};
   showItem(user);
 }
 function flash(){
@@ -3070,12 +3229,127 @@ $('dkend').addEventListener('click',e=>{
   else if(e.target.closest('#dkredo')&&R&&R.bad&&R.bad.length)newRound(shuf(R.bad.slice()),true,true);
 });
 function setSeg(id,k){$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k)))}
-$('dkmode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.k;setSeg('dkmode',mode);$('dklvl').hidden=mode!=='s';paintBest();newRound(null,false,false)});
+$('dkmode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.k;setSeg('dkmode',mode);$('dklvl').hidden=mode!=='s';$('dkrl').hidden=mode!=='n';paintBest();newRound(null,false,false)});
+$('dkrng').addEventListener('change',e=>{drng=e.target.value;paintBest();newRound(null,false,false)});
 $('dklvl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lvl=b.dataset.k;setSeg('dklvl',lvl);paintBest();newRound(null,false,false)});
 
 if(synth){try{pickV();synth.addEventListener('voiceschanged',pickV)}catch(err){}}
 paintBest();newRound(null,false,false);
-window.DDikt={align,errW,cmpW,toks,fakes,parseTime};
+window.DDikt={align,errW,cmpW,toks,fakes,parseTime,BANK};
+}
+</script>
+<script>
+{
+/* ================= Микрофон ================= */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd=n=>Math.floor(Math.random()*n);
+const rec=(k,ok,item)=>window.DProg?DProg.rec(k,ok,item):'';
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const synth=window.speechSynthesis;let voice=null;
+function pickV(){try{const vs=synth.getVoices();voice=vs.find(v=>/^de[-_]DE$/i.test(v.lang))||vs.find(v=>/^de([-_]|$)/i.test(v.lang))||null}catch(err){voice=null}}
+if(synth){try{pickV();synth.addEventListener('voiceschanged',pickV)}catch(err){}}
+function speak(t){if(!voice)return;try{synth.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=voice.lang||'de-DE';u.voice=voice;u.rate=.9;synth.speak(u)}catch(err){}}
+
+/* ---------- словарь из всего, что есть на странице ---------- */
+const norm=s=>s.toLowerCase().replace(/[.,!?¿¡;:„“"«»()…—–-]/g,' ').replace(/\s+/g,' ').trim();
+const PAIRS=[];
+try{const B=window.DDikt&&DDikt.BANK;if(B)for(const k in B)for(const [de,ru] of B[k])PAIRS.push([de,ru])}catch(err){}
+try{if(window.DX&&DX.PH)for(const c of DX.PH)for(const x of c[1])if(x&&x[0]&&x[1])PAIRS.push([x[0].replace(/ …$/,''),x[1].replace(/ …$/,'')])}catch(err){}
+const NOUNS=(window.DA&&DA.W)||[],ART=(window.DA&&DA.ART)||{m:'der',f:'die',n:'das'};
+function localTr(text,from){
+  const t=norm(text);
+  for(const [de,ru] of PAIRS){if(from==='de'&&norm(de)===t)return{full:ru};if(from==='ru'&&norm(ru)===t)return{full:de}}
+  const gl=[],seen=new Set();
+  for(const w of t.split(' ')){
+    if(w.length<3)continue;
+    const o=from==='de'?NOUNS.find(x=>x.w.toLowerCase()===w):NOUNS.find(x=>x.ru&&norm(x.ru).split(' ').includes(w));
+    if(o&&!seen.has(o.w)){seen.add(o.w);gl.push(`${ART[o.g]} ${o.w} — ${o.ru}`)}
+  }
+  return gl.length?{gl:gl.slice(0,6)}:null;
+}
+/* ---------- перевод в браузере (Chrome на компьютере умеет без интернета) ---------- */
+const TRS={};
+async function prepTr(from,to){try{if(!('Translator' in self))return;const k=from+to;if(TRS[k])return;const av=await Translator.availability({sourceLanguage:from,targetLanguage:to});if(av==='unavailable')return;TRS[k]=Translator.create({sourceLanguage:from,targetLanguage:to})}catch(err){}}
+async function brTr(text,from,to){try{const p=TRS[from+to];if(!p)return null;const t=await p;return await t.translate(text)}catch(err){return null}}
+const gLink=(t,from,to)=>`https://translate.google.com/?sl=${from}&tl=${to}&text=${encodeURIComponent(t)}&op=translate`;
+
+/* ---------- фразы для повторения ---------- */
+function pickPhrase(){const B=window.DDikt&&DDikt.BANK;const pool=B?[...B.a1,...B.a2]:PAIRS;return pool.length?pool[rnd(pool.length)]:['Ich lerne Deutsch.','Я учу немецкий.']}
+let mode='de',target=null,R=null,on=false,res=[];
+const HIST=[];
+
+function setMode(k){
+  mode=k;if(on)stop();
+  $('spmode').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k)));
+  $('sptgt').hidden=k!=='rep';$('spout').hidden=true;
+  if(k==='rep'&&!target)newTarget();
+  status();
+}
+function newTarget(){target=pickPhrase();$('sptext').innerHTML=`${esc(target[0])}<small>${esc(target[1])}</small>`;$('spout').hidden=true}
+function status(t){$('spst').textContent=t||(on?'Слушаю… говори':mode==='ru'?'Нажми и скажи по-русски':'Нажми и скажи по-немецки')}
+function note(t){const n=$('spnote');n.textContent=t||'';n.hidden=!t}
+
+function start(){
+  if(!SR)return;
+  const lang=mode==='ru'?'ru-RU':'de-DE';
+  if(mode==='de')prepTr('de','ru');else if(mode==='ru')prepTr('ru','de');
+  try{synth&&synth.cancel()}catch(err){}
+  R=new SR();R.lang=lang;R.interimResults=true;R.maxAlternatives=mode==='rep'?4:1;R.continuous=false;res=[];let fin=null;
+  R.onresult=e=>{let txt='';const alts=[];for(let i=0;i<e.results.length;i++){txt+=e.results[i][0].transcript;if(e.results[i].isFinal){fin=fin||[];for(let j=0;j<e.results[i].length;j++)alts.push(e.results[i][j].transcript)}}
+    status('Слышу: '+txt.trim());if(fin!==null)res=alts.length?alts:[txt]};
+  R.onerror=e=>{const er=e&&e.error;
+    if(er==='not-allowed'||er==='service-not-allowed')note('Нет доступа к микрофону. Разреши микрофон для этой страницы. Если открыто внутри Claude — открой приложение по ссылке 6709lol.github.io/deutsch.');
+    else if(er==='no-speech')note('Ничего не услышал. Говори громче и ближе к телефону.');
+    else if(er==='network')note('Для распознавания речи нужен интернет.');
+    else if(er==='audio-capture')note('Микрофон не найден или занят другим приложением.');
+    else if(er&&er!=='aborted')note('Не получилось распознать ('+er+'). Попробуй ещё раз.')};
+  R.onend=()=>{on=false;$('spbtn').classList.remove('on');$('spbtn').setAttribute('aria-label','Начать запись');status();if(res.length)done(res)};
+  try{R.start();on=true;note('');$('spbtn').classList.add('on');$('spbtn').setAttribute('aria-label','Остановить запись');status()}catch(err){note('Не получилось включить микрофон. Попробуй ещё раз.')}
+}
+function stop(){try{R&&R.stop()}catch(err){}}
+
+async function done(alts){
+  const said=alts[0].trim();if(!said)return;
+  const out=$('spout');out.hidden=false;
+  if(mode==='rep'){
+    const D=window.DDikt;const T=D.toks(target[0]).map(s=>s.toLowerCase());
+    let best=null;for(const a of alts){const U=D.toks(a).map(s=>s.toLowerCase()),ops=D.align(T,U),e=D.errW(ops);if(!best||e<best.e)best={a,ops,e}}
+    const right=best.ops.filter(o=>o.s==='ok'||o.s==='uml'||o.s==='num'||o.s==='first').length,pct=Math.round(right/T.length*100),ok=pct>=80;
+    const orig=target[0].split(/\s+/);
+    const line=best.ops.filter(o=>o.s!=='extra').map((o,i)=>{const w=esc(orig[i]||o.w);return o.s==='miss'?`<span class="spw miss">${w}</span>`:(o.s==='typo'||o.s==='sub')?`<span class="spw no">${w}</span>`:`<span class="spw ok">${w}</span>`}).join(' ');
+    const lab=rec('spr',ok,null);
+    out.innerHTML=`<p class="fmeta">Понятно на ${pct} %${lab?' · '+esc(lab):''}</p><p class="spheard">${line}</p><p class="sptr"><small>Телефон услышал</small>${esc(best.a)}</p>
+      <p class="fmeta" style="margin-top:10px">${pct===100?'Отлично! Звучит понятно.':ok?'Хорошо! Красные слова попробуй сказать чётче.':'Послушай фразу и попробуй ещё раз — медленно и чётко.'}</p>
+      <div class="sprow"><button class="btn pri" type="button" data-sp="again">Ещё раз</button><button class="btn" type="button" data-sp="next">Другая фраза</button></div>`;
+    addHist(best.a,`${pct} %`);return;
+  }
+  const from=mode,to=mode==='de'?'ru':'de';
+  out.innerHTML=`<p class="fmeta">${from==='de'?'Ты сказал по-немецки':'Ты сказал по-русски'}</p><p class="spheard">${esc(said)}</p><div class="sptr" id="sptr"><small>Перевод</small>…</div>
+    <div class="sprow">${voice?`<button class="btn" type="button" data-sp="say" ${from==='ru'?'hidden':''}>▶ Озвучить</button>`:''}<a class="btn" href="${gLink(said,from,to)}" target="_blank" rel="noopener">Перевести в Google</a></div>`;
+  let tr=await brTr(said,from,to),how='перевод Chrome';
+  const loc=localTr(said,from);
+  if(!tr&&loc&&loc.full){tr=loc.full;how='из словаря приложения'}
+  const box=$('sptr');if(!box)return;
+  if(tr){box.innerHTML=`<small>Перевод · ${how}</small>${esc(tr)}`;out.dataset.de=from==='de'?said:tr;
+    if(from==='ru'&&voice){const b=out.querySelector('[data-sp="say"]');if(b)b.hidden=false}}
+  else if(loc&&loc.gl){box.innerHTML=`<small>Знакомые слова из словаря</small><ul class="spgl">${loc.gl.map(g=>`<li>${esc(g)}</li>`).join('')}</ul><small style="margin-top:6px">Весь перевод — по кнопке «Перевести в Google».</small>`;out.dataset.de=from==='de'?said:''}
+  else{box.innerHTML=`<small>Перевод</small>Нажми «Перевести в Google» — откроется переводчик.`;out.dataset.de=from==='de'?said:''}
+  addHist(said,tr||'');
+}
+function addHist(a,b){HIST.unshift([a,b]);HIST.length=Math.min(HIST.length,5);$('sphist').innerHTML=HIST.slice(1).map(([x,y])=>`<li>${esc(x)}${y?` <span>— ${esc(y)}</span>`:''}</li>`).join('')}
+
+$('spbtn').addEventListener('click',()=>{if(on)stop();else start()});
+$('spmode').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.k)});
+$('spsay').addEventListener('click',()=>{if(target)speak(target[0])});
+$('spnew').addEventListener('click',newTarget);
+$('spout').addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(!b)return;const k=b.dataset.sp;
+  if(k==='say'){const t=$('spout').dataset.de;if(t)speak(t)}else if(k==='again'){$('spout').hidden=true;start()}else if(k==='next'){newTarget()}});
+if(!SR){$('spbtn').disabled=true;note('В этом браузере нет распознавания речи. Лучше всего работает Chrome на Android или компьютере и Safari на iPhone.')}
+if(!voice)$('spsay').hidden=true;
+if(synth)try{synth.addEventListener('voiceschanged',()=>{$('spsay').hidden=!voice})}catch(err){}
+status();
+window.DSpr={localTr,setMode};
 }
 </script>
 <script>
