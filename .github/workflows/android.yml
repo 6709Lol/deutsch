@@ -40,7 +40,7 @@ jobs:
           fi
           echo "$KEYSTORE_B64" | tr -d ' \r\n' | base64 -d > android/app/release.p12
           if ! keytool -list -keystore android/app/release.p12 -storetype PKCS12 -storepass "$KEYSTORE_PASSWORD" >/dev/null 2>&1; then
-            echo "::error::Ключ или пароль в секретах не подходят друг к другу. Проверь ANDROID_KEYSTORE_B64 и ANDROID_KEYSTORE_PASSWORD."
+            echo "::error::Ключ или пароль в секретах не подходят друг к другу. Проверь ANDROID_KEYSTORE_B64 и ANDROID_KEYSTORE_PASSWORD. (ключ: $(wc -c < android/app/release.p12) байт, b64 $(echo "$KEYSTORE_B64" | tr -d ' \r\n' | sha256sum | cut -c1-12); пароль: ${#KEYSTORE_PASSWORD} символов) $(keytool -list -keystore android/app/release.p12 -storetype PKCS12 -storepass "$KEYSTORE_PASSWORD" 2>&1 | tail -2 | tr '\n' ' ')"
             exit 1
           fi
           echo "ok=true" >> "$GITHUB_OUTPUT"
