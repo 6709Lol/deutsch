@@ -155,7 +155,7 @@ time{white-space:nowrap;font-variant-numeric:tabular-nums}
 <div class="strow"><b>Размер текста</b><div class="stseg" id="stzoom"><button data-v="0.9" type="button">Мелкий</button><button data-v="1" type="button">Обычный</button><button data-v="1.12" type="button">Крупный</button><button data-v="1.25" type="button">Очень крупный</button></div></div>
 <div class="strow"><b>Цель на день</b><div class="stseg" id="stgoal"><button data-v="10" type="button">10</button><button data-v="20" type="button">20</button><button data-v="30" type="button">30</button><button data-v="50" type="button">50</button></div><small>Столько заданий нужно сделать за день, чтобы огонёк 🔥 горел и серия продолжалась.</small></div>
 <div class="strow" id="strem"><b>Напоминание позаниматься</b><div class="stline"><label class="stsw"><input type="checkbox" id="stron"> каждый день в</label><input type="time" id="strtime" value="18:00" aria-label="Время напоминания"></div><small id="strnote">Телефон напомнит в это время, если цель на день ещё не выполнена.</small></div>
-<div class="strow" id="stwid"><b>Виджет на главный экран</b><small>Долго нажми на пустое место главного экрана → «Виджеты» → «Deutsch lernen». На виджете — огонёк, серия дней и прогресс за сегодня.</small></div>
+<div class="strow" id="stwid"><b>Виджет на главный экран</b><div class="stline"><button class="btn pri" type="button" id="stpin">🔥 Добавить виджет</button></div><small id="stwnote">На виджете — огонёк, серия дней, прогресс за сегодня и дата. Если кнопка не сработает: долго нажми на пустое место главного экрана → «Виджеты» → «Deutsch lernen».</small></div>
 </div></div>
 <div class="upov" id="upov" hidden role="dialog" aria-modal="true" aria-labelledby="uph"><div class="upbox"><i>🚀</i><h3 id="uph">Доступно обновление</h3><p id="upp"></p><a id="upgo" href="https://github.com/6709Lol/deutsch/releases/latest/download/Deutsch-lernen.apk">Обновить</a><button type="button" id="uplater">Позже</button></div></div>
 <h2 class="clh" id="uhr">Который час?</h2>
@@ -4104,6 +4104,9 @@ $('stron').addEventListener('change',e=>{S.remOn=e.target.checked;save();rem()})
 $('strtime').addEventListener('change',e=>{S.remTime=e.target.value||'18:00';save();rem()});
 if(!has('setReminder')){$('stron').disabled=true;$('strtime').disabled=true;$('strnote').textContent='Напоминания работают в приложении для Android (APK). На сайте их нет.'}
 if(!has('updateWidget'))$('stwid').hidden=true;
+if(!has('pinWidget'))$('stpin').hidden=true;
+else $('stpin').addEventListener('click',()=>{let ok=false;try{ok=B.pinWidget()}catch(err){}
+  $('stwnote').textContent=ok?'Телефон спросит, куда поставить виджет — подтверди. Если окно не появилось: долго нажми на пустое место главного экрана → «Виджеты» → «Deutsch lernen».':'Этот телефон не умеет добавлять виджет из приложения. Долго нажми на пустое место главного экрана → «Виджеты» → «Deutsch lernen».'});
 fire(window.__day||null);apply();
 /* в полночь обновить день */
 setInterval(()=>fire(),60000);

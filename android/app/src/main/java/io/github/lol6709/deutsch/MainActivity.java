@@ -294,6 +294,15 @@ public class MainActivity extends Activity {
             StreakWidget.refreshAll(MainActivity.this);
         }
 
+        /** Предложить поставить виджет-огонёк на главный экран (Android 8+). */
+        @JavascriptInterface
+        public boolean pinWidget() {
+            if (Build.VERSION.SDK_INT < 26) return false;
+            android.appwidget.AppWidgetManager m = android.appwidget.AppWidgetManager.getInstance(MainActivity.this);
+            if (!m.isRequestPinAppWidgetSupported()) return false;
+            return m.requestPinAppWidget(new android.content.ComponentName(MainActivity.this, StreakWidget.class), null, null);
+        }
+
         /** Напоминание позаниматься каждый день в hh:mm. */
         @JavascriptInterface
         public void setReminder(boolean on, int h, int m) {
