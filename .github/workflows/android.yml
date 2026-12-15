@@ -38,6 +38,8 @@ jobs:
             echo "ok=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
+          # лишний пробел или перенос строки при вставке не мешает
+          KEYSTORE_PASSWORD=$(printf '%s' "$KEYSTORE_PASSWORD" | tr -d ' \r\n')
           echo "$KEYSTORE_B64" | tr -d ' \r\n' | base64 -d > android/app/release.p12
           if ! keytool -list -keystore android/app/release.p12 -storetype PKCS12 -storepass "$KEYSTORE_PASSWORD" >/dev/null 2>&1; then
             echo "::error::Ключ или пароль в секретах не подходят друг к другу. Проверь ANDROID_KEYSTORE_B64 и ANDROID_KEYSTORE_PASSWORD. (ключ: $(wc -c < android/app/release.p12) байт, b64 $(echo "$KEYSTORE_B64" | tr -d ' \r\n' | sha256sum | cut -c1-12); пароль: ${#KEYSTORE_PASSWORD} символов) $(keytool -list -keystore android/app/release.p12 -storetype PKCS12 -storepass "$KEYSTORE_PASSWORD" 2>&1 | tail -2 | tr '\n' ' ')"
@@ -58,6 +60,7 @@ jobs:
           VERSION_CODE: ${{ github.run_number }}
         run: |
           set -o pipefail
+          export KEYSTORE_PASSWORD=$(printf '%s' "$KEYSTORE_PASSWORD" | tr -d ' \r\n')
           if ! gradle assembleRelease --no-daemon 2>&1 | tee build.log; then
             msg=$(grep -E "What went wrong|error:|Execution failed|Could not|> " build.log | head -15 | tr '\n' ' ' | cut -c1-900)
             echo "::error::Сборка не удалась: $msg"
