@@ -41,6 +41,11 @@ jobs:
           echo "$KEYSTORE_B64" | base64 -d > android/app/release.p12
           echo "ok=true" >> "$GITHUB_OUTPUT"
 
+      - name: Проверочная сборка (без ключа, ничего не публикует)
+        if: steps.key.outputs.ok != 'true'
+        working-directory: android
+        run: gradle assembleDebug --no-daemon --stacktrace
+
       - name: Сборка APK
         if: steps.key.outputs.ok == 'true'
         working-directory: android
