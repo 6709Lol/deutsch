@@ -38,7 +38,11 @@ jobs:
             echo "ok=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          echo "$KEYSTORE_B64" | base64 -d > android/app/release.p12
+          echo "$KEYSTORE_B64" | tr -d ' \r\n' | base64 -d > android/app/release.p12
+          if ! keytool -list -keystore android/app/release.p12 -storetype PKCS12 -storepass "$KEYSTORE_PASSWORD" >/dev/null 2>&1; then
+            echo "::error::Ключ или пароль в секретах не подходят друг к другу. Проверь ANDROID_KEYSTORE_B64 и ANDROID_KEYSTORE_PASSWORD."
+            exit 1
+          fi
           echo "ok=true" >> "$GITHUB_OUTPUT"
 
       - name: Проверочная сборка (без ключа, ничего не публикует)
@@ -52,7 +56,13 @@ jobs:
         env:
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           VERSION_CODE: ${{ github.run_number }}
-        run: gradle assembleRelease --no-daemon --stacktrace
+        run: |
+          set -o pipefail
+          if ! gradle assembleRelease --no-daemon 2>&1 | tee build.log; then
+            msg=$(grep -E "What went wrong|error:|Execution failed|Could not|> " build.log | head -15 | tr '\n' ' ' | cut -c1-900)
+            echo "::error::Сборка не удалась: $msg"
+            exit 1
+          fi
 
       - name: Файл APK
         if: steps.key.outputs.ok == 'true'
