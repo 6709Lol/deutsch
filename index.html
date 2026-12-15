@@ -3552,27 +3552,40 @@ function setMode(k){
   status();
 }
 function newTarget(){target=pickPhrase();$('sptext').innerHTML=`${esc(target[0])}<small>${esc(target[1])}</small>`;$('spout').hidden=true}
-function status(t){$('spst').textContent=t||(on?'Слушаю… говори':mode==='ru'?'Нажми и скажи по-русски':'Нажми и скажи по-немецки')}
+function status(t){$('spst').textContent=t||(on?'Слушаю… говори (нажми ещё раз, чтобы выключить)':mode==='ru'?'Нажми и скажи по-русски':'Нажми и скажи по-немецки')}
 function note(t){const n=$('spnote');n.textContent=t||'';n.hidden=!t}
 
-function start(){
-  if(!SR)return;
+let keep=false,lastSpeech=0,restarts=0;
+const IDLE=3*60*1000; /* через 3 минуты полной тишины выключаемся сами, чтобы не сажать батарею */
+function uiOn(v){on=v;$('spbtn').classList.toggle('on',v);$('spbtn').setAttribute('aria-label',v?'Остановить запись':'Начать запись');status()}
+function launch(){
   const lang=mode==='ru'?'ru-RU':'de-DE';
+  R=new SR();R.lang=lang;R.interimResults=true;R.maxAlternatives=mode==='rep'?4:1;R.continuous=true;
+  R.onresult=e=>{let txt='';
+    for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];
+      if(r.isFinal){const alts=[];for(let j=0;j<r.length;j++)alts.push(r[j].transcript);lastSpeech=Date.now();if(alts[0]&&alts[0].trim())done(alts)}
+      else txt+=r[0].transcript}
+    status(txt.trim()?'Слышу: '+txt.trim():'Слушаю… говори')};
+  R.onerror=e=>{const er=e&&e.error;
+    if(er==='not-allowed'||er==='service-not-allowed'){keep=false;note('Нет доступа к микрофону. Разреши микрофон для этой страницы. Если открыто внутри Claude — открой приложение по ссылке 6709lol.github.io/deutsch.')}
+    else if(er==='network'){keep=false;note('Для распознавания речи нужен интернет.')}
+    else if(er==='audio-capture'){keep=false;note('Микрофон не найден или занят другим приложением.')}
+    else if(er&&er!=='aborted'&&er!=='no-speech')note('Не получилось распознать ('+er+'). Продолжаю слушать.')};
+  R.onend=()=>{
+    if(keep&&Date.now()-lastSpeech<IDLE&&restarts<500){restarts++;setTimeout(()=>{if(!keep)return uiOn(false);try{launch()}catch(err){keep=false;uiOn(false);note('Микрофон выключился. Нажми ещё раз.')}},200);return}
+    if(keep&&Date.now()-lastSpeech>=IDLE)note('Микрофон выключен: 3 минуты было тихо.');
+    keep=false;uiOn(false)};
+  R.start();
+}
+function start(){
+  if(!SR||keep)return;
   if(mode==='de')prepTr('de','ru');else if(mode==='ru')prepTr('ru','de');
   try{synth&&synth.cancel()}catch(err){}
-  R=new SR();R.lang=lang;R.interimResults=true;R.maxAlternatives=mode==='rep'?4:1;R.continuous=false;res=[];let fin=null;
-  R.onresult=e=>{let txt='';const alts=[];for(let i=0;i<e.results.length;i++){txt+=e.results[i][0].transcript;if(e.results[i].isFinal){fin=fin||[];for(let j=0;j<e.results[i].length;j++)alts.push(e.results[i][j].transcript)}}
-    status('Слышу: '+txt.trim());if(fin!==null)res=alts.length?alts:[txt]};
-  R.onerror=e=>{const er=e&&e.error;
-    if(er==='not-allowed'||er==='service-not-allowed')note('Нет доступа к микрофону. Разреши микрофон для этой страницы. Если открыто внутри Claude — открой приложение по ссылке 6709lol.github.io/deutsch.');
-    else if(er==='no-speech')note('Ничего не услышал. Говори громче и ближе к телефону.');
-    else if(er==='network')note('Для распознавания речи нужен интернет.');
-    else if(er==='audio-capture')note('Микрофон не найден или занят другим приложением.');
-    else if(er&&er!=='aborted')note('Не получилось распознать ('+er+'). Попробуй ещё раз.')};
-  R.onend=()=>{on=false;$('spbtn').classList.remove('on');$('spbtn').setAttribute('aria-label','Начать запись');status();if(res.length)done(res)};
-  try{R.start();on=true;note('');$('spbtn').classList.add('on');$('spbtn').setAttribute('aria-label','Остановить запись');status()}catch(err){note('Не получилось включить микрофон. Попробуй ещё раз.')}
+  keep=true;lastSpeech=Date.now();restarts=0;
+  try{launch();note('');uiOn(true)}catch(err){keep=false;note('Не получилось включить микрофон. Попробуй ещё раз.')}
 }
-function stop(){try{R&&R.stop()}catch(err){}}
+function stop(){keep=false;try{R&&R.stop()}catch(err){}uiOn(false)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&keep)stop()});
 
 async function done(alts){
   const said=alts[0].trim();if(!said)return;
@@ -3615,7 +3628,7 @@ $('spmode').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 $('spsay').addEventListener('click',()=>{if(target)speak(target[0])});
 $('spnew').addEventListener('click',newTarget);
 $('spout').addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(!b)return;const k=b.dataset.sp;
-  if(k==='say'){const t=$('spout').dataset.de;if(t)speak(t)}else if(k==='again'){$('spout').hidden=true;start()}else if(k==='next'){newTarget()}});
+  if(k==='say'){const t=$('spout').dataset.de;if(t)speak(t)}else if(k==='again'){$('spout').hidden=true;if(!on)start()}else if(k==='next'){newTarget()}});
 $('sptrs').addEventListener('change',e=>{if(e.target.name==='sptr'){SET.tr=e.target.value;saveSet()}});
 $('spnote2').addEventListener('change',e=>{SET.note=e.target.checked;saveSet()});
 $('spauto').addEventListener('change',e=>{SET.auto=e.target.checked;saveSet()});
