@@ -1347,7 +1347,12 @@ td b{font-weight:700}
 <style>
 .sprechen{border-top:1px solid var(--line)}
 .spcard{margin-top:16px}
-#spmode button{padding:0 12px;white-space:nowrap}
+#spmode{flex-wrap:wrap}#spmode button{padding:0 12px;white-space:nowrap}
+.spnum{text-align:center}.spnum .big{margin:4px 0 0;font:700 clamp(72px,18vw,120px)/1 "Fira Sans Condensed","Fira Sans",sans-serif;font-variant-numeric:tabular-nums}
+.spnum .hint{margin:6px 0 0;min-height:1.4em;color:var(--mut);font-size:16px}
+.spnum .sprow{justify-content:center}
+.spnum select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px;padding:0 10px}
+.spnum .big.ok{color:var(--n)}.spnum .big.no{color:var(--red)}
 .spmic{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
 .spbtn{display:grid;place-items:center;width:84px;height:84px;flex:none;border:0;border-radius:50%;background:#e2001a;color:#fff;cursor:pointer;box-shadow:0 6px 18px rgba(226,0,26,.3)}
 .spbtn svg{width:38px;height:38px}
@@ -1389,8 +1394,11 @@ td b{font-weight:700}
 </style>
 <h2>Микрофон: говори и переводи</h2>
 <p class="lead">Нажми на микрофон и говори — телефон запишет, что услышал, и сам переведёт (внутри Claude переводит Claude и коротко объясняет, в приложении — сервис MyMemory). В режиме «Повтори» он проверит, понятно ли ты произносишь по-немецки. Нужен интернет и разрешение на микрофон.</p>
-<div class="seg" id="spmode"><button data-k="de" aria-pressed="true">Я по-немецки</button><button data-k="ru" aria-pressed="false">Я по-русски</button><button data-k="rep" aria-pressed="false">Повтори</button></div>
+<div class="seg" id="spmode"><button data-k="de" aria-pressed="true">Я по-немецки</button><button data-k="ru" aria-pressed="false">Я по-русски</button><button data-k="rep" aria-pressed="false">Повтори</button><button data-k="num" aria-pressed="false">Числа</button></div>
 <div class="wform spcard">
+<div id="spnumbox" class="spnum" hidden><p class="fmeta">Скажи это число по-немецки:</p><p class="big" id="spn">7</p><p class="hint" id="spnh"></p>
+<div class="sprow"><label class="fmeta">Числа <select id="spnr"><option value="1-10">1–10</option><option value="10-20">10–20</option><option value="10-30">10–30</option><option value="20-50">20–50</option><option value="50-100">50–100</option><option value="1-100">1–100</option><option value="100-1000">100–1000</option></select></label><button class="btn" type="button" id="spnsay">▶ Подсказка</button><button class="btn" type="button" id="spnnext">Другое</button></div>
+<p class="fmeta" id="spnsc" style="margin-top:8px"></p></div>
 <div id="sptgt" hidden><p class="fmeta">Скажи по-немецки:</p><p class="sptarget" id="sptext"></p>
 <div class="sprow" style="margin:-4px 0 14px"><button class="btn" type="button" id="spsay">▶ Послушать</button><button class="btn" type="button" id="spnew">Другая фраза</button></div></div>
 <div class="spmic"><button class="spbtn" type="button" id="spbtn" aria-label="Начать запись"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3z" fill="currentColor"/><path d="M18.5 11.5a6.5 6.5 0 0 1-13 0M12 18v3.2M8.6 21.2h6.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><p class="spst" id="spst" aria-live="polite">Нажми на микрофон и говори</p></div>
@@ -3611,10 +3619,40 @@ const HIST=[];
 function setMode(k){
   mode=k;if(on)stop();
   $('spmode').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k)));
-  $('sptgt').hidden=k!=='rep';$('spout').hidden=true;
+  $('sptgt').hidden=k!=='rep';$('spnumbox').hidden=k!=='num';$('spout').hidden=true;
   if(k==='rep'&&!target)newTarget();
+  if(k==='num'&&NUM.n==null)numNext();
   status();
 }
+/* ---------- режим «Числа»: показываю число — ты говоришь ---------- */
+const NUM={n:null,R:0,T:0,S:0,tries:0};
+const nWords=n=>{try{return window.DX&&DX.tN?DX.tN(n).join(''):String(n)}catch(err){return String(n)}};
+const nTr=n=>{try{return DX.R2([DX.tN(n)])}catch(err){return''}};
+function numRange(){try{const v=localStorage.getItem('deutsch-spnum-range');if(v)$('spnr').value=v}catch(err){}const [a,b]=$('spnr').value.split('-').map(Number);return[a,b]}
+function numNext(){const [a,b]=numRange();let n;do{n=a+Math.floor(Math.random()*(b-a+1))}while(b>a&&n===NUM.n);NUM.n=n;NUM.tries=0;
+  $('spn').textContent=n;$('spn').className='big';$('spnh').textContent='';$('spout').hidden=true}
+function heardNumber(t){
+  const s=t.toLowerCase().replace(/[.,!?]/g,' ').trim();
+  const d=s.replace(/\s/g,'').match(/^\d+$/);if(d)return +d[0];
+  const m=s.match(/\d+/);if(m&&s.replace(/\d+/,'').trim()==='')return +m[0];
+  const w=s.replace(/[\s-]/g,'');
+  for(let n=0;n<=1000;n++){const x=nWords(n).toLowerCase();if(x===w||('ein'+x)===w||(n===1&&(w==='ein'||w==='eins')))return n}
+  return null;
+}
+function numCheck(alts){
+  const n=NUM.n;let got=null;for(const a of alts){const v=heardNumber(a);if(v===n){got=v;break}if(got==null&&v!=null)got=v}
+  const ok=got===n;NUM.T++;NUM.tries++;if(ok){NUM.R++;NUM.S++}else NUM.S=0;
+  const lab=rec('spr',ok,null);
+  $('spn').className='big '+(ok?'ok':'no');
+  $('spnh').textContent=ok?`Верно! ${nWords(n)} [${nTr(n)}]`:`Услышал: ${got!=null?got:alts[0]} — а нужно ${n}: ${nWords(n)} [${nTr(n)}]`;
+  $('spnsc').textContent=`Верно ${NUM.R} из ${NUM.T} · подряд ${NUM.S}${lab?' · '+lab:''}`;
+  addHist(alts[0],ok?'✓ '+n:'✗ нужно '+n);
+  if(ok)setTimeout(()=>{if(mode==='num')numNext()},1300);
+  else if(NUM.tries>=2&&voice)speak(String(n));
+}
+$('spnr').addEventListener('change',e=>{try{localStorage.setItem('deutsch-spnum-range',e.target.value)}catch(err){}numNext()});
+$('spnnext').addEventListener('click',numNext);
+$('spnsay').addEventListener('click',()=>{if(NUM.n!=null){if(voice)speak(String(NUM.n));$('spnh').textContent=`${nWords(NUM.n)} [${nTr(NUM.n)}]`}});
 function newTarget(){target=pickPhrase();$('sptext').innerHTML=`${esc(target[0])}<small>${esc(target[1])}</small>`;$('spout').hidden=true}
 function status(t){$('spst').textContent=t||(on?'Слушаю… говори (нажми ещё раз, чтобы выключить)':mode==='ru'?'Нажми и скажи по-русски':'Нажми и скажи по-немецки')}
 function note(t){const n=$('spnote');n.textContent=t||'';n.hidden=!t}
@@ -3624,7 +3662,7 @@ const IDLE=3*60*1000; /* через 3 минуты полной тишины в�
 function uiOn(v){on=v;$('spbtn').classList.toggle('on',v);$('spbtn').setAttribute('aria-label',v?'Остановить запись':'Начать запись');status()}
 function launch(){
   const lang=mode==='ru'?'ru-RU':'de-DE';
-  R=new SR();R.lang=lang;R.interimResults=true;R.maxAlternatives=mode==='rep'?4:1;R.continuous=true;
+  R=new SR();R.lang=lang;R.interimResults=true;R.maxAlternatives=mode==='rep'||mode==='num'?4:1;R.continuous=true;
   R.onresult=e=>{let txt='';
     for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];
       if(r.isFinal){const alts=[];for(let j=0;j<r.length;j++)alts.push(r[j].transcript);lastSpeech=Date.now();if(alts[0]&&alts[0].trim())done(alts)}
@@ -3653,6 +3691,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&keep)stop(
 
 async function done(alts){
   const said=alts[0].trim();if(!said)return;
+  if(mode==='num'){numCheck(alts);return}
   const out=$('spout');out.hidden=false;
   if(mode==='rep'){
     const D=window.DDikt;const T=D.toks(target[0]).map(s=>s.toLowerCase());
