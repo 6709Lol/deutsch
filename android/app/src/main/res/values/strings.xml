@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Deutsch lernen</string>
+    <string name="widget_desc">Огонёк: серия дней и прогресс за сегодня</string>
+    <string name="channel_name">Напоминания</string>
 </resources>

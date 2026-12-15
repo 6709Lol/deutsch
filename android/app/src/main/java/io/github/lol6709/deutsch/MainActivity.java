@@ -7,6 +7,7 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.speech.RecognitionListener;
 import android.speech.RecognizerIntent;
@@ -39,6 +40,7 @@ public class MainActivity extends Activity {
 
     private static final String HOST = "6709lol.github.io";
     private static final int REQ_MIC = 7;
+    private static final int REQ_NOTIFY = 8;
 
     private WebView web;
     private TextToSpeech tts;
@@ -113,6 +115,9 @@ public class MainActivity extends Activity {
             @Override public void onError(String id) { js("window.__ttsEnd&&window.__ttsEnd('" + id + "','synthesis-failed')"); }
             @Override public void onStop(String id, boolean interrupted) { js("window.__ttsEnd&&window.__ttsEnd('" + id + "','interrupted')"); }
         });
+
+        Reminder.channel(this);
+        Reminder.schedule(this);
 
         if (state != null) web.restoreState(state);
         else web.loadUrl(startUrl(getIntent()));
@@ -281,6 +286,23 @@ public class MainActivity extends Activity {
         public void srStart(String lang, boolean interim, int max) { runOnUiThread(() -> startRec(lang, interim, max)); }
 
         @JavascriptInterface public void srStop() { runOnUiThread(MainActivity.this::stopRec); }
+
+        /** Огонёк для виджета: серия дней, сделано сегодня, цель, выполнена ли цель. */
+        @JavascriptInterface
+        public void updateWidget(int streak, int done, int goal, boolean met) {
+            Store.saveDay(MainActivity.this, streak, done, goal, met);
+            StreakWidget.refreshAll(MainActivity.this);
+        }
+
+        /** Напоминание позаниматься каждый день в hh:mm. */
+        @JavascriptInterface
+        public void setReminder(boolean on, int h, int m) {
+            Reminder.set(MainActivity.this, on, h, m);
+            if (on && Build.VERSION.SDK_INT >= 33
+                    && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                runOnUiThread(() -> requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQ_NOTIFY));
+            }
+        }
     }
 
     private static final String OFFLINE = "<!DOCTYPE html><html lang='ru'><head><meta charset='utf-8'>"

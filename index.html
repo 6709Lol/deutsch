@@ -59,6 +59,47 @@ time{white-space:nowrap;font-variant-numeric:tabular-nums}
 .ctl button{background:rgba(255,255,255,.14);color:#fff}
 .ctl button:hover{background:rgba(255,255,255,.26)}
 .ctl #now{background:#e2001a}.ctl #now:hover{background:#ff1f38}
+.fire{display:flex;align-items:center;gap:14px;margin-top:18px;padding:12px 12px 12px 16px;border-radius:18px;background:rgba(255,255,255,.1)}
+.flame{font-size:40px;line-height:1;filter:grayscale(1);opacity:.55;transition:filter .3s,opacity .3s}
+.fire.on .flame{filter:none;opacity:1;animation:fl 2.4s ease-in-out infinite}
+@keyframes fl{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.08) rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){.fire.on .flame{animation:none}}
+.fbody{flex:1;min-width:0;display:grid;gap:3px}
+.fbody b{font:700 20px/1.1 "Fira Sans Condensed","Fira Sans",sans-serif}
+.fbody span{font-size:14px;color:#c9d4f2}
+.fbar{display:block;height:6px;margin-top:3px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+.fbar i{display:block;height:100%;width:0;border-radius:inherit;background:#ffb020;transition:width .4s}
+.fire.met .fbar i{background:#3ddc84}
+.fset{display:grid;place-items:center;width:48px;height:48px;flex:none;border:0;border-radius:14px;background:rgba(255,255,255,.12);color:#fff;cursor:pointer}
+.fset svg{width:24px;height:24px}
+.stov{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(5,10,30,.55)}
+.stov[hidden]{display:none}
+.stbox{width:min(560px,100%);max-height:92vh;overflow:auto;padding:20px 18px calc(20px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;background:var(--bg);color:var(--ink);box-shadow:0 -10px 40px rgba(0,0,0,.3);animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media(min-width:640px){.stov{align-items:center}.stbox{border-radius:22px}}
+.stbox h3{display:flex;align-items:center;justify-content:space-between;margin:0 0 6px;font:700 26px/1.1 "Fira Sans Condensed","Fira Sans",sans-serif}
+.stbox h3 button{width:44px;height:44px;border:0;border-radius:12px;background:var(--soft);color:var(--ink);font-size:22px;cursor:pointer}
+.strow{padding:14px 0;border-bottom:1px solid var(--line)}
+.strow:last-child{border-bottom:0}
+.strow>b{display:block;margin-bottom:8px;font-size:16px}
+.strow small{display:block;margin-top:6px;color:var(--mut);font-size:14px}
+.stseg{display:flex;flex-wrap:wrap;gap:6px}
+.stseg button{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:16px;cursor:pointer}
+.stseg button[aria-pressed=true]{background:var(--sign);border-color:var(--sign);color:#fff}
+.stline{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.stline input[type=time]{min-height:46px;border-radius:12px;border:2px solid var(--line);padding:0 10px;background:var(--bg);color:var(--ink);font-size:18px}
+.stsw{display:flex;align-items:center;gap:10px;font-size:16px}
+.stsw input{width:22px;height:22px;accent-color:#e2001a}
+.upov{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center;background:rgba(5,10,30,.6)}
+.upov[hidden]{display:none}
+.upbox{width:min(520px,100%);padding:26px 22px calc(22px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;background:linear-gradient(160deg,#0f3184,#1d5bd8);color:#fff;text-align:center;box-shadow:0 -12px 40px rgba(0,0,0,.35);animation:up .3s ease-out}
+@media(min-width:640px){.upov{align-items:center}.upbox{border-radius:24px}}
+.upbox i{display:block;font-style:normal;font-size:54px;line-height:1}
+.upbox h3{margin:12px 0 6px;font:700 28px/1.1 "Fira Sans Condensed","Fira Sans",sans-serif}
+.upbox p{margin:0 0 18px;color:#d6e0ff;font-size:16px}
+.upbox a,.upbox button{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border:0;border-radius:16px;font:700 20px/1 "Fira Sans Condensed","Fira Sans",sans-serif;text-decoration:none;cursor:pointer}
+.upbox a{background:#e2001a;color:#fff;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2)}
+.upbox button{margin-top:8px;background:transparent;color:#d6e0ff}
 .menu{margin-top:20px}
 .mtop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 @media(max-width:620px){.mtop{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -96,6 +137,11 @@ time{white-space:nowrap;font-variant-numeric:tabular-nums}
 </style>
 <h1>Немецкий с нуля до B1</h1>
 <p class="sub">Время и числа, артикли, грамматика, слова, диктант, игра и экзамены — всё в одном месте, работает и без интернета.</p>
+<div class="fire" id="fire">
+<span class="flame" id="flame" aria-hidden="true">🔥</span>
+<div class="fbody"><b id="firen">0 дней подряд</b><span id="firet"></span><span class="fbar"><i id="fireb"></i></span></div>
+<button class="fset" id="fset" type="button" aria-label="Настройки"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+</div>
 <nav class="menu" aria-label="Разделы">
 <div class="mtop"><a class="mt" href="#lektion"><i>☀️</i><b>Урок дня</b><small>10 заданий и блиц</small></a><a class="mt" href="#spiel"><i>🎮</i><b>Игра</b><small>der · die · das</small></a><a class="mt" href="#fortschritt"><i>📊</i><b>Прогресс</b><small>оценки и значки</small></a><button class="mt red" type="button" data-exam=""><i>🎓</i><b>Экзамен</b><small>A1–B1 с таймером</small></button></div>
 <details class="mall" id="mall"><summary>☰ Все разделы <span>33</span></summary><div class="mgrp"><h3>Мой учёт</h3><div class="mchips"><a href="#fortschritt">📊 Мой прогресс</a><a href="#znachki">🏅 Значки</a><a href="#fehler">📕 Тетрадь ошибок</a><a href="#heute">🌅 Слова дня</a></div><h3>Время и числа</h3><div class="mchips"><a href="#uhr">🕐 Часы</a><a href="#regeln">📏 Правила и тест времени</a><a href="#vonbis">↔️ С … до …</a><a href="#alle">🗒️ Все минуты</a><a href="#zahlen">🔢 Числа 0–59</a><a href="#gross">💶 Цены, годы, телефон</a><a href="#datum">📅 Даты</a><a href="#hoeren">👂 На слух</a></div><h3>Грамматика</h3><div class="mchips"><a href="#artikel">🔵 Артикли</a><a href="#lexikon">🔎 Артикль любого слова</a><a href="#kasus">🔄 ein, kein, den, dem</a><a href="#sein">👤 sein, seine</a><a href="#verben">⚙️ Глаголы</a><a href="#praep">📍 Предлоги</a><a href="#plural">👥 Множественное число</a><a href="#satz">🧱 Порядок слов</a></div><h3>Слова и фразы</h3><div class="mchips"><a href="#wortschatz">🗂️ Слова по темам</a><a href="#familie">👪 Семья</a><a href="#phrasen">💬 Фразы</a><a href="#woerter">📒 Мой словарь</a></div><h3>Практика</h3><div class="mchips"><a href="#spiel">🎮 Игра der/die/das</a><a href="#diktat">✍️ Диктант</a><a href="#sprechen">🎤 Микрофон</a><a href="#bauen">🧩 Собери перевод</a><a href="#schreiben">⌨️ Напиши сам</a><a href="#lesen">📖 Чтение</a><a href="#briefe">✉️ Письма</a><a href="#aussprache">👄 Произношение</a></div><h3>Проверка</h3><div class="mchips"><a href="#tests">🎓 Экзамены A1–B1</a></div></div></details>
@@ -103,6 +149,15 @@ time{white-space:nowrap;font-variant-numeric:tabular-nums}
 <div class="apknew" id="apknew" hidden></div>
 </nav>
 <div class="inst" id="inst" hidden><button id="instbtn" hidden>Установить приложение</button><span id="insthint"></span></div>
+<div class="stov" id="stov" hidden role="dialog" aria-modal="true" aria-labelledby="sth"><div class="stbox">
+<h3><span id="sth">Настройки</span><button type="button" id="stx" aria-label="Закрыть">✕</button></h3>
+<div class="strow"><b>Тема</b><div class="stseg" id="sttheme"><button data-v="" type="button">Как в телефоне</button><button data-v="light" type="button">☀️ Светлая</button><button data-v="dark" type="button">🌙 Тёмная</button></div></div>
+<div class="strow"><b>Размер текста</b><div class="stseg" id="stzoom"><button data-v="0.9" type="button">Мелкий</button><button data-v="1" type="button">Обычный</button><button data-v="1.12" type="button">Крупный</button><button data-v="1.25" type="button">Очень крупный</button></div></div>
+<div class="strow"><b>Цель на день</b><div class="stseg" id="stgoal"><button data-v="10" type="button">10</button><button data-v="20" type="button">20</button><button data-v="30" type="button">30</button><button data-v="50" type="button">50</button></div><small>Столько заданий нужно сделать за день, чтобы огонёк 🔥 горел и серия продолжалась.</small></div>
+<div class="strow" id="strem"><b>Напоминание позаниматься</b><div class="stline"><label class="stsw"><input type="checkbox" id="stron"> каждый день в</label><input type="time" id="strtime" value="18:00" aria-label="Время напоминания"></div><small id="strnote">Телефон напомнит в это время, если цель на день ещё не выполнена.</small></div>
+<div class="strow" id="stwid"><b>Виджет на главный экран</b><small>Долго нажми на пустое место главного экрана → «Виджеты» → «Deutsch lernen». На виджете — огонёк, серия дней и прогресс за сегодня.</small></div>
+</div></div>
+<div class="upov" id="upov" hidden role="dialog" aria-modal="true" aria-labelledby="uph"><div class="upbox"><i>🚀</i><h3 id="uph">Доступно обновление</h3><p id="upp"></p><a id="upgo" href="https://github.com/6709Lol/deutsch/releases/latest/download/Deutsch-lernen.apk">Обновить</a><button type="button" id="uplater">Позже</button></div></div>
 <h2 class="clh" id="uhr">Который час?</h2>
 <p class="sub">Любое время с 00:00 до 23:59: как сказать в разговоре, как официально и как это произносится.</p>
 <div class="conv">
@@ -1613,6 +1668,7 @@ function renderDay(){
   const t=new Date();
   $('sweek').innerHTML=Array.from({length:7},(_,i)=>{const dt=new Date(t.getFullYear(),t.getMonth(),t.getDate()-6+i),c=DY.d[dkey(dt)]||0;return `<span class="wd${c>=g?' met':''}${i===6?' today':''}" title="${c} ответов"><i style="height:${Math.max(4,Math.min(100,c/g*100))}%"></i><b>${WD[dt.getDay()]}</b></span>`}).join('');
   $('sgoal').value=String(g);
+  try{window.__day={streak:s.k,today:n,goal:g,met:s.todayMet};window.dispatchEvent(new CustomEvent('deutsch-day',{detail:window.__day}))}catch(err){}
 }
 function tick(){
   const k=dkey(),before=DY.d[k]||0;DY.d[k]=before+1;
@@ -3997,13 +4053,60 @@ const android=/Android/i.test(navigator.userAgent);
 if(android&&!inApk){const r=document.getElementById('apkrow');if(r)r.hidden=false}
 if(inApk){
   const mine=+(ls('deutsch-apk-version')||0),today=new Date().toISOString().slice(0,10);
-  const show=n=>{const b=document.getElementById('apknew');if(!b)return;b.innerHTML=`Вышла новая версия приложения 1.${n}. <a href="${RELEASES}/download/Deutsch-lernen.apk">Скачать</a>`;b.hidden=false};
+  const show=n=>{const o=document.getElementById('upov');if(!o||ss('deutsch-up-later')===String(n))return;
+    document.getElementById('upp').textContent=`Вышла версия 1.${n} (у тебя 1.${mine}). Скачай и установи поверх — прогресс сохранится.`;o.hidden=false;
+    document.getElementById('uplater').onclick=()=>{o.hidden=true;ss('deutsch-up-later',String(n))};
+    document.getElementById('upgo').onclick=()=>{o.hidden=true}};
   const known=+(ls('deutsch-apk-latest')||0);
   if(known>mine)show(known);
   if(ls('deutsch-apk-checked')!==today){ls('deutsch-apk-checked',today);
-    fetch('https://api.github.com/repos/6709Lol/deutsch/releases/latest').then(r=>r.ok?r.json():null).then(j=>{
+    if(typeof fetch==='function')fetch('https://api.github.com/repos/6709Lol/deutsch/releases/latest').then(r=>r.ok?r.json():null).then(j=>{
       const m=j&&/^apk-1\.(\d+)$/.exec(j.tag_name||'');if(!m)return;const n=+m[1];ls('deutsch-apk-latest',String(n));if(n>mine)show(n)}).catch(()=>{})}
 }
+}
+</script>
+<script>
+{
+/* ===== Огонёк, настройки, связь с Android-приложением ===== */
+const $=id=>document.getElementById(id);
+const B=window.AndroidBridge||null,has=f=>!!(B&&typeof B[f]==='function');
+const SK='deutsch-settings-v1';
+let S=(()=>{try{return Object.assign({theme:'',zoom:1,remOn:false,remTime:'18:00'},JSON.parse(localStorage.getItem(SK)||'{}'))}catch(err){return{theme:'',zoom:1,remOn:false,remTime:'18:00'}}})();
+const save=()=>{try{localStorage.setItem(SK,JSON.stringify(S))}catch(err){}};
+const DE_WD=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],DE_M=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const pl=(n,f)=>{const a=n%10,b=n%100;return f[a===1&&b!==11?0:a>=2&&a<=4&&(b<10||b>=20)?1:2]};
+let DAY={streak:0,today:0,goal:20,met:false};
+function apply(){
+  const r=document.documentElement;if(S.theme)r.dataset.theme=S.theme;else delete r.dataset.theme;
+  document.body.style.zoom=S.zoom&&S.zoom!==1?String(S.zoom):'';
+  const mark=(id,v)=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));
+  mark('sttheme',S.theme||'');mark('stzoom',String(S.zoom||1));mark('stgoal',String(DAY.goal));
+  $('stron').checked=!!S.remOn;$('strtime').value=S.remTime||'18:00';
+}
+function fire(d){
+  if(d)DAY=d;const t=new Date();
+  $('firen').textContent=DAY.streak?`${DAY.streak} ${pl(DAY.streak,['день','дня','дней'])} подряд`:'Зажги огонёк сегодня';
+  $('firet').textContent=`${DE_WD[t.getDay()]}, ${t.getDate()}. ${DE_M[t.getMonth()]} · сегодня ${Math.min(DAY.today,999)} из ${DAY.goal}${DAY.met?' ✓':''}`;
+  $('fireb').style.width=Math.min(100,DAY.today/DAY.goal*100)+'%';
+  $('fire').classList.toggle('on',DAY.streak>0||DAY.met);$('fire').classList.toggle('met',DAY.met);
+  if(has('updateWidget'))try{B.updateWidget(DAY.streak|0,DAY.today|0,DAY.goal|0,!!DAY.met)}catch(err){}
+}
+window.addEventListener('deutsch-day',e=>{fire(e.detail);apply()});
+$('fset').addEventListener('click',()=>{apply();$('stov').hidden=false});
+$('stx').addEventListener('click',()=>{$('stov').hidden=true});
+$('stov').addEventListener('click',e=>{if(e.target===$('stov'))$('stov').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('stov').hidden=true});
+$('sttheme').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.theme=b.dataset.v;save();apply()});
+$('stzoom').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.zoom=+b.dataset.v;save();apply()});
+$('stgoal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=$('sgoal');if(g){g.value=b.dataset.v;g.dispatchEvent(new Event('change'))}});
+function rem(){const [h,m]=(S.remTime||'18:00').split(':').map(Number);if(has('setReminder'))try{B.setReminder(!!S.remOn,h|0,m|0)}catch(err){}}
+$('stron').addEventListener('change',e=>{S.remOn=e.target.checked;save();rem()});
+$('strtime').addEventListener('change',e=>{S.remTime=e.target.value||'18:00';save();rem()});
+if(!has('setReminder')){$('stron').disabled=true;$('strtime').disabled=true;$('strnote').textContent='Напоминания работают в приложении для Android (APK). На сайте их нет.'}
+if(!has('updateWidget'))$('stwid').hidden=true;
+fire(window.__day||null);apply();
+/* в полночь обновить день */
+setInterval(()=>fire(),60000);
 }
 </script>
 <script>
