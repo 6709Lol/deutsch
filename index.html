@@ -92,7 +92,7 @@ time{white-space:nowrap;font-variant-numeric:tabular-nums}
 <p class="sub">Время и числа, артикли, грамматика, слова, диктант, игра и экзамены — всё в одном месте, работает и без интернета.</p>
 <nav class="menu" aria-label="Разделы">
 <div class="mtop"><a class="mt" href="#lektion"><i>☀️</i><b>Урок дня</b><small>10 заданий и блиц</small></a><a class="mt" href="#spiel"><i>🎮</i><b>Игра</b><small>der · die · das</small></a><a class="mt" href="#fortschritt"><i>📊</i><b>Прогресс</b><small>оценки и значки</small></a><button class="mt red" type="button" data-exam=""><i>🎓</i><b>Экзамен</b><small>A1–B1 с таймером</small></button></div>
-<details class="mall" id="mall"><summary>☰ Все разделы <span>32</span></summary><div class="mgrp"><h3>Мой учёт</h3><div class="mchips"><a href="#fortschritt">📊 Мой прогресс</a><a href="#znachki">🏅 Значки</a><a href="#fehler">📕 Тетрадь ошибок</a><a href="#heute">🌅 Слова дня</a></div><h3>Время и числа</h3><div class="mchips"><a href="#uhr">🕐 Часы</a><a href="#regeln">📏 Правила и тест времени</a><a href="#vonbis">↔️ С … до …</a><a href="#alle">🗒️ Все минуты</a><a href="#zahlen">🔢 Числа 0–59</a><a href="#gross">💶 Цены, годы, телефон</a><a href="#datum">📅 Даты</a><a href="#hoeren">👂 На слух</a></div><h3>Грамматика</h3><div class="mchips"><a href="#artikel">🔵 Артикли</a><a href="#kasus">🔄 ein, kein, den, dem</a><a href="#sein">👤 sein, seine</a><a href="#verben">⚙️ Глаголы</a><a href="#praep">📍 Предлоги</a><a href="#plural">👥 Множественное число</a><a href="#satz">🧱 Порядок слов</a></div><h3>Слова и фразы</h3><div class="mchips"><a href="#wortschatz">🗂️ Слова по темам</a><a href="#familie">👪 Семья</a><a href="#phrasen">💬 Фразы</a><a href="#woerter">📒 Мой словарь</a></div><h3>Практика</h3><div class="mchips"><a href="#spiel">🎮 Игра der/die/das</a><a href="#diktat">✍️ Диктант</a><a href="#sprechen">🎤 Микрофон</a><a href="#bauen">🧩 Собери перевод</a><a href="#schreiben">⌨️ Напиши сам</a><a href="#lesen">📖 Чтение</a><a href="#briefe">✉️ Письма</a><a href="#aussprache">👄 Произношение</a></div><h3>Проверка</h3><div class="mchips"><a href="#tests">🎓 Экзамены A1–B1</a></div></div></details>
+<details class="mall" id="mall"><summary>☰ Все разделы <span>33</span></summary><div class="mgrp"><h3>Мой учёт</h3><div class="mchips"><a href="#fortschritt">📊 Мой прогресс</a><a href="#znachki">🏅 Значки</a><a href="#fehler">📕 Тетрадь ошибок</a><a href="#heute">🌅 Слова дня</a></div><h3>Время и числа</h3><div class="mchips"><a href="#uhr">🕐 Часы</a><a href="#regeln">📏 Правила и тест времени</a><a href="#vonbis">↔️ С … до …</a><a href="#alle">🗒️ Все минуты</a><a href="#zahlen">🔢 Числа 0–59</a><a href="#gross">💶 Цены, годы, телефон</a><a href="#datum">📅 Даты</a><a href="#hoeren">👂 На слух</a></div><h3>Грамматика</h3><div class="mchips"><a href="#artikel">🔵 Артикли</a><a href="#lexikon">🔎 Артикль любого слова</a><a href="#kasus">🔄 ein, kein, den, dem</a><a href="#sein">👤 sein, seine</a><a href="#verben">⚙️ Глаголы</a><a href="#praep">📍 Предлоги</a><a href="#plural">👥 Множественное число</a><a href="#satz">🧱 Порядок слов</a></div><h3>Слова и фразы</h3><div class="mchips"><a href="#wortschatz">🗂️ Слова по темам</a><a href="#familie">👪 Семья</a><a href="#phrasen">💬 Фразы</a><a href="#woerter">📒 Мой словарь</a></div><h3>Практика</h3><div class="mchips"><a href="#spiel">🎮 Игра der/die/das</a><a href="#diktat">✍️ Диктант</a><a href="#sprechen">🎤 Микрофон</a><a href="#bauen">🧩 Собери перевод</a><a href="#schreiben">⌨️ Напиши сам</a><a href="#lesen">📖 Чтение</a><a href="#briefe">✉️ Письма</a><a href="#aussprache">👄 Произношение</a></div><h3>Проверка</h3><div class="mchips"><a href="#tests">🎓 Экзамены A1–B1</a></div></div></details>
 </nav>
 <div class="inst" id="inst" hidden><button id="instbtn" hidden>Установить приложение</button><span id="insthint"></span></div>
 <h2 class="clh" id="uhr">Который час?</h2>
@@ -648,6 +648,46 @@ time{white-space:nowrap;font-variant-numeric:tabular-nums}
 </div>
 <div class="krow"><button class="btn pri" id="gnext">Дальше</button><button class="btn aspk" data-say="g" hidden>Послушать</button><span class="score" id="gscore"></span></div>
 </div>
+</div></section>
+
+<section class="band lexikon" id="lexikon"><div class="wrap">
+<style>
+.lexikon{border-top:1px solid var(--line)}
+.lxin{display:block;width:100%;max-width:560px;margin-top:16px;min-height:56px;border-radius:14px;border:2px solid var(--line);padding:0 16px;background:var(--bg);color:var(--ink);font:20px/1 "Fira Sans",system-ui,sans-serif}
+.lxin:focus{border-color:var(--m);outline:none}
+.lxst{margin:8px 0 0;font-size:14px;color:var(--mut)}
+.lxres{margin-top:14px;max-width:560px}
+.lxhit{padding:16px;border-radius:14px;background:var(--soft)}
+.lxhit .w{margin:0;font:700 clamp(28px,5vw,40px)/1.15 "Fira Sans Condensed","Fira Sans",sans-serif;overflow-wrap:anywhere}
+.lxhit .m{color:var(--m)}.lxhit .f{color:var(--f)}.lxhit .n{color:var(--n)}
+.lxhit p{margin:6px 0 0;font-size:16px}
+.lxhit small{color:var(--mut)}
+.lxsug{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.lxsug button{min-height:40px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;cursor:pointer}
+.lxsug button b.m{color:var(--m)}.lxsug button b.f{color:var(--f)}.lxsug button b.n{color:var(--n)}
+.lxgame{margin-top:22px}
+.lxq{margin:6px 0 0;font:700 clamp(30px,6vw,46px)/1.1 "Fira Sans Condensed","Fira Sans",sans-serif;overflow-wrap:anywhere}
+.lxbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;max-width:480px}
+.lxbtns button{min-height:56px;border:0;border-radius:12px;color:#fff;font:700 22px/1 "Fira Sans Condensed","Fira Sans",sans-serif;cursor:pointer}
+.lxbtns [data-g=m]{background:#1d5bd8}.lxbtns [data-g=f]{background:#d42a3c}.lxbtns [data-g=n]{background:#13945a}
+.lxbtns button:disabled{opacity:.5}
+.lxcred{margin:18px 0 0;font-size:13px;color:var(--mut)}
+.lxcred a{color:inherit}
+</style>
+<h2>Артикль любого слова</h2>
+<p class="lead">Большой словарь: больше 87 000 существительных с артиклем и множественным числом. Напиши слово — увидишь der, die или das. Если слова нет, подскажу по последней части: в сложных словах артикль берётся от последнего слова (die Personal<b>nummer</b> ← die Nummer).</p>
+<input class="lxin" id="lxin" lang="de" placeholder="Например: Hund, Rechnung, Personalnummer" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Немецкое слово">
+<p class="lxst" id="lxst">Словарь загрузится, когда начнёшь печатать.</p>
+<div class="lxres" id="lxres" aria-live="polite"></div>
+<div class="wform lxgame">
+<p class="fmeta" id="lxmeta">Тренировка на всём словаре</p>
+<p class="lxq" id="lxq">—</p>
+<p class="lxst" id="lxpl"></p>
+<div class="lxbtns" id="lxbtns"><button data-g="m" type="button">der</button><button data-g="f" type="button">die</button><button data-g="n" type="button">das</button></div>
+<p class="xfb" id="lxfb" hidden></p>
+<div class="xk"><button class="btn pri" type="button" id="lxnext">Начать</button><span class="score" id="lxsc"></span></div>
+</div>
+<p class="lxcred">Словарь: <a href="https://github.com/gambolputty/german-nouns" target="_blank" rel="noopener">german-nouns</a> на основе Викисловаря (Wiktionary), лицензия <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>
 </div></section>
 
 <section class="band kasus" id="kasus"><div class="wrap">
@@ -3859,6 +3899,68 @@ $('ksopts').addEventListener('click',e=>{
 $('ksnext').addEventListener('click',ask);
 $('ksmode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.k;$('ksmode').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));ask()});
 if(W.length)ask();
+}
+</script>
+<script>
+{
+/* ================= Артикль любого слова ================= */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd=n=>Math.floor(Math.random()*n);
+const ART={m:'der',f:'die',n:'das'};
+const OWN=new Map(((window.DA&&DA.W)||[]).map(o=>[o.w.toLowerCase(),o]));
+let LX=null,KEYS=null,SINGLE=null,loading=null;
+function load(){
+  if(loading)return loading;
+  $('lxst').textContent='Загружаю словарь…';
+  loading=fetch('nouns.txt').then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(t=>{
+    LX=new Map();KEYS=[];SINGLE=[];
+    for(const line of t.split('\n')){const [w,g,p]=line.split('\t');if(!w||!g)continue;
+      const pl=!p?'':p==='='?w:p[0]==='+'?w+p.slice(1):p;const e={w,g,pl};
+      const k=w.toLowerCase();if(!LX.has(k)){LX.set(k,e);KEYS.push(k)}if(g.length===1&&w.length<=22)SINGLE.push(e)}
+    for(const [k,o] of OWN){if(!LX.has(k)){LX.set(k,{w:o.w,g:o.g,pl:''});KEYS.push(k)}}
+    KEYS.sort();$('lxst').textContent=`В словаре ${LX.size.toLocaleString('ru-RU')} слов.`;return LX;
+  }).catch(err=>{loading=null;$('lxst').textContent='Не получилось загрузить словарь. Проверь интернет и попробуй ещё раз.';throw err});
+  return loading;
+}
+function lower(a,k){let lo=0,hi=a.length;while(lo<hi){const m=(lo+hi)>>1;if(a[m]<k)lo=m+1;else hi=m}return lo}
+const art=g=>g.split('').map(x=>`<span class="${x}">${ART[x]}</span>`).join(' / ');
+function show(q){
+  const box=$('lxres');q=q.trim();if(!q){box.innerHTML='';return}
+  const k=q.toLowerCase(),e=LX.get(k),own=OWN.get(k);let html='';
+  if(e){
+    html=`<div class="lxhit"><p class="w">${art(e.g)} ${esc(e.w)}</p>${e.pl?`<p>Множественное: <b>die ${esc(e.pl)}</b></p>`:'<p><small>Множественного числа нет или оно не используется.</small></p>'}${own&&own.ru?`<p>${esc(own.ru)}</p>`:''}${e.g.length>1?'<p><small>Несколько артиклей: зависит от значения (например, der See — озеро, die See — море).</small></p>':''}</div>`;
+  }else if(q.length>=3){
+    let tail=null;for(let i=1;i<k.length-2;i++){const t=LX.get(k.slice(i));if(t){tail=t;break}}
+    if(tail)html=`<div class="lxhit"><p class="w">${art(tail.g)} ${esc(q[0].toUpperCase()+q.slice(1))}</p><p><small>Этого слова нет в словаре, но оно заканчивается на <b>${esc(tail.w)}</b> (${ART[tail.g[0]]} ${esc(tail.w)}). В сложных словах артикль берётся от последнего слова — так что почти наверняка так.</small></p></div>`;
+    else html=`<div class="lxhit"><p><small>Такого слова не нашёл. Проверь написание: существительные пишутся с большой буквы, ä ö ü можно писать как ae oe ue.</small></p></div>`;
+  }
+  const i=lower(KEYS,k),sug=[];for(let j=i;j<KEYS.length&&sug.length<8;j++){if(!KEYS[j].startsWith(k))break;if(KEYS[j]!==k)sug.push(LX.get(KEYS[j]))}
+  if(sug.length)html+=`<div class="lxsug">${sug.map(s=>`<button type="button" data-w="${esc(s.w)}"><b class="${s.g[0]}">${ART[s.g[0]]}</b> ${esc(s.w)}</button>`).join('')}</div>`;
+  box.innerHTML=html;
+}
+const norm=q=>q.replace(/ae/g,'ä').replace(/oe/g,'ö').replace(/ue/g,'ü');
+let tmr=0;
+$('lxin').addEventListener('input',()=>{clearTimeout(tmr);tmr=setTimeout(()=>{const q=$('lxin').value;load().then(()=>{if(!LX.has(q.trim().toLowerCase())&&LX.has(norm(q.trim().toLowerCase())))show(norm(q));else show(q)}).catch(()=>{})},120)});
+$('lxin').addEventListener('focus',()=>{load().catch(()=>{})},{once:true});
+$('lxres').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;$('lxin').value=b.dataset.w;show(b.dataset.w)});
+/* тренировка */
+let cur=null,done=true,R=0,T=0,S=0;
+function ask(){
+  load().then(()=>{cur=SINGLE[rnd(SINGLE.length)];done=false;
+    $('lxq').textContent=cur.w;$('lxpl').textContent='';$('lxfb').hidden=true;$('lxnext').textContent='Пропустить';
+    $('lxbtns').querySelectorAll('button').forEach(b=>b.disabled=false);
+    $('lxmeta').textContent=`Тренировка на всём словаре · ${SINGLE.length.toLocaleString('ru-RU')} слов`}).catch(()=>{});
+}
+$('lxbtns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||done||!cur)return;done=true;T++;
+  const ok=b.dataset.g===cur.g;if(ok){R++;S++}else S=0;
+  $('lxbtns').querySelectorAll('button').forEach(x=>x.disabled=true);
+  const own=OWN.get(cur.w.toLowerCase());
+  $('lxfb').innerHTML=`${ok?'Верно!':'Нет.'} <b>${ART[cur.g]} ${esc(cur.w)}</b>${cur.pl?` · die ${esc(cur.pl)}`:''}${own&&own.ru?` — ${esc(own.ru)}`:''} · <a href="https://translate.google.com/?sl=de&tl=ru&text=${encodeURIComponent(cur.w)}" target="_blank" rel="noopener">что это?</a>`;
+  $('lxfb').hidden=false;$('lxnext').textContent='Дальше';$('lxsc').textContent=`Верно ${R} из ${T} · подряд ${S}`;
+});
+$('lxnext').addEventListener('click',ask);
+document.addEventListener('keydown',e=>{if(done||!cur||e.target.closest('input,textarea,select'))return;const r=$('lexikon').getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const g={'1':'m','2':'f','3':'n'}[e.key];if(g){const b=$('lxbtns').querySelector(`[data-g="${g}"]`);if(b)b.click()}});
 }
 </script>
 <script>
