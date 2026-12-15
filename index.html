@@ -81,6 +81,12 @@ time{white-space:nowrap;font-variant-numeric:tabular-nums}
 .mchips a:hover{background:rgba(255,255,255,.22)}
 .inst{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:14px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.1);font-size:15px}
 .inst button{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:#fff;color:#0b1430;font:inherit;font-weight:600;cursor:pointer}
+.apkrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px}
+.apkrow[hidden]{display:none}
+.apkdl{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border-radius:12px;background:#fff;color:#0b1430;font-weight:600;text-decoration:none}
+.apkdl small{font-weight:400;color:#566079}
+.apknew{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px;padding:12px 14px;border-radius:12px;background:#e2001a;color:#fff}
+.apknew[hidden]{display:none}.apknew a{color:#fff;font-weight:700}
 .clh{margin:clamp(26px,4vw,40px) 0 0;font:700 clamp(24px,3.6vw,32px)/1.1 "Fira Sans Condensed","Fira Sans",sans-serif}
 .clh+.sub{margin-top:6px}
 .exrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:14px}
@@ -93,6 +99,8 @@ time{white-space:nowrap;font-variant-numeric:tabular-nums}
 <nav class="menu" aria-label="Разделы">
 <div class="mtop"><a class="mt" href="#lektion"><i>☀️</i><b>Урок дня</b><small>10 заданий и блиц</small></a><a class="mt" href="#spiel"><i>🎮</i><b>Игра</b><small>der · die · das</small></a><a class="mt" href="#fortschritt"><i>📊</i><b>Прогресс</b><small>оценки и значки</small></a><button class="mt red" type="button" data-exam=""><i>🎓</i><b>Экзамен</b><small>A1–B1 с таймером</small></button></div>
 <details class="mall" id="mall"><summary>☰ Все разделы <span>33</span></summary><div class="mgrp"><h3>Мой учёт</h3><div class="mchips"><a href="#fortschritt">📊 Мой прогресс</a><a href="#znachki">🏅 Значки</a><a href="#fehler">📕 Тетрадь ошибок</a><a href="#heute">🌅 Слова дня</a></div><h3>Время и числа</h3><div class="mchips"><a href="#uhr">🕐 Часы</a><a href="#regeln">📏 Правила и тест времени</a><a href="#vonbis">↔️ С … до …</a><a href="#alle">🗒️ Все минуты</a><a href="#zahlen">🔢 Числа 0–59</a><a href="#gross">💶 Цены, годы, телефон</a><a href="#datum">📅 Даты</a><a href="#hoeren">👂 На слух</a></div><h3>Грамматика</h3><div class="mchips"><a href="#artikel">🔵 Артикли</a><a href="#lexikon">🔎 Артикль любого слова</a><a href="#kasus">🔄 ein, kein, den, dem</a><a href="#sein">👤 sein, seine</a><a href="#verben">⚙️ Глаголы</a><a href="#praep">📍 Предлоги</a><a href="#plural">👥 Множественное число</a><a href="#satz">🧱 Порядок слов</a></div><h3>Слова и фразы</h3><div class="mchips"><a href="#wortschatz">🗂️ Слова по темам</a><a href="#familie">👪 Семья</a><a href="#phrasen">💬 Фразы</a><a href="#woerter">📒 Мой словарь</a></div><h3>Практика</h3><div class="mchips"><a href="#spiel">🎮 Игра der/die/das</a><a href="#diktat">✍️ Диктант</a><a href="#sprechen">🎤 Микрофон</a><a href="#bauen">🧩 Собери перевод</a><a href="#schreiben">⌨️ Напиши сам</a><a href="#lesen">📖 Чтение</a><a href="#briefe">✉️ Письма</a><a href="#aussprache">👄 Произношение</a></div><h3>Проверка</h3><div class="mchips"><a href="#tests">🎓 Экзамены A1–B1</a></div></div></details>
+<div class="apkrow" id="apkrow" hidden><a class="apkdl" id="apkdl" href="https://github.com/6709Lol/deutsch/releases/latest/download/Deutsch-lernen.apk">📱 Скачать приложение для Android <small>APK</small></a></div>
+<div class="apknew" id="apknew" hidden></div>
 </nav>
 <div class="inst" id="inst" hidden><button id="instbtn" hidden>Установить приложение</button><span id="insthint"></span></div>
 <h2 class="clh" id="uhr">Который час?</h2>
@@ -3974,6 +3982,28 @@ $('lxbtns').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 });
 $('lxnext').addEventListener('click',ask);
 document.addEventListener('keydown',e=>{if(done||!cur||e.target.closest('input,textarea,select'))return;const r=$('lexikon').getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const g={'1':'m','2':'f','3':'n'}[e.key];if(g){const b=$('lxbtns').querySelector(`[data-g="${g}"]`);if(b)b.click()}});
+}
+</script>
+<script>
+{
+/* ===== Android-приложение (APK): кнопка скачивания и уведомление о новой версии ===== */
+const RELEASES='https://github.com/6709Lol/deutsch/releases/latest';
+let q=null;try{q=new URLSearchParams(location.search).get('apk')}catch(err){}
+const ss=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(err){return null}};
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(err){return null}};
+if(q&&/^\d+$/.test(q)){ss('deutsch-in-apk','1');ls('deutsch-apk-version',q)}
+const inApk=ss('deutsch-in-apk')==='1';
+const android=/Android/i.test(navigator.userAgent);
+if(android&&!inApk){const r=document.getElementById('apkrow');if(r)r.hidden=false}
+if(inApk){
+  const mine=+(ls('deutsch-apk-version')||0),today=new Date().toISOString().slice(0,10);
+  const show=n=>{const b=document.getElementById('apknew');if(!b)return;b.innerHTML=`Вышла новая версия приложения 1.${n}. <a href="${RELEASES}/download/Deutsch-lernen.apk">Скачать</a>`;b.hidden=false};
+  const known=+(ls('deutsch-apk-latest')||0);
+  if(known>mine)show(known);
+  if(ls('deutsch-apk-checked')!==today){ls('deutsch-apk-checked',today);
+    fetch('https://api.github.com/repos/6709Lol/deutsch/releases/latest').then(r=>r.ok?r.json():null).then(j=>{
+      const m=j&&/^apk-1\.(\d+)$/.exec(j.tag_name||'');if(!m)return;const n=+m[1];ls('deutsch-apk-latest',String(n));if(n>mine)show(n)}).catch(()=>{})}
+}
 }
 </script>
 <script>
