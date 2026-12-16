@@ -46,6 +46,10 @@ time{white-space:nowrap;font-variant-numeric:tabular-nums}
 .conv{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:clamp(20px,3vw,36px)}
 .clock{display:block;width:100%;max-width:360px;aspect-ratio:1;justify-self:center;filter:drop-shadow(0 14px 22px rgba(0,0,0,.35))}
 .clock .hand{transform-box:view-box;transform-origin:100px 100px;transition:transform .45s cubic-bezier(.3,1.35,.5,1)}
+.clock{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.clock.drag{cursor:grabbing}.clock.drag .hand{transition:none}
+.clock .hand.act rect{fill:#e2001a}
+.clhint{margin:6px 0 0;text-align:center;font-size:14px;color:#c9d4f2}
 .dig{font-size:30px;color:#c9d4f2;font-variant-numeric:tabular-nums}
 .say{font-size:clamp(34px,5.4vw,52px);margin:8px 0 6px}
 .tr{margin:0;color:#c9d4f2}
@@ -1790,6 +1794,40 @@ function show(h,m,fromInput){
 document.querySelectorAll('[data-d]').forEach(b=>b.addEventListener('click',()=>{const t=(cur[0]*60+cur[1]+Number(b.dataset.d)+1440)%1440;show(Math.floor(t/60),t%60)}));
 $('t').addEventListener('input',e=>{const v=e.target.value;if(/^\d\d:\d\d/.test(v))show(+v.slice(0,2),+v.slice(3,5),true)});
 $('now').addEventListener('click',()=>{const d=new Date();show(d.getHours(),d.getMinutes())});
+/* стрелки можно крутить пальцем или мышкой */
+(()=>{
+  const svg=document.querySelector('.clock');if(!svg)return;
+  svg.setAttribute('aria-label','Часы: крути стрелки пальцем, чтобы выбрать время');
+  const hint=document.createElement('p');hint.className='clhint';hint.textContent='👆 Крути стрелки пальцем: длинная — минуты, короткая — часы';
+  svg.insertAdjacentElement('afterend',hint);
+  let hand=null,pid=null;
+  const pt=e=>{const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*200-100,y=(e.clientY-r.top)/r.height*200-100;
+    let a=Math.atan2(x,-y)*180/Math.PI;if(a<0)a+=360;return{a,d:Math.hypot(x,y)}};
+  const diff=(a,b)=>{const d=Math.abs(a-b)%360;return d>180?360-d:d};
+  function apply(a){
+    let [h,m]=cur;
+    if(hand==='m'){
+      const nm=Math.round(a/6)%60;
+      if(m>=45&&nm<15)h=(h+1)%24;else if(m<15&&nm>=45)h=(h+23)%24;
+      m=nm;
+    }else{
+      const n12=Math.floor(a/30)%12,o12=h%12;let base=h-o12;
+      if(o12===11&&n12===0)base=(base+12)%24;else if(o12===0&&n12===11)base=(base+12)%24;
+      h=base+n12;
+    }
+    if(h!==cur[0]||m!==cur[1])show(h,m);
+  }
+  svg.addEventListener('pointerdown',e=>{
+    const p=pt(e);if(p.d>100)return;
+    const [h,m]=cur,ma=m*6,ha=((h%12)+m/60)*30;
+    hand=p.d<58?(diff(p.a,ha)<=diff(p.a,ma)+25?'h':'m'):(diff(p.a,ma)<=diff(p.a,ha)+10?'m':'h');
+    pid=e.pointerId;try{svg.setPointerCapture(pid)}catch(err){}
+    svg.classList.add('drag');$(hand==='m'?'mh':'hh').classList.add('act');apply(p.a);e.preventDefault();
+  });
+  svg.addEventListener('pointermove',e=>{if(hand&&e.pointerId===pid)apply(pt(e).a)});
+  const end=()=>{if(!hand)return;$('mh').classList.remove('act');$('hh').classList.remove('act');hand=null;pid=null;svg.classList.remove('drag')};
+  svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
+})();
 
 const row=(h,m)=>{const r=say(h,m),o=off(h,m);return `<li class="r${m%15?'':' q'}"><time>${pad(h)}:${pad(m)}</time><div class="rr"><div><span class="rl">Разговорно</span><b>${r.s}</b><i>${tr(r.s)}</i></div><div><span class="rl">Официально</span><b>${o}</b><i>${tr(o)}</i></div></div></li>`};
 $('list').innerHTML=Array.from({length:24},(_,h)=>`<details id="h${pad(h)}" data-h="${h}"><summary><time>${pad(h)}:00–${pad(h)}:59</time><span>${say(h,0).s} · ${part(h)} · офиц. ${off(h,0)}</span></summary><ol class="rows"></ol></details>`).join('');
