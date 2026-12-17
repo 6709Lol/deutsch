@@ -1533,6 +1533,14 @@ td b{font-weight:700}
 .sptrs b{display:block}.sptrs small{display:block;color:var(--mut);font-size:14px;line-height:1.35}
 .sptrs label.off{opacity:.55}
 .spchk{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:16px}
+.spsaved{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.spsvh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.spsvh h3{margin:0;flex:1 1 200px;font-size:19px}.spsvh h3 span{color:var(--mut);font-weight:400}
+.spsvl{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.spsvl li{display:flex;align-items:center;gap:6px;padding:8px 6px 8px 12px;border-radius:10px;background:var(--soft)}
+.spsvl .tx{flex:1;min-width:0;overflow-wrap:anywhere;font-size:16px}.spsvl .tx b{display:block;font-weight:600}.spsvl .tx small{display:block;color:var(--mut);font-size:15px}
+.spsvl button{flex:none;width:40px;height:40px;border:0;border-radius:10px;background:transparent;color:var(--ink);font-size:18px;cursor:pointer}
+.spsvl button:hover{background:var(--line)}.spsvl button.on{color:#d4a000}
+#spsvmore{margin-top:10px}
 .spchk input{width:20px;height:20px;accent-color:#e2001a}
 </style>
 <h2>Микрофон: говори и переводи</h2>
@@ -1559,6 +1567,12 @@ td b{font-weight:700}
 <label class="spchk"><input type="checkbox" id="spauto"> Сразу озвучивать немецкий текст</label>
 </div></details>
 <ul class="sphist" id="sphist"></ul>
+<div class="spsaved" id="spsaved" hidden>
+<div class="spsvh"><h3>📌 Сохранённые переводы <span id="spsvn"></span></h3><button class="btn" type="button" id="spsvclr">Очистить</button></div>
+<p class="fmeta" style="margin:4px 0 0">Каждый перевод с микрофона сохраняется сам и остаётся после закрытия приложения. ★ — добавить в «Мой словарь».</p>
+<ul class="spsvl" id="spsvl"></ul>
+<button class="btn" type="button" id="spsvmore" hidden>Показать все</button>
+</div>
 </div>
 </div></section>
 
@@ -3791,6 +3805,22 @@ const gLink=(t,from,to)=>`https://translate.google.com/?sl=${from}&tl=${to}&text
 /* ---------- фразы для повторения ---------- */
 function pickPhrase(){const B=window.DDikt&&DDikt.BANK;const pool=B?[...B.a1,...B.a2]:PAIRS;return pool.length?pool[rnd(pool.length)]:['Ich lerne Deutsch.','Я учу немецкий.']}
 let mode='de',target=null,R=null,on=false,res=[];
+/* ---------- сохранённые переводы ---------- */
+const SVK='deutsch-sptr-saved-v1';
+let SV=(()=>{try{const a=JSON.parse(localStorage.getItem(SVK)||'[]');return Array.isArray(a)?a.filter(x=>x&&typeof x.de==='string'&&typeof x.ru==='string'):[]}catch(err){return[]}})();
+let svAll=false,svArm=0;
+const svSave=()=>{try{localStorage.setItem(SVK,JSON.stringify(SV))}catch(err){}};
+const inMy=de=>{try{return(JSON.parse(localStorage.getItem('deutsch-mywords-v1')||'[]')||[]).some(x=>x&&x.de&&x.de.toLowerCase()===de.toLowerCase())}catch(err){return false}};
+function svAdd(de,ru,from,nt){de=de.trim();ru=ru.trim();if(!de||!ru)return;
+  const i=SV.findIndex(x=>x.de.toLowerCase()===de.toLowerCase());if(i>=0)SV.splice(i,1);
+  SV.unshift({de,ru,f:from,n:nt||'',t:Date.now()});if(SV.length>300)SV.length=300;svSave();svPaint()}
+function svPaint(){
+  const box=$('spsaved');box.hidden=SV.length===0;$('spsvn').textContent=SV.length?'· '+SV.length:'';
+  const L=svAll?SV:SV.slice(0,15);$('spsvmore').hidden=svAll||SV.length<=15;$('spsvmore').textContent=`Показать все (${SV.length})`;
+  const dt=t=>{try{return new Date(t).toLocaleDateString('ru-RU',{day:'numeric',month:'short'})}catch(err){return''}};
+  $('spsvl').innerHTML=L.map((x,i)=>{const a=x.f==='ru'?x.ru:x.de,b=x.f==='ru'?x.de:x.ru,my=inMy(x.de);
+    return `<li><span class="tx"><b>${esc(a)}</b><small>${esc(b)}${x.n?' · 💡 '+esc(x.n):''}${x.t?' · '+dt(x.t):''}</small></span>${voice?`<button type="button" data-sv="say" data-i="${i}" aria-label="Озвучить ${esc(x.de)}">▶</button>`:''}<button type="button" data-sv="my" data-i="${i}" class="${my?'on':''}" aria-label="${my?'Уже в Моём словаре':'Добавить в Мой словарь'}">${my?'★':'☆'}</button><button type="button" data-sv="del" data-i="${i}" aria-label="Удалить">×</button></li>`}).join('');
+}
 const HIST=[];
 
 function setMode(k){
@@ -3900,6 +3930,7 @@ async function done(alts){
   else if(loc&&loc.gl){box.innerHTML=`<small>Знакомые слова из словаря</small><ul class="spgl">${loc.gl.map(g=>`<li>${esc(g)}</li>`).join('')}</ul><small style="margin-top:6px">Весь перевод — по кнопке «Перевести в Google».</small>`;out.dataset.de=from==='de'?said:''}
   else{box.innerHTML=`<small>Перевод</small>Нажми «Перевести в Google» — откроется переводчик.`;out.dataset.de=from==='de'?said:''}
   addHist(said,tr||'');
+  if(tr){const de=from==='de'?said:tr,ru=from==='de'?tr:said;svAdd(de,ru,from,nt)}
 }
 function addHist(a,b){HIST.unshift([a,b]);HIST.length=Math.min(HIST.length,5);$('sphist').innerHTML=HIST.slice(1).map(([x,y])=>`<li>${esc(x)}${y?` <span>— ${esc(y)}</span>`:''}</li>`).join('')}
 
@@ -3912,12 +3943,22 @@ $('spout').addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if
 $('sptrs').addEventListener('change',e=>{if(e.target.name==='sptr'){SET.tr=e.target.value;saveSet()}});
 $('spnote2').addEventListener('change',e=>{SET.note=e.target.checked;saveSet()});
 $('spauto').addEventListener('change',e=>{SET.auto=e.target.checked;saveSet()});
+$('spsvl').addEventListener('click',e=>{const b=e.target.closest('[data-sv]');if(!b)return;const x=SV[+b.dataset.i];if(!x)return;const k=b.dataset.sv;
+  if(k==='say')speak(x.de);
+  else if(k==='del'){SV.splice(+b.dataset.i,1);svSave();svPaint()}
+  else if(k==='my'){if(inMy(x.de)){window.DProg&&DProg.msg('Уже есть в «Моём словаре»');return}
+    if(window.DMy&&DMy.add(x.de,x.ru)){window.DProg&&DProg.msg('★ Добавлено в «Мой словарь»');svPaint()}}});
+$('spsvmore').addEventListener('click',()=>{svAll=true;svPaint()});
+$('spsvclr').addEventListener('click',e=>{const b=e.currentTarget;
+  if(!svArm){svArm=setTimeout(()=>{svArm=0;b.textContent='Очистить'},3000);b.textContent='Точно удалить все?';return}
+  clearTimeout(svArm);svArm=0;b.textContent='Очистить';SV=[];svSave();svPaint()});
+svPaint();
 paintSet();
 if(!SR){$('spbtn').disabled=true;note('В этом браузере нет распознавания речи. Лучше всего работает Chrome на Android или компьютере и Safari на iPhone.')}
 if(!voice)$('spsay').hidden=true;
-if(synth)try{synth.addEventListener('voiceschanged',()=>{$('spsay').hidden=!voice})}catch(err){}
+if(synth)try{synth.addEventListener('voiceschanged',()=>{$('spsay').hidden=!voice;svPaint()})}catch(err){}
 status();
-window.DSpr={localTr,setMode};
+window.DSpr={localTr,setMode,svAdd,svPaint};
 }
 </script>
 <script>
@@ -4075,7 +4116,8 @@ $('mwform').addEventListener('submit',e=>{e.preventDefault();const de=$('mwde').
   if(!de||!ru){(de?$('mwru'):$('mwde')).focus();return}
   if(MW.some(x=>x.de.toLowerCase()===de.toLowerCase())){if(window.DProg)DProg.msg('Это слово уже есть в словаре');return}
   MW.unshift({de,ru,k:0});save();$('mwde').value='';$('mwru').value='';$('mwde').focus();list();if(!cur||MW.length===1)pick()});
-$('mwlist').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const x=MW[+b.dataset.del];MW.splice(+b.dataset.del,1);save();list();if(cur===x)pick()});
+window.DMy={add(de,ru){de=String(de).trim().slice(0,80);ru=String(ru).trim().slice(0,80);if(!de||!ru||MW.some(x=>x.de.toLowerCase()===de.toLowerCase()))return false;MW.unshift({de,ru,k:0});save();list();if(!cur||MW.length===1)pick();return true}};
+$('mwlist').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b)setTimeout(()=>window.DSpr&&DSpr.svPaint&&DSpr.svPaint(),0);if(!b)return;const x=MW[+b.dataset.del];MW.splice(+b.dataset.del,1);save();list();if(cur===x)pick()});
 $('mwshow').addEventListener('click',()=>{if(!cur)return;$('mwa').hidden=false;$('mwk1').hidden=true;$('mwk2').hidden=false;$('mwsay').hidden=!voice;
   if(voice)try{synth.cancel();const u=new SpeechSynthesisUtterance(cur.de);u.lang='de-DE';u.voice=voice;u.rate=.9;synth.speak(u)}catch(err){}});
 $('mwyes').addEventListener('click',()=>{if(!cur)return;cur.k=(cur.k||0)+1;save();list();pick()});
